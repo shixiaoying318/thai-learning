@@ -2,25 +2,59 @@
    策略（PWA 桌面图标 + 离线可用）：
    - 页面导航（index.html）：网络优先，4 秒超时或断网回退缓存 → 在线永远是最新版，离线也能打开
    - 同源静态资源（core-audio.js / word-audio.js / art-audio.js / 图标 / manifest）：
-     缓存优先，后台静默刷新（stale-while-revalidate）
+     缓存优先；音频包每天至多检查一次更新，其他静态资源仍后台静默刷新
    - 跨域请求（Google 字体 / TTS）：不代理，直接放行
    改动缓存结构时升级 CACHE 版本号，activate 会自动清掉旧缓存
    2026-09-30：主音频包从 index.html 内嵌拆到 core-audio.js（index.html 8.3MB→290KB）。
    core-audio.js 必须进 CORE 预缓存——原先它内嵌在 index.html 里，只缓存页面就自动离线可发音；
-   拆出后若不预缓存，离线打开页面会点不出声音。v1→v2 让 activate 清掉旧的 8MB 页面缓存。 */
-const CACHE = "thai-v2";
-const CORE = ["./", "./index.html", "./core-audio.js", "./manifest.webmanifest", "./icons/icon-1024.png"];
+   拆出后若不预缓存，离线打开页面会点不出声音。v1→v2 让 activate 清掉旧的 8MB 页面缓存。
+   2026-10-21：词库扩展 126 新词（150→276），补音包 word-audio.js 193→299 键。
+   word-audio.js 走缓存优先，不升版本用户首开会拿旧包（无新词音频）。v2→v3 强制清旧缓存。
+   2026-10-21(2)：P0 口语骨架 120 词进库（276→396），补音包 299→406 键。v3→v4。
+   2026-10-24：新增声调听辨（tone-audio.js · Google 音源 · 懒加载走静态资源缓存，不进 CORE 预缓存免拖慢首屏）
+              + 今日新词会话 + 路线页时段任务/欠账/里程碑自动化改版。v4→v5 强制清旧缓存让新 index.html 生效。
+   2026-10-26：词库 396 词换 Google 音源（deck-audio.js · 约 4MB · 同样懒加载走静态资源缓存）。
+   2026-10-27：组字音节 Google 音源（build-audio.js）+ 复习入口/连胜护身符/盲听记录/跟读录音/组句练习五功能。
+              新音频包均懒加载走静态资源缓存不进 CORE；index.html 变更由 v5 网络优先策略取最新，无需再升版本号。
+   2026-10-28：鼠标跟随交互抽到全站共享 /fx.js（页面尾部 script 引用）。同源静态资源，走缓存优先+后台刷新，不进 CORE。 */
+const CACHE = "thai-v6";
+const CORE = ["./", "./index.html", "./core-audio.js", "./manifest.webmanifest", "./icons/icon-1024.png",
+  "../../theme.js?v=20261120", "../../theme.css?v=20261120"];
+// 保留 v6 与已下载的音频，避免本次省流升级反而清空用户的整套离线包。
+const AUDIO_TTL = 24 * 60 * 60 * 1000;
+const AUDIO_STAMP = "X-Study-Audio-Cached-At";
+const audioRefreshes = new Map();
+function isAudioPack(url) { return /\/(?:[a-z0-9-]+-audio)\.js$/i.test(url.pathname); }
+function stampedAudio(response) {
+  const headers = new Headers(response.headers);
+  headers.set(AUDIO_STAMP, String(Date.now()));
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+function refreshAudio(cache, request) {
+  if (audioRefreshes.has(request.url)) return audioRefreshes.get(request.url);
+  const task = fetch(request).then(async response => {
+    if (response && response.status === 200 && response.type === "basic") {
+      await cache.put(request, stampedAudio(response.clone()));
+    }
+    return response;
+  }).finally(() => audioRefreshes.delete(request.url));
+  audioRefreshes.set(request.url, task);
+  return task;
+}
 
 self.addEventListener("install", e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(c => Promise.all(CORE.map(async path => {
+      // 安装新版 worker 时仅补缺项，已有 7.6MB 主音频不再整包下载。
+      if (!await c.match(path)) await c.add(path);
+    }))).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => /^thai-v/.test(k) && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -31,6 +65,23 @@ self.addEventListener("fetch", e => {
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== location.origin) return; // 跨域资源不走缓存代理
+
+  if (isAudioPack(url)) {
+    // 缓存命中直接发音，避免每次打开词库/组字页都后台重拉数 MB 音频。
+    // 旧缓存首次加本地时间戳，24 小时后再检查；失败保留原音频。
+    let maintenance = Promise.resolve();
+    const response = (async () => {
+      const cache = await caches.open(CACHE), hit = await cache.match(req);
+      if (!hit) return refreshAudio(cache, req);
+      const stamp = Number(hit.headers.get(AUDIO_STAMP));
+      if (!stamp) maintenance = cache.put(req, stampedAudio(hit.clone()));
+      else if (Date.now() - stamp >= AUDIO_TTL) maintenance = refreshAudio(cache, req).catch(() => {});
+      return hit;
+    })();
+    e.respondWith(response);
+    e.waitUntil(response.then(() => maintenance).catch(() => {}));
+    return;
+  }
 
   if (req.mode === "navigate") {
     // 网络优先 + 超时/断网回退缓存
