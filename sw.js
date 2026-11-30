@@ -19,7 +19,7 @@
    2026-10-28：鼠标跟随交互抽到全站共享 /fx.js（页面尾部 script 引用）。同源静态资源，走缓存优先+后台刷新，不进 CORE。 */
 const CACHE = "thai-v6";
 const CORE = ["./", "./index.html", "./core-audio.js", "./manifest.webmanifest", "./icons/icon-1024.png",
-  "../../theme.js?v=20261120", "../../theme.css?v=20261120"];
+  "theme.js?v=20261120", "theme.css?v=20261120"];
 // 保留 v6 与已下载的音频，避免本次省流升级反而清空用户的整套离线包。
 const AUDIO_TTL = 24 * 60 * 60 * 1000;
 const AUDIO_STAMP = "X-Study-Audio-Cached-At";
