@@ -986,6 +986,25 @@ body.novar .vfonts{display:none}
 .wfc-dunno:hover:not(:disabled){border-color:var(--gold-dim);color:var(--gold-soft);background:rgba(242,169,59,.05)}
 .wfc-dunno:disabled{cursor:default;opacity:.6}
 .wfc-fb{min-height:38px;font-size:12.5px;color:var(--mute);margin-top:10px;line-height:1.7}
+/* 选择面板：题型 / 范围 / 题量分块，标签左对齐；原先三行说明+两组 chip 并排堆在一起 */
+.wfc-head{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:6px}
+.wfc-head h3{margin:0}
+.wfc-lead{font-size:11.5px;color:var(--mute);line-height:1.7;margin:0 0 14px}
+.wfc-set{display:flex;flex-direction:column;gap:13px;margin-bottom:15px;text-align:left}
+.wfc-label{font-size:10px;letter-spacing:2px;color:var(--mute);font-weight:700;margin-bottom:7px}
+.wfc-row{display:flex;flex-wrap:wrap;gap:7px}
+.wfc-row .chip{font-size:12px;padding:6px 13px}
+.wfc-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.wfc-mode{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);
+  padding:9px 4px 8px;cursor:pointer;font-family:inherit;line-height:1.3;transition:all .15s;text-align:center}
+.wfc-mode .ic{display:block;font-size:17px;line-height:1.2;margin-bottom:2px}
+.wfc-mode b{display:block;font-size:12px;font-weight:700}
+.wfc-mode span{display:block;font-size:10px;color:var(--mute);margin-top:2px}
+.wfc-mode:hover{border-color:var(--gold-dim);background:rgba(242,169,59,.06)}
+.wfc-mode.on{border-color:var(--gold);background:rgba(242,169,59,.13)}
+.wfc-mode.on b{color:var(--gold-soft)}
+.wfc-mode.on span{color:var(--gold-soft);opacity:.78}
+@media(max-width:420px){.wfc-mode b{font-size:11px}.wfc-mode span{font-size:9.5px}}
 .fc-acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .fc-acts button{flex:1;min-width:118px;border-radius:99px;padding:12px 8px;font-size:13px;cursor:pointer;font-family:inherit;
   border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);transition:all .15s}
@@ -3101,8 +3120,14 @@ const INFO={
   deck:{title:"词库 · 用法与发音说明",html:`
     <div class="isec"><h5>怎么用</h5>点卡片 = 手写板：笔顺演示 + 四线格描红，大字 + 读音 + 释义同屏认读；点右上 ▶ 听单词发音；学会的点「标记掌握」，勾上顶部「隐藏已掌握」就只剩生词。描红时淡色引导词出现后跟着写，动画按视觉从左到右逐字母演示（与实际笔顺或略有出入），红圈 = 起笔头。<br><b>例句</b>：每张卡下方的泰语例句配了一行中文小字——先自己认例句、猜意思，再对中译。<b>词频三档</b>：卡片上的小徽章标 高频 / 常用 / 进阶；点右上「排序：词频」把高频词排到最前，先啃每天真会碰到的 75 个。</div>
     <div class="isec"><h5>今日新词（右上 📚）</h5>对应午段核心任务「学 12 个新词」的<b>引导流程</b>：自动挑 12 个还没掌握的词（词频高的优先），每个词<b>自动读 3 遍</b>，可 ✍ 打开手写板摹写、认读例句，学会了点「✅ 记住了」自标、下一个。<b>过完一轮自动勾掉午段「学 12 新词」任务，并自动衔接本组抽认验收</b>（3 秒倒计时进入，可跳过）：🔊 听音选义 / 📖 看义选词逐词验收，<b>答对才坐实掌握、答错摘回未掌握并进错题复习</b>——学完不算完，验收通过才算数。中途关掉不影响已标的词，没过完的下次还会再出现。</div>
-    <div class="isec"><h5>单词抽认（右上 🎴）</h5>对<b>已掌握</b>词的验收抽查，每轮 10 题、两种题型混出：<b>🔊 听音选义</b>（放发音 → 四选一挑中文意思）和 <b>📖 看义选词</b>（给中文 → 四选一挑泰文词）。答错当场标出正确项并给读音音标，结算页可点开错题进手写板复习、一键只练错题；支持 <b>↩ 撤销</b>误点。完全认不出就别瞎选——点 <b>🤔 不认识，看单词详情</b>：计入答错，直接打开这个词的详情（笔顺演示 + 大字认读 + 读音 + 例句），学完关掉弹窗自动进下一题。已掌握不足 4 个词时自动从全库出题。桌面端可用键盘 <b>1–4 选择 / 0 不认识 / Backspace 撤销 / Esc 退出</b>。泰文选项统一以<b>书写体（课本带圈）</b>显示——现阶段先把书写体认熟；社媒无圈字形的识别训练已单独抽出、搁为后续专题（字母抽认的字形开关里保留入口）。</div>
+    <div class="isec"><h5>单词抽认（右上 🎴）</h5>对<b>已掌握</b>词的验收抽查。<b>题型可选</b>：🎲 混合出题（默认，听音与看义随机混出）/ 🔊 只听音选义（放发音 → 四选一挑中文意思）/ 📖 只看义选词（给中文 → 四选一挑泰文词），范围与题量也都可自选。答错当场标出正确项并给读音音标，结算页可点开错题进手写板复习、一键只练错题；支持 <b>↩ 撤销</b>误点。完全认不出就别瞎选——点 <b>🤔 不认识，看单词详情</b>：计入答错，直接打开这个词的详情（笔顺演示 + 大字认读 + 读音 + 例句），学完关掉弹窗自动进下一题。已掌握不足 4 个词时自动从全库出题。桌面端可用键盘 <b>1–4 选择 / 0 不认识 / Backspace 撤销 / Esc 退出</b>。泰文选项统一以<b>书写体（课本带圈）</b>显示——现阶段先把书写体认熟；社媒无圈字形的识别训练已单独抽出、搁为后续专题（字母抽认的字形开关里保留入口）。</div>
     <div class="isec"><h5>发音说明</h5><b>词库单词</b>用 Google 泰语音源（离线内嵌，声调清晰可分——原先的微软音源中平/低/高三调轮廓几乎重合，听不出声调差）；<b>字母、组字音节、例句</b>仍为微软泰语神经语音。全部离线可用，手机无网也能播放。机器音准确但略机械——真实语感靠泰剧和歌曲喂；个别声调拿不准的词去 <b>thai-language.com</b> 听真人发音。音标为近似 Paiboon 方案，仅供辅助。</div>`},
+  wfc:{title:"单词抽认 · 玩法说明",html:`
+    <div class="isec"><h5>三种题型</h5><b>🎲 混合出题</b>：听音与看义随机混出，最接近真实阅读/听力场景，默认选它。<b>🔊 只听音选义</b>：只放发音，从 4 个中文里挑意思——专门练听辨和声调。<b>📖 只看义选词</b>：只给中文，从 4 个泰文里挑词——专门练认字与拼写记忆。<br>范围与题量同样在开始前自选；设置会记住，下次打开沿用。</div>
+    <div class="isec"><h5>验收规则</h5>这是对<b>已掌握</b>词的抽查：答对坐实掌握，<b>答错自动转回未掌握</b>并进本轮错题，结算页可点开手写板复习、一键只练错题；支持 <b>↩ 撤销</b>误点。已掌握不足 4 个词时自动从全库出题（四选一凑不齐干扰项）。</div>
+    <div class="isec"><h5>认不出时</h5>别瞎选——点 <b>🤔 不认识，看单词详情</b>：计入答错，直接打开这个词的详情（笔顺演示 + 大字认读 + 读音 + 例句），学完关掉弹窗自动进下一题。</div>
+    <div class="isec"><h5>键盘（桌面端）</h5><b>1–4</b> 选择 · <b>0</b> 不认识 · <b>Backspace</b> 撤销上一题 · <b>Esc</b> 退出本轮（不结算）。</div>
+    <div class="isec"><h5>字形</h5>泰文选项统一用<b>书写体（课本带圈）</b>显示，现阶段先把书写体认熟；社媒无圈字形的识别训练搁为后续专题。</div>`},
   alpha:{title:"字母表 · 字体与声调规则",html:`
     <div class="isec"><h5>怎么练</h5>点辅音卡 / 元音卡 = <b>直接听单字母音</b>：辅音统一按「字母+占位 อ」读一个音节（如 ก→กอ、ข→ขอ）；只想听音就点卡片，想进详情（书写演示 + 四线格摹写 + 字体对照）点卡片右上的 <b>✎</b>。<b>进辅音详情弹窗会自动播「字母+代表词」词组音</b>（如 ก ไก่，传统记法帮认读），弹窗里点「🔤 单音」随时切回本音；弹窗点灰色空白处关闭。<br>声调不在这里练：规则看下面的总表，<b>听辨与训练去「组字练习」的关4 · 五调对战</b>（同一声母+元音只换声调符，五调连打）。</div>
     <div class="isec"><h5>字母抽认（右上 🎴 开始抽认）</h5>认读自测：每轮<b>随机抽 20 个</b>，只给字形，自己判「认识 / 不认识」。辅音 44 + 元音 25 <b>混在一起抽</b>（真实阅读里两类本来就混着出现），另有<b>薄弱</b>（只抽答错过的）和<b>到期</b>（间隔重复该复习的）两个筛选范围。<br>
@@ -3698,14 +3723,23 @@ function fcAgainWrong(){if(fcQ&&fcQ.wrong.length)fcStart(fcQ.wrong);}
 
 /* ================= 单词抽认（听音选义 / 看义选词） =================
    词库的「验收」环节：把标记掌握的词拿来出题，答错说明还没真记住。
-   两种题型混出——🔊 听音选义（放发音，四选一挑中文意思）/ 📖 看义选词（给中文，四选一挑泰文词）。
+   题型可在开始前自选：🎲 混合（听音/看义随机混出，默认）、🔊 只听音选义、📖 只看义选词。
    默认只抽「已掌握」的词，不足 4 个自动回退全库；错题进本轮清单，结算页可点开手写板复习。
    与字母抽认共用 fc-mask / fc-box 外壳、撤销栈与结算习惯，数据存 state.wfc 随登录云同步。 */
 const WFC_N=10;
 /* 每轮题数可选：0=全部（干扰项始终从全库取，题数只决定出多少题） */
 const WFC_NOPTS=[[10,"10 题"],[20,"20 题"],[0,"全部"]];
+/* 题型可选：mix=听音/看义随机混出（默认），listen=只听音选义，meaning=只看义选词。
+   [值, 名称, 图标, 一句话说明] */
+const WFC_MODES=[["mix","混合出题","🎲","听音 + 看义"],["listen","听音选义","🔊","听 → 选中文"],["meaning","看义选词","📖","中文 → 选泰语"]];
 function wfcN(){const n=wfcSt().n;return WFC_NOPTS.some(x=>x[0]===n)?n:WFC_N;}
 function wfcPickN(n){wfcSt().n=n;save();wfcRenderStart();}
+function wfcMode(){const m=wfcSt().mode;return WFC_MODES.some(x=>x[0]===m)?m:"mix";}
+function wfcPickMode(m){
+  wfcSt().mode=m;save();
+  if(m!=="meaning"){ensureWordAudio();ensureDeckAudio();} // 切到含听音的题型：提前补发音包
+  wfcRenderStart();
+}
 let wfcScope="known",wfcQ=null;const wfcUndoStack=[];
 let wfcSetList=null,wfcSetLabel=null; // 「本组验收」轮固定词表（今日新词衔接用），结算可原表重开
 function wfcSt(){
@@ -3713,6 +3747,7 @@ function wfcSt(){
   const f=state.wfc;
   if(!Array.isArray(f.hist))f.hist=[];
   if(f.scope!=="all")f.scope="known";
+  if(!WFC_MODES.some(x=>x[0]===f.mode))f.mode="mix";
   return f;
 }
 function wfcPool(scope){
@@ -3722,8 +3757,10 @@ function wfcPool(scope){
   return kn.length>=4?kn:all; // 掌握词太少凑不出四选一，回退全库
 }
 function wfcOpen(){
-  ensureWordAudio(); // 听音题要发音，进弹窗就预拉补音包
-  ensureDeckAudio(); // 听音选义用 Google 音源（声调清晰）
+  if(wfcMode()!=="meaning"){ // 只听音/混合才需要发音包；纯看义选词不白拉十几 MB
+    ensureWordAudio(); // 听音题要发音，进弹窗就预拉补音包
+    ensureDeckAudio(); // 听音选义用 Google 音源（声调清晰）
+  }
   wfcScope=wfcSt().scope;wfcQ=null;wfcUndoStack.length=0;
   wfcRenderStart();
   document.getElementById("wfcMask").classList.add("on");
@@ -3733,22 +3770,33 @@ function wfcBack(){wfcQ=null;wfcRenderStart();}
 
 /* ---------- 视图 1：范围选择 ---------- */
 function wfcRenderStart(){
-  const f=wfcSt(),kn=state.known.length,last=f.hist[0];
+  const f=wfcSt(),kn=state.known.length,last=f.hist[0],mode=wfcMode();
   const pool=wfcPool(wfcScope),n=Math.min(wfcN()||pool.length,pool.length);
   const few=wfcScope==="known"&&kn<4;
+  const modeName=WFC_MODES.find(x=>x[0]===mode)[1];
   document.getElementById("wfcBox").innerHTML=`
-    <h3>🃏 单词抽认</h3>
-    <div class="fc-tip">每轮随机抽 <b>${n}</b> 个词，两种题型混着出：<br>
-      🔊 <b>听音选义</b>：放发音，从 4 个中文里选意思 · 📖 <b>看义选词</b>：给中文，从 4 个泰文里选词。<br>
-      这是对「已掌握」词的验收——答错说明还没真记住，会<b>自动转回未掌握</b>，结算页可点开复习。</div>
-    <div class="fc-scopes">
-      <button class="chip ${wfcScope==="known"?"on":""}" onclick="wfcPickScope('known')">已掌握 ${kn}</button>
-      <button class="chip ${wfcScope==="all"?"on":""}" onclick="wfcPickScope('all')">全库 ${DECK.length}</button>
+    <div class="wfc-head"><h3>🃏 单词抽认</h3>
+      <button class="infoBtn" onclick="openInfo('wfc')" title="三种题型、验收规则与键盘快捷键">!</button></div>
+    <div class="wfc-lead">${f.scope==="all"?"全库随机抽查":"对「已掌握」词做验收"} · 答错自动转回未掌握</div>
+    <div class="wfc-set">
+      <div>
+        <div class="wfc-label">题型</div>
+        <div class="wfc-modes">${WFC_MODES.map(([v,t,ic,d])=>
+          `<button class="wfc-mode ${mode===v?"on":""}" onclick="wfcPickMode('${v}')"><span class="ic">${ic}</span><b>${t}</b><span>${d}</span></button>`).join("")}</div>
+      </div>
+      <div>
+        <div class="wfc-label">范围</div>
+        <div class="wfc-row">
+          <button class="chip ${wfcScope==="known"?"on":""}" onclick="wfcPickScope('known')">已掌握 ${kn}</button>
+          <button class="chip ${wfcScope==="all"?"on":""}" onclick="wfcPickScope('all')">全库 ${DECK.length}</button>
+        </div>
+      </div>
+      <div>
+        <div class="wfc-label">题量</div>
+        <div class="wfc-row">${WFC_NOPTS.map(([v,lb])=>`<button class="chip ${wfcN()===v?"on":""}" onclick="wfcPickN(${v})">${v===0?`全部 ${pool.length} 题`:lb}</button>`).join("")}</div>
+      </div>
     </div>
-    <div class="fc-scopes">
-      ${WFC_NOPTS.map(([v,lb])=>`<button class="chip ${wfcN()===v?"on":""}" onclick="wfcPickN(${v})">${v===0?`全部 ${pool.length} 题`:lb}</button>`).join("")}
-    </div>
-    <button class="fc-go" onclick="wfcStart()">开始抽认 · ${n} 题</button>
+    <button class="fc-go" onclick="wfcStart()">开始抽认 · ${n} 题${mode==="mix"?"":" · "+modeName}</button>
     <div class="fc-last">${few?`<span style="color:var(--gold-soft)">已掌握不足 4 个，本轮从全库抽题</span><br>`:""}${last
       ?`上一轮：${last.mode==="all"?"全库":last.mode==="newset"?"新词验收":"已掌握"} · 正确率 <b>${last.r}%</b>（${last.ok}/${last.n}）· ${last.d.slice(5).replace("-","/")}`
         +(f.rounds>1?`<br>累计 <b>${f.rounds}</b> 轮 · 最好 <b>${f.best}%</b>`:"")
@@ -3768,8 +3816,9 @@ function wfcStart(list,label){
     items=p.slice(0,Math.min(want,p.length));
   }
   if(!items.length){showToast("当前范围没有可出题的词");return;}
+  const mode=wfcMode(); // 出题前定住本轮题型：中途改设置不会串到当前这一轮
   const q=items.map(o=>{
-    const type=Math.random()<.5?"listen":"meaning";
+    const type=mode==="mix"?(Math.random()<.5?"listen":"meaning"):mode;
     /* 干扰项从全库挑 3 个：两种题型都排除「同泰文」+「同中文释义」。
        看义选词原先只排同泰文——词库里一旦出现同义/变体词（อะ 与 อ่ะ 都译「啊」），
        两个会同时进选项 = 两个正确答案，答对答错都说不清 */
@@ -3778,7 +3827,7 @@ function wfcStart(list,label){
     const opts=fcShuffle([o].concat(distract));
     return {ans:o,type,opts,ci:opts.indexOf(o)};
   });
-  wfcQ={scope:label?"newset":wfcScope,label:label||null,q,idx:0,ok:0,wrong:[],lock:false,done:false};
+  wfcQ={scope:label?"newset":wfcScope,label:label||null,mode,q,idx:0,ok:0,wrong:[],lock:false,done:false};
   wfcSetList=label?items.slice():null;wfcSetLabel=label||null;
   wfcUndoStack.length=0;
   if(!label){wfcSt().scope=wfcScope;save();} // 验收轮不污染用户选的常规范围
@@ -3914,10 +3963,11 @@ function wfcFinish(){
 function wfcRenderResult(rate,ok,n){
   const w=wfcQ.wrong;
   const modeTxt=wfcQ.scope==="all"?"全库":wfcQ.scope==="newset"?(wfcQ.label||"本组验收"):"已掌握";
+  const typeTxt=(WFC_MODES.find(x=>x[0]===(wfcQ.mode||"mix"))||WFC_MODES[0])[1];
   const verdict=rate>=90?"很扎实，这些词是真记住了":rate>=70?"主体没问题，把错题再巩固一下":rate>=50?"半生不熟，错的词多点开复习":"先回词库把这些词重新认读几遍再来";
   document.getElementById("wfcBox").innerHTML=`
     <div class="fc-rate">${rate}<small>%</small></div>
-    <div class="fc-tip" style="margin:2px 0 0">答对 ${ok} / ${n} 题 · ${modeTxt} · ${todayStr().slice(5).replace("-","/")}</div>
+    <div class="fc-tip" style="margin:2px 0 0">答对 ${ok} / ${n} 题 · ${modeTxt} · ${typeTxt} · ${todayStr().slice(5).replace("-","/")}</div>
     <div class="fc-verdict">${verdict}</div>
     <div class="fc-wrong"><h5>${w.length?`本轮答错 · ${w.length} 个（点开复习手写板）`:"本轮全对 🎉"}</h5>
       ${w.length?`<div class="fc-wlist">${w.map(o=>`<button class="fc-wi" style="font-size:19px" onclick="openWordIdx(${o.i})">${o.r[1]}</button>`).join("")}</div>`:""}</div>
