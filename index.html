@@ -3857,12 +3857,14 @@ function speak(text,btnId,onEnd){
       if(my!==_speakGen)return;
       // 2) 离线内嵌音频（优先，无需联网；词库词此时已是 Google 覆盖版）
       if(typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text]){playEmbedded(text,stop,net);return;}
-      // 3) 主包没有 → 拉补音包（文章学习词/组字音节）再试一次
-      return ensureWordAudio().then(ok=>{
+      // 3) 单词 → 词库分块包；例句（含空格/斜杠/标点）跳过词包，直接查例句分块，
+      //    避免播一句例句先白拉 24.5MB 的新词整包（iOS 一次吞两份大包会卡死）
+      const isSentence=/\s|\/|[,.!?，。！？、]/.test(text);
+      return (isSentence?Promise.resolve(false):ensureWordAudio(text)).then(ok=>{
         if(my!==_speakGen)return;
         if(ok&&typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text]){playEmbedded(text,stop,net);return;}
-        // 4) 还没有 → 例句包（ex-audio.js 离线生成；网络 TTS 国内不可达，不能只靠 net 回退）
-        return ensureExAudio().then(ok2=>{
+        // 4) 还没有 → 例句分块（网络 TTS 国内不可达，不能只靠 net 回退）
+        return ensureExAudio(text).then(ok2=>{
           if(my!==_speakGen)return;
           if(ok2&&typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text])playEmbedded(text,stop,net);
           else net();
@@ -5106,17 +5108,41 @@ function ensureCoreAudio(){
   return ensureCoreAudio._p;
 }
 ensureCoreAudio(); // 启动即预载：HTML 只剩 235KB，解析完立刻开始拉音频
-/* 补音包（文章学习词 + 组字音节）：同套路懒加载，加载后自动并入 AUDIO_B64 */
-function ensureWordAudio(){
-  if(typeof WORD_AUDIO_B64!=="undefined")return Promise.resolve(true);
-  if(ensureWordAudio._p)return ensureWordAudio._p;
-  ensureWordAudio._p=new Promise(res=>{
-    const s=document.createElement("script");s.src="word-audio.js";
-    s.onload=()=>{applyDeckAudio();res(true);}; // 本包晚于 deck-audio 加载会盖回 Premwadee，重新夺回 Google 覆盖
-    s.onerror=()=>{ensureWordAudio._p=null;res(false);}; // 失败不锁死，下次点击可重试
+/* 补音包（文章学习词 + 组字音节 + 词库扩展新词）已拆成 word1..6-audio.js 分块：
+   原先 24.5MB 整包在 iOS 上首次点词要一次下载并解析完，极易卡死/被杀渲染进程。
+   现在点哪个词只下它所在的一块（约 4.5MB）。无参调用只预拉 26KB 的键→分块映射，
+   保持原有“进页预拉”调用点的语义。 */
+let _wordMapP=null;
+function ensureWordMap(){
+  if(typeof WORD_CHUNK_MAP!=="undefined")return Promise.resolve(true);
+  if(_wordMapP)return _wordMapP;
+  _wordMapP=new Promise(res=>{
+    const s=document.createElement("script");s.src="word-map.js";
+    s.onload=()=>res(true);
+    s.onerror=()=>{_wordMapP=null;res(false);};
     document.head.appendChild(s);
   });
-  return ensureWordAudio._p;
+  return _wordMapP;
+}
+const _wordChunkP={};
+function ensureWordChunk(i){
+  if(_wordChunkP[i])return _wordChunkP[i];
+  _wordChunkP[i]=new Promise(res=>{
+    const s=document.createElement("script");s.src="word"+i+"-audio.js";
+    s.onload=()=>{applyDeckAudio();res(true);}; // 分块晚于 deck 加载会盖回 Premwadee，重新夺回 Google 覆盖
+    s.onerror=()=>{_wordChunkP[i]=null;showToast("新词音频分块加载失败，检查网络后重试");res(false);};
+    document.head.appendChild(s);
+  });
+  return _wordChunkP[i];
+}
+function ensureWordAudio(text){
+  if(typeof AUDIO_B64!=="undefined"&&text&&AUDIO_B64[text])return Promise.resolve(true);
+  return ensureWordMap().then(ok=>{
+    if(!ok||!text)return ok;
+    const i=typeof WORD_CHUNK_MAP!=="undefined"?WORD_CHUNK_MAP[text]:undefined;
+    if(i==null)return false;
+    return ensureWordChunk(i).then(ok2=>ok2&&typeof AUDIO_B64!=="undefined"&&!!AUDIO_B64[text]);
+  });
 }
 /* 词库 Google 音源包（deck-audio.js，2026-10-26）：396 词全部换 Google 泰语音源。
    微软 Premwadee 的中平/低/高三调音高轮廓几乎重合（实测 161/162/162Hz），背词听不出声调差；
@@ -5159,20 +5185,42 @@ function ensureBuildAudio(){
   });
   return ensureBuildAudio._p;
 }
-/* 例句音频包（ex-audio.js，msedge-tts 离线生成）：例句没有网络可达的 TTS
-   （Google 接口国内不可达，系统合成又无泰语声），离线包是唯一可靠出声路径。
-   懒加载：首次播例句（词卡 / 弹窗例句钮）才拉，约 8MB，sw 运行缓存兜底二次零流量 */
-function ensureExAudio(){
-  if(typeof EX_AUDIO_B64!=="undefined")return Promise.resolve(true);
-  if(ensureExAudio._p)return ensureExAudio._p;
-  ensureExAudio._p=new Promise(res=>{
-    showToast("例句音包首次加载约 8MB，稍候…");
-    const s=document.createElement("script");s.src="ex-audio.js";
-    s.onload=()=>{applyDeckAudio();res(true);}; // 同 word 包：晚加载会盖回 Premwadee，重新夺回 Google 覆盖
-    s.onerror=()=>{ensureExAudio._p=null;res(false);}; // 失败不锁死，下次点击可重试
+/* 例句音频包（msedge-tts 离线生成）同样拆成 ex1..6-audio.js 分块：
+   例句没有网络可达的 TTS（Google 接口国内不可达，系统合成又无泰语声），离线包是唯一可靠出声路径。
+   原先 28MB 整包 + 前面还先拉 24.5MB 词包，iOS 上一次要吞 52MB；现在点哪句只下它所在的那一块。 */
+let _exMapP=null;
+function ensureExMap(){
+  if(typeof EX_CHUNK_MAP!=="undefined")return Promise.resolve(true);
+  if(_exMapP)return _exMapP;
+  _exMapP=new Promise(res=>{
+    const s=document.createElement("script");s.src="ex-map.js";
+    s.onload=()=>res(true);
+    s.onerror=()=>{_exMapP=null;showToast("例句音频索引加载失败，检查网络后重试");res(false);};
     document.head.appendChild(s);
   });
-  return ensureExAudio._p;
+  return _exMapP;
+}
+const _exChunkP={};
+let _exChunkToast=0;
+function ensureExChunk(i){
+  if(_exChunkP[i])return _exChunkP[i];
+  if(Date.now()-_exChunkToast>15000){_exChunkToast=Date.now();showToast("例句音频首次加载约 5MB 分块，稍候…");}
+  _exChunkP[i]=new Promise(res=>{
+    const s=document.createElement("script");s.src="ex"+i+"-audio.js";
+    s.onload=()=>{applyDeckAudio();res(true);}; // 同词包：晚加载会盖回 Premwadee，重新夺回 Google 覆盖
+    s.onerror=()=>{_exChunkP[i]=null;showToast("例句音频分块加载失败，检查网络后重试");res(false);};
+    document.head.appendChild(s);
+  });
+  return _exChunkP[i];
+}
+function ensureExAudio(text){
+  if(typeof AUDIO_B64!=="undefined"&&text&&AUDIO_B64[text])return Promise.resolve(true);
+  return ensureExMap().then(ok=>{
+    if(!ok||!text)return ok;
+    const i=typeof EX_CHUNK_MAP!=="undefined"?EX_CHUNK_MAP[text]:undefined;
+    if(i==null)return false;
+    return ensureExChunk(i).then(ok2=>ok2&&typeof AUDIO_B64!=="undefined"&&!!AUDIO_B64[text]);
+  });
 }
 /* 文章逐词分词词典（art-dict.js：ART_SEG + ART_DICT）：进文章页懒加载；
    就绪时若正停在某篇文章上，重绘正文切换成逐词可点（播放按钮状态由 renderRead 按 artAudio/artSrc 还原） */

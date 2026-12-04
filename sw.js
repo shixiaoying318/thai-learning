@@ -43,8 +43,10 @@ function stampedAudio(response) {
 function refreshAudio(cache, request) {
   if (audioRefreshes.has(request.url)) return audioRefreshes.get(request.url);
   const task = fetch(request).then(async response => {
+    // 写缓存失败（iOS 配额/存储紧张）绝不能连累本次响应：
+    // 此前 cache.put 抛 QuotaExceededError 会让整个 fetch 失败，表现为「点发音完全没声且无提示」
     if (response && response.status === 200 && response.type === "basic") {
-      await cache.put(request, stampedAudio(response.clone()));
+      await cache.put(request, stampedAudio(response.clone())).catch(() => {});
     }
     return response;
   }).finally(() => audioRefreshes.delete(request.url));
@@ -65,6 +67,11 @@ self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
       .then(ks => Promise.all(ks.filter(k => /^thai-v/.test(k) && k !== CACHE).map(k => caches.delete(k))))
+      // 音频已拆成 word1..6 / ex1..6 分块，旧的 24.5MB 词包、28MB 例句整包不再被页面引用，
+      // 顺手清掉缓存里的整包副本，给 iOS 腾出配额（否则容易把后面的分块挤掉）
+      .then(() => caches.open(CACHE).then(c => Promise.all(
+        ["./word-audio.js", "./ex-audio.js"].map(u => c.delete(u).catch(() => {}))
+      )))
       .then(() => self.clients.claim())
   );
 });
