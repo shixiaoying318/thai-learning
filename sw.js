@@ -29,7 +29,7 @@
               ex-audio.js 是缓存优先的懒加载包，v10→v11 强制刷新。 */
 const CACHE = "thai-v11";
 const CORE = ["./", "./index.html", "./core-audio.js", "./manifest.webmanifest", "./icons/icon-1024.png",
-  "theme.js?v=20261120", "theme.css?v=20261120"];
+  "admin-uploads.js?v=20261209a", "theme.js?v=20261120", "theme.css?v=20261120"];
 // 保留 v6 与已下载的音频，避免本次省流升级反而清空用户的整套离线包。
 const AUDIO_TTL = 24 * 60 * 60 * 1000;
 const AUDIO_STAMP = "X-Study-Audio-Cached-At";

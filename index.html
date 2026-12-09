@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
+<script src="admin-uploads.js?v=20261209a"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>เรียนไทย · 泰语学习面板</title>
@@ -1311,7 +1313,7 @@ body.novar .vfonts{display:none}
       <div class="axis" id="axis"></div>
       <div class="dataline">
         <button class="mini" onclick="exportData()">导出数据</button>
-        <button class="mini" onclick="document.getElementById('fileIn').click()">导入数据</button>
+        <button class="mini" data-admin-upload onclick="if(AdminUploads.allowed())document.getElementById('fileIn').click()">导入数据</button>
         <button class="mini danger" onclick="resetAll()">清空</button>
         <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importData(this)">
       </div>
@@ -3397,10 +3399,11 @@ function renderRadar(){
       :`最偏的一科是 <b style="color:var(--gold-soft)">${min.n}</b>（${Math.round(min.v*100)}%）→ 去「${min.tip}」练。<br>
         <span style="color:var(--mute);font-size:11.5px;line-height:1.7">字母 = 抽认历轮平均认识率 · 组字 / 声调 = 组字练习通关率 · 词汇 = 词库掌握率</span>`}</div></div>`;
 }
+function escapeLogText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function renderLog(){
   const el=document.getElementById("entries");
   el.innerHTML=state.logs.length?state.logs.map((l,i)=>
-    `<div class="entry"><span class="d">${l.date}</span><span class="m">${l.min} 分钟</span><span class="n">${l.note||""}</span><span class="del" onclick="delEntry(${i})">×</span></div>`
+    `<div class="entry"><span class="d">${escapeLogText(l.date)}</span><span class="m">${escapeLogText(l.min)} 分钟</span><span class="n">${escapeLogText(l.note||"")}</span><span class="del" onclick="delEntry(${i})">×</span></div>`
   ).join(""):'<div style="color:var(--mute);font-size:13px;padding:10px">还没有补记。面板内的学习时间会自动记录，这里只记面板外的学习（泰剧/视频课/纸质书）。</div>';
   renderChart();
   renderHeatmap();
@@ -3468,13 +3471,12 @@ function exportData(){
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download="thai-study-data-"+todayStr()+".json";a.click();
 }
-function importData(inp){
+async function importData(inp){
   const f=inp.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=e=>{try{const s=JSON.parse(e.target.result);
-    if(s.ms&&s.logs){state=s;save();renderAll();alert("导入成功 ✓");}
-    else alert("文件格式不对");}catch(err){alert("解析失败："+err);}};
-  r.readAsText(f);inp.value="";
+  try{const s=await AdminUploads.readJson(f,2097152);
+    if(!s||typeof s!=='object'||!Array.isArray(s.ms)||s.ms.length<6||s.ms.length>64||s.ms.some(v=>!Number.isFinite(v)||v<0||v>100)||!Array.isArray(s.logs)||!s.logs.every(l=>l&&/^\d{4}-\d{2}-\d{2}$/.test(l.date)&&Number.isFinite(l.min)&&l.min>=0&&l.min<=1440&&(!l.note||typeof l.note==='string')))throw new Error('备份格式不正确。');
+    state=s;ensureSchema();save();renderAll();alert("导入成功 ✓");
+  }catch(error){alert(error.message||'导入失败。');}finally{inp.value='';}
 }
 function resetAll(){if(confirm("确定清空所有学习数据？此操作不可恢复。")){localStorage.removeItem(KEY);state=load();renderAll();}}
 
