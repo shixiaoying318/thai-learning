@@ -29,8 +29,8 @@
               ex-audio.js 是缓存优先的懒加载包，v10→v11 强制刷新。 */
 const CACHE = "thai-v11";
 const CORE = ["./", "./index.html", "./core-audio.js", "./manifest.webmanifest", "./icons/icon-1024.png",
-  "admin-uploads.js?v=20261209a", "theme.js?v=20261120", "theme.css?v=20261120"];
-// 保留 v6 与已下载的音频，避免本次省流升级反而清空用户的整套离线包。
+  "admin-uploads.js?v=20261220-local1", "theme.js?v=20261120", "theme.css?v=20261120"];
+// 保留 v11 及已下载的音频，更新页面时无需重下整套离线包。
 const AUDIO_TTL = 24 * 60 * 60 * 1000;
 const AUDIO_STAMP = "X-Study-Audio-Cached-At";
 const audioRefreshes = new Map();
@@ -57,8 +57,8 @@ function refreshAudio(cache, request) {
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(CACHE).then(c => Promise.all(CORE.map(async path => {
-      // 安装新版 worker 时仅补缺项，已有 7.6MB 主音频不再整包下载。
-      if (!await c.match(path)) await c.add(path);
+      // 首次拿到新 worker 就刷新离线入口，避免离线重开时仍执行旧同步逻辑。
+      if (path === "./index.html" || !await c.match(path)) await c.add(path);
     }))).then(() => self.skipWaiting())
   );
 });
@@ -101,20 +101,29 @@ self.addEventListener("fetch", e => {
   }
 
   if (req.mode === "navigate") {
-    // 网络优先 + 超时/断网回退缓存
+    // 主入口在托管额度不足、限流或服务故障时复用已安装的静态页面。
+    // 其他路径、登录限制及服务端权限错误仍按原响应处理。
     e.respondWith((async () => {
+      const entry = url.pathname === new URL("./", location.href).pathname ||
+        url.pathname === new URL("./index.html", location.href).pathname;
+      if (!entry) return fetch(req);
+      const cachedPage = async () => {
+        const c = await caches.open(CACHE);
+        return await c.match("./index.html") || await c.match("./");
+      };
       try {
         const net = await Promise.race([
           fetch(req),
           new Promise((_, rej) => setTimeout(() => rej(new Error("sw-nav-timeout")), 4000))
         ]);
         if (net && net.ok) {
-          const c = await caches.open(CACHE);
-          c.put("./index.html", net.clone());
+          await caches.open(CACHE).then(c => c.put("./index.html", net.clone())).catch(() => {});
+        } else if (net.status === 402 || net.status === 429 || net.status >= 500) {
+          return await cachedPage().catch(() => null) || net;
         }
         return net;
       } catch (err) {
-        const hit = await caches.match("./index.html") || await caches.match("./");
+        const hit = await cachedPage().catch(() => null);
         if (hit) return hit;
         return new Response("离线且无缓存，请联网后重试", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <style>html:not([data-site-upload-role="admin"]) [data-admin-upload],html:not([data-site-upload-role="admin"]) input[type="file"]{display:none!important}</style>
-<script src="admin-uploads.js?v=20261209a"></script>
+<script src="admin-uploads.js?v=20261220-local1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>เรียนไทย · 泰语学习面板</title>
@@ -438,7 +438,8 @@ input:focus,textarea:focus{border-color:var(--gold-dim)}
 .cb:hover .tip{opacity:1}
 .axis{display:flex;gap:5px;font-size:9px;color:var(--mute)}
 .axis span{flex:1;text-align:center}
-.dataline{display:flex;gap:10px;margin-top:14px}
+.dataline{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.dataline [hidden]{display:none}
 .mini{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:8px;
   padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;transition:color .15s,border-color .15s}
 .mini:hover{color:var(--gold-soft);border-color:var(--gold-dim)}
@@ -1614,7 +1615,11 @@ header::after,.hero::after{display:none}
 .brand{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
 .brand .thai{font-size:29px;line-height:1.45;color:var(--accent)}
 .brand h1{margin:0;font-size:17px;font-weight:650}
-#cloudBadge{margin-top:0!important;line-height:1.5}
+#thaiSync{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 9px;color:var(--mute);font-size:12px;line-height:1.5}
+#cloudBadge[data-problem]{color:var(--err)}
+#thaiSync button{border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;min-height:36px;padding:0 4px}
+#thaiSync button[hidden]{display:none}
+#thaiSync button:disabled{color:var(--mute)}
 #studyTools{display:flex;gap:8px;align-items:center;margin:0 0 14px}
 #studyTools a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink2);min-height:42px}
 #studyTools a .wfc-icon{font-size:18px}
@@ -2055,6 +2060,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 
 <div class="wrap">
 <div id="studyTools">
+
   <button id="rateBtn" class="rateBtn" onclick="cycleRate()" title="播放倍速">语速 ×1</button>
 </div>
 
@@ -2064,6 +2070,9 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
   <div class="brand">
     <div class="thai">เรียนไทย</div>
     <h1>泰语学习面板</h1>
+    <div id="thaiSync"><span id="cloudBadge" role="status">本地模式</span>
+      <button id="syncNow" type="button" hidden onclick="syncStudy('manual')">立即同步</button>
+    </div>
   </div>
   <!-- 2026-10 回退：学习进度信息恢复为 4 张统计卡（压成一行小字后不够醒目）。
        记录页不再重复放卡；头部与「今天已学」由 refreshStats/updateTodayStat 刷新 -->
@@ -2130,6 +2139,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
       <div class="axis" id="axis"></div>
       <div class="dataline">
         <button class="mini" onclick="exportData()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-download"/></svg>导出数据</button>
+        <button id="recoverThai" class="mini" type="button" hidden onclick="recoverThai()">恢复本机旧记录</button>
         <button class="mini" data-admin-upload onclick="if(AdminUploads.allowed())document.getElementById('fileIn').click()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-upload"/></svg>导入数据</button>
         <button class="mini danger" onclick="resetAll()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-trash"/></svg>清空</button>
         <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importData(this)">
@@ -3740,12 +3750,15 @@ const CATS=[...new Set(DECK.map(r=>r[0]))];
 const TIERS={1:"高频",2:"常用",3:"进阶"};
 
 /* ================= 状态 ================= */
-const KEY="thaiStudyV1";
+// 独立版继续使用原键。站点旧记录没有可靠的账号归属，原样保留，不自动读入任何账号。
+const STANDALONE=!window.Site&&!document.querySelector('script[src^="../../"]');
+const LEGACY_KEY="thaiStudyV1",LEGACY_OWNER=LEGACY_KEY+"|owner";
+let KEY=STANDALONE?LEGACY_KEY:LEGACY_KEY+"|guest";
 
 /* ================= 早中晚三时段 + 全天任务 + 欠账记账（2026-10 UX 改版） =================
    时段与飞书推送(8:30/13:30/21:30)对齐：早=跟读 · 午=词卡 · 晚=组字；全天=学满 15 分钟。
    必须用 var 且声明在 state=load() 之前：ensureSchema 跨天结算欠账时要用 DAY_SLOTS，
-   const/let 会踩 TDZ（和 _cloudMe 是同一个坑）。 */
+   const/let 会踩 TDZ。 */
 /* 2026-10-24 再改版：每时段 = 计划文档里的独立子任务清单（不再是单个聚合任务）。
    auto 项由面板计数自动打勾（rd/cards/bd）；面板外的动作（影子跟读/泛听/精听/口语…）手动勾，
    勾选存 state.today.checks[slotId][idx]，跨天随 today 重置并参与欠账结算。
@@ -3875,7 +3888,7 @@ function debtTryPay(kind){ // 当天同类任务已达标 → 销一笔同类历
   if(idx<0)return false;
   const item=state.debt.splice(idx,1)[0];
   state.debtPaid.m[kind]=1;
-  save(); // 立即落盘：只设 trkDirty 要等几秒后的 flush，窗口内刷新会让已销的账复活
+  saveLocal(); // 计时达到目标也会销账，只在本机落盘，下一次练习再带上。
   const nm=kind==="total"?"学满 15 分钟":((DAY_SLOTS.find(function(x){return x.id===kind;})||{}).name||kind);
   if(typeof showToast==="function")showToast("🎉 已销账："+item.d+"「"+nm+"」· 还欠 "+state.debt.length+" 笔");
   return true;
@@ -3890,19 +3903,14 @@ function debtTick(){ // 页面开着时：过点未完成的时段记账；顺�
   if(ch){trkDirty=true;renderToday();}
 }
 
-let state=load();
-ensureSchema();
-// 云同步层变量必须前置声明：renderAll→tab→save→queueCloudSync 会在启动时读取它们，
-// 放在文件末尾会导致 TDZ 崩溃（按钮点了没反应的根因）
-let _cloudMe=null,_syncTimer=null;
-// cloudBoot 完成前禁止任何自动上行：登录用户的空/旧本地若在云合并前被 trkCloud 抢推，
-// 会整份覆盖云端（saveCloudState 是替换式写入）。合并是并集语义，晚推 1-2 秒无损失。
-var _cloudBooted=false;
-// 每格变体网络字体的加载标记也必须前置：renderAll→tab→applyVars→loadVarFonts 在启动时就会读它，
-// 声明留在文件末尾会踩 TDZ（和上面 _cloudMe 同一个坑）
+// 确认会话后才读取对应的本地存档，避免登录用户先读到访客记录。
+let state;
+const studySync={uid:null,ready:false,closed:false,timer:0,busy:false,dirty:0,revision:0,
+  localSig:"",remoteSig:null,baseAt:0,baseRows:null,writeFailed:false};
+// 每格变体网络字体的加载标记必须前置，renderAll→tab→applyVars 启动时会读它。
 let _varFontsLoaded=false;
 function load(){
-  try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s;}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object"&&!Array.isArray(s))return s;}catch(e){}
   return {ms:[0,0,0,0,0,0],logs:[],known:[],activeTab:"road",auto:{},cnt:{},blind:[],freeze:0,makeup:[]};
 }
 /* 老数据迁移：补齐自动计时(auto)/计数(cnt)/今日任务(today)字段；today 跨天自动重置。
@@ -3928,12 +3936,35 @@ function ensureSchema(){
   }
   if(!state.today.checks||typeof state.today.checks!=="object")state.today.checks={};
 }
-function save(){state.updatedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(state));if(typeof queueCloudSync==="function")queueCloudSync();}
+function saveLocal(){
+  if(!studySync.ready||studySync.closed)return;
+  state.updatedAt=Date.now();
+  // 待传标记与数据原子落盘，不包含在导出文件或上传载荷中。
+  try{
+    const stored=studySync.uid?{...state,_pendingSync:studySync.dirty?true:undefined,
+      _baseAt:studySync.baseAt||undefined,_baseRows:studySync.dirty?studySync.baseRows:undefined}:state;
+    localStorage.setItem(KEY,JSON.stringify(stored));
+    studySync.writeFailed=false;
+  }catch(e){
+    studySync.writeFailed=true;
+    setCloudBadge("本机保存失败，请导出备份",true);
+  }
+}
+function save(){
+  if(!studySync.ready||studySync.closed)return;
+  if(!studySync.uid){saveLocal();return;}
+  const sig=studySignature(state);
+  const changed=sig!==studySync.localSig;
+  studySync.localSig=sig;
+  if(changed)studySync.dirty=++studySync.revision;
+  saveLocal();
+  if(changed){showSyncState();scheduleSync();}
+}
 
 /* ================= 通用 ================= */
 function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function tab(t){
-  state.activeTab=t;save();
+  state.activeTab=t;saveLocal();
   ["road","log","deck","alpha","build","tone","read","type","rec"].forEach(x=>{
     document.getElementById("sec-"+x).classList.toggle("on",x===t);
     const button=document.getElementById("tb-"+x);
@@ -4030,7 +4061,6 @@ function updateTodayStat(map){
 
 /* ================= 路线（极简落地：hero + 一行进度 + 折叠计划区） ================= */
 let _planOpen=false;
-try{_planOpen=localStorage.getItem(KEY+"|plan")==="1";}catch(e){}
 function togglePlan(){
   _planOpen=!_planOpen;
   try{localStorage.setItem(KEY+"|plan",_planOpen?"1":"0");}catch(e){}
@@ -4359,7 +4389,17 @@ async function importData(inp){
     state=s;ensureSchema();save();renderAll();alert("导入成功 ✓");
   }catch(error){alert(error.message||'导入失败。');}finally{inp.value='';}
 }
-function resetAll(){if(confirm("确定清空所有学习数据？此操作不可恢复。")){localStorage.removeItem(KEY);state=load();renderAll();}}
+function resetAll(){
+  if(studySync.busy){showToast("同步结束后再清空");return;}
+  if(!confirm("确定清空本机的学习记录？未同步的进度将丢失。"))return;
+  clearSyncTimer();
+  localStorage.removeItem(KEY);
+  studySync.dirty=0;studySync.baseAt=0;studySync.baseRows=null;studySync.remoteSig=null;
+  state=load();ensureSchema();debtCatchUp();
+  renderAll();
+  studySync.localSig=studySignature(state);
+  showSyncState();
+}
 
 /* ================= 词库 ================= */
 let curCat="全部";
@@ -5007,7 +5047,7 @@ const INFO={
   log:{title:"学习记录 · 自动计时与数据说明",html:`
     <div class="isec"><h5>自动计时（iOS 图书式）</h5>打开页面<b>且有操作</b>就开始计时：点击 / 触摸 / 键盘 / 滚动 / 播放音频都算活跃。切后台、切标签页<b>立即暂停</b>；页面在前台但发呆超过 <b>3 分钟</b>也暂停（防止挂机灌水）；音频还在播（文章循环 / 发音）则继续计。数据<b>每 30 秒</b>写入本机，离开页面时立即保存；云端上传按<b>每 2 分钟</b>节流 + 退后台/关页时补传一次。开多个标签页时只有最近操作的那个计时，不会重复。</div>
     <div class="isec"><h5>手动补记</h5>面板外的学习（泰剧 / 视频课 / 纸质书）自动计不到，用上方表单补记。自动分钟 + 补记分钟会合并进：累计分钟、14 天柱状图、热力图、连续天数（每天合计 ≥15 分钟算 1 天）。</div>
-    <div class="isec"><h5>数据安全</h5>数据保存在浏览器本地（localStorage），登录后自动云同步（后写覆盖策略：以最近更新的设备为准）。换设备或清缓存前记得「导出数据」。</div>
+    <div class="isec"><h5>数据安全</h5>学习记录先保存在本机。登录并开启自动同步后，练习进度约每两分钟合并上传一次。单纯计时或切换页面不会触发上传。换设备前可点「立即同步」，清缓存前请导出数据。</div>
     <div class="isec"><h5>打卡建议</h5>保连续性 &gt; 保强度：加班崩盘日也至少把「今日任务」的刷 5 张卡做完（约 10 分钟），视频欠账挪周末补。难受的时候看看热力图上自己点亮的格子。</div>`},
   blind:{title:"盲听进度 · 记录与用法",html:`
     <div class="isec"><h5>这是什么</h5>「盲听」= <b>不看字幕</b>听一段泰语（泰剧片段 / 播客 / 歌），估一下<b>听懂了几成</b>记下来。计划里把「同一段素材听懂几成」列为<b>唯一的客观进步指标</b>——背了多少词、学了多久都是投入，只有盲听成数是真的「听力产出」。</div>
@@ -6752,12 +6792,12 @@ function renderBuild(){
 /* ================= 自动计时（iOS 图书式，2026-09 用户确认参数） =================
    - 页面可见 且（3 分钟内有交互 或 音频在播）→ 计秒；点击/触摸/键盘/滚动都算交互
    - 切后台/切标签立即暂停；前台发呆超 3 分钟暂停；睡眠唤醒的大间隔不计（防挂机灌水）
-   - 本地每 30 秒落盘 + 退后台/关页立即落盘；云端每 2 分钟节流上传 + 退后台/关页补传
+   - 每 30 秒、退后台或关页时在本机落盘；计时不单独触发云端读写
    - 多标签页心跳互斥：只有最近交互的标签页计时，不重复计 */
-const TRK_IDLE=180000,TRK_FLUSH=30000,TRK_CLOUD=120000;
+const TRK_IDLE=180000,TRK_FLUSH=30000;
 const TRK_TAB=Math.random().toString(36).slice(2)+Date.now().toString(36);
-let trkLastAct=Date.now(),trkLastTick=Date.now(),trkDirty=false,trkCloudDirty=false;
-let trkLastFlush=0,trkLastCloud=0,trkLastHb=0,trkLive=false,trkUiTick=0,trkUiMin=-1;
+let trkLastAct=Date.now(),trkLastTick=Date.now(),trkDirty=false;
+let trkLastFlush=0,trkLastHb=0,trkLive=false,trkUiTick=0,trkUiMin=-1;
 function trkTouch(){trkLastAct=Date.now();}
 function trkSetLive(on){
   if(trkLive===on)return;
@@ -6785,22 +6825,10 @@ function trkWriteHb(){
   trkLastHb=Date.now();
   try{localStorage.setItem(KEY+"|hb",JSON.stringify({id:TRK_TAB,t:Date.now()}));}catch(e){}
 }
-function trkPersist(){ // 轻量本地落盘：不触发 1.2s 云防抖（云端走 trkCloud 节流通道）
+function trkPersist(){
   if(!trkDirty)return;
   trkDirty=false;trkLastFlush=Date.now();
-  state.updatedAt=Date.now();
-  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-}
-function trkCloud(force){
-  if(!_cloudMe||!window.Site)return;
-  if(!_cloudBooted)return; // 等 cloudBoot 的合并/采用落地后再放行上行
-  if(!hasLocalData())return; // 近空本地(仅自动计时)不上行：防空设备把云端刷成最新、旧设备反向拉取被清空
-  if(!force&&Date.now()-trkLastCloud<TRK_CLOUD)return;
-  trkLastCloud=Date.now();trkCloudDirty=false;
-  trkPersist(); // 上传前保证本地已最新
-  Site.saveCloudState("thai",cloudPayload()).then(ok=>{
-    setCloudBadge(ok?"☁ 已同步":"☁ 同步失败（数据已存本机，联网后自动补同步）",ok);
-  }).catch(()=>{});
+  saveLocal();
 }
 function trkTick(){
   const now=Date.now();
@@ -6812,12 +6840,11 @@ function trkTick(){
     if(dt>0&&dt<=10){ // dt>10 秒 = 睡眠/休眠唤醒的空洞，不计入
       const d=todayStr();
       state.auto[d]=(state.auto[d]||0)+dt;
-      trkDirty=true;trkCloudDirty=true;trkWriteHb();
+      trkDirty=true;trkWriteHb();
       if(!trkLive)trkSetLive(true);
     }
   }else if(trkLive){trkSetLive(false);}
   if(trkDirty&&now-trkLastFlush>=TRK_FLUSH)trkPersist();
-  if(trkCloudDirty&&now-trkLastCloud>=TRK_CLOUD)trkCloud(true);
   if(++trkUiTick%15===0){ // 每 15 秒刷一次「今天已学」，分钟数变了才动 DOM
     const m=todayMinNow();
     if(m!==trkUiMin){trkUiMin=m;updateTodayStat();renderToday();}
@@ -6832,14 +6859,14 @@ function trkCount(kind){
   state.cnt[kind]=(state.cnt[kind]||0)+1;
   const slotOf={rd:"morning",cards:"midday",bd:"night"};
   if(slotOf[kind]){debtRevalidate();debtTryPay(slotOf[kind]);} // 当天补上即销账；已达标再销一笔历史欠账
-  trkDirty=true;trkPersist(); // 行为计数立即落盘，防刷新丢失
+  save(); // 真正翻卡、组字或跟读才记录一次学习变化。
   renderToday();checkBadges();
 }
 document.addEventListener("visibilitychange",()=>{
+  if(!studySync.ready||studySync.closed)return;
   if(document.visibilityState==="hidden"){
     trkSetLive(false);
     trkPersist();                    // 退后台立即保存
-    if(trkCloudDirty)trkCloud(true); // 并补传一次云端
   }else{
     trkLastTick=Date.now(); // 回前台：后台时段丢弃，从当下重新计
     trkTouch();             // 进入页面即活跃（iOS 图书式：打开书就开始计时）
@@ -6848,12 +6875,13 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",()=>{
   trkPersist();
-  if(trkCloudDirty)trkCloud(true);
+  syncStudy("leave");
 });
+window.addEventListener("online",()=>syncStudy("online"));
 ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
   document.addEventListener(ev,trkTouch,{passive:true,capture:true}));
 document.addEventListener("scroll",trkTouch,{passive:true,capture:true});
-setInterval(trkTick,1000);
+let trkTimer=0;
 
 /* ================= 今日任务定义（渲染在 renderRoad 的 hero / planTasks） ================= */
 /* 2026-10：原 TODAY_TASKS 四任务已升级为 DAY_SLOTS 早中晚三时段 + DAY_TOTAL 全天任务
@@ -6889,14 +6917,14 @@ function checkBadges(){
   BADGES.forEach(b=>{try{if(b.f())earned.push(b.id);}catch(e){}});
   if(!Array.isArray(state.badges)){ // 首次迁移：静默结算已有成就，不弹解锁提示
     state.badges=earned;
-    save();renderBadges();
+    saveLocal();renderBadges();
     return;
   }
   const fresh=earned.filter(id=>!state.badges.includes(id));
   if(!fresh.length)return;
   fresh.forEach(id=>state.badges.push(id));
   _bdgJust=fresh.slice();
-  save();renderBadges();
+  saveLocal();renderBadges();
   const b=BADGES.find(x=>x.id===fresh[0]);
   showToast("解锁成就 · "+(b?b.i+" "+b.n:"新徽章")+(fresh.length>1?" 等 "+fresh.length+" 个":""));
 }
@@ -8174,17 +8202,80 @@ document.getElementById("inDate").value=todayStr();
 const _bd=document.getElementById("blindDate");if(_bd)_bd.value=todayStr(); // 盲听记录默认今天
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 applyTheme(); // 主题要在首帧前落地，避免深色闪一下再切浅色
-applyRateUI();
-debtCatchUp(); // 启动补记历史欠账（从没打开面板的日子按「当天是否学满 15 分钟」判）
-save();        // lastVisit/debt 落盘（此时 _cloudMe 还是 null，不会触发云推送）
-renderAll();
-
-/* ============ 云同步层（未配置/未登录时自动降级为纯本地） ============ */
-function setCloudBadge(txt,ok){
-  let b=document.getElementById("cloudBadge");
-  if(!b){b=document.createElement("div");b.id="cloudBadge";document.querySelector(".brand").appendChild(b);}
-  b.textContent=txt;
-  b.style.cssText="display:inline-block;margin-top:8px;font-size:11.5px;padding:3px 12px;border-radius:99px;border:1px solid "+(ok?"rgba(79,182,143,.5)":"var(--line)")+";color:"+(ok?"var(--jade)":"var(--mute)");
+/* ============ 站点按账号存档，独立版只在本机读写 ============ */
+function setCloudBadge(text,problem=false){
+  const el=document.getElementById("cloudBadge");
+  el.textContent=text;
+  el.toggleAttribute("data-problem",problem);
+}
+function autoSyncOn(){return Site.autoSyncEnabled?.()!==false;}
+function canAutoSync(){
+  return studySync.uid&&!studySync.closed&&autoSyncOn()&&!Site.cloudPaused?.()&&navigator.onLine!==false;
+}
+function showSyncState(){
+  if(studySync.closed||studySync.writeFailed||!studySync.uid)return;
+  if(studySync.dirty)setCloudBadge(autoSyncOn()?"本机已保存 · 待同步":"本机已保存 · 待手动同步");
+  else if(!autoSyncOn())setCloudBadge("仅手动同步");
+  else if(Site.cloudPaused?.()||navigator.onLine===false)setCloudBadge("本机模式 · 离线");
+  else setCloudBadge("自动同步已开启");
+}
+// 旧记录没有 uid。只在用户核对当前账号后合并一次，保留原件，后续登录不重复认领。
+function showRecovery(){
+  const btn=document.getElementById("recoverThai");
+  btn.hidden=true;
+  if(!studySync.uid||studySync.closed)return;
+  try{btn.hidden=!!localStorage.getItem(LEGACY_OWNER)||!localStorage.getItem(LEGACY_KEY);}catch(e){}
+}
+async function recoverThai(){
+  if(!studySync.uid||studySync.busy||studySync.closed)return;
+  try{
+    const me=await Site.sessionUser();
+    if(studySync.closed||me?.uid!==studySync.uid||localStorage.getItem(LEGACY_OWNER))return;
+    const account=me.email||me.nickname||me.uid;
+    if(!confirm("请确认这台设备上的旧泰语记录是你本人的。\n\n恢复后会与账号 "+account+" 的进度合并，并按首页设置同步到该账号。其他账号将无法再认领。\n\n确认恢复？"))return;
+    const verified=await Site.sessionUser();
+    if(studySync.closed||studySync.busy||verified?.uid!==me.uid||localStorage.getItem(LEGACY_OWNER))return;
+    const data=JSON.parse(localStorage.getItem(LEGACY_KEY),(k,v)=>
+      ["__proto__","prototype","constructor"].includes(k)?undefined:v);
+    if(!data||!Array.isArray(data.known)||!Array.isArray(data.logs))throw new Error();
+    const before=JSON.stringify(state),dirty=studySync.dirty;
+    localStorage.setItem(KEY+"|bak",before);
+    // 先锁定归属。磁盘写满时保留原件和再次恢复的机会。
+    localStorage.setItem(LEGACY_OWNER,me.uid);
+    try{
+      state=JSON.parse(before);
+      mergeCloudData(data);
+      state.srs={...data.srs,...state.srs};
+      state.type={...data.type,...state.type};
+      ensureSchema();debtRevalidate();
+      if(studySignature(state)!==studySync.localSig)studySync.dirty=++studySync.revision;
+      saveLocal();
+      if(studySync.writeFailed)throw new Error();
+    }catch(e){
+      state=JSON.parse(before);
+      studySync.dirty=dirty;
+      localStorage.removeItem(LEGACY_OWNER);
+      throw e;
+    }
+    renderAll();
+    studySync.localSig=studySignature(state);
+    showSyncState();scheduleSync();
+    showToast("旧记录已合并到本机，原件已保留");
+  }catch(e){showToast("未能恢复，请检查账号和本机存储空间");}
+  finally{showRecovery();}
+}
+// PostgreSQL 的 JSON 对象字段顺序可能不同。稳定序列化也用于历史记录去重。
+function studyJson(value){
+  return JSON.stringify(value,(_,v)=>v&&typeof v==="object"&&!Array.isArray(v)
+    ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+}
+function studySignature(s){
+  // 计时、浏览、偏好和由时间自动产生的徽章/欠账只随学习变化一同上传。
+  const score=x=>[x?.rounds||0,x?.best||0,x?.hist||[]],b=s.build||{};
+  return studyJson([s.ms||[0,0,0,0,0,0],s.msOver||{},s.logs||[],s.known||[],s.cnt||{},
+    s.today?.checks||{},b.solved||{},b.wrong||{},b.seen||{},b.rnd?.n||0,b.rnd?.ok||0,
+    s.fc?.weak||{},score(s.fc),score(s.wfc),score(s.tq),s.tq?.perTone||{},score(s.sen),
+    s.blind||[],s.rec||[],s.makeup||[]]);
 }
 /* 云同步载荷：全部学习状态一个对象（build 组字进度此前从未上云，2026-09 起纳入） */
 function cloudPayload(){
@@ -8198,48 +8289,22 @@ function cloudPayload(){
     sen:state.sen||null,rec:Array.isArray(state.rec)?state.rec:[],
     updatedAt:state.updatedAt||Date.now()};
 }
-/* 本地是否有「真实学习数据」——登录首次上行前的判断。
-   全新设备 load() 出来的默认壳（logs/known 空、ms 全 0、cnt/auto 空对象、build/fc/wfc 均无）
-   必须判为 false：saveCloudState 内部用 Date.now() 当 updated_at，空设备一旦上行，
-   云端时间戳会被刷成当前时刻，真正有数据的旧设备下次刷新时 cloudTs>localTs 成立、
-   反向拉取到这份空数据，学习记录被清空。这道守卫是防数据丢失的关键，不能省。 */
-function hasLocalData(){
-  try{
-    if(Array.isArray(state.logs)&&state.logs.length)return true;
-    if(Array.isArray(state.known)&&state.known.length)return true;
-    if(Array.isArray(state.ms)&&state.ms.some(function(x){return x>0;}))return true;
-    if(state.cnt&&Object.keys(state.cnt).length)return true;
-    if(Array.isArray(state.debt)&&state.debt.length)return true; // 欠账也是真实数据（说明这台设备用过至少一天）
-    if(Array.isArray(state.blind)&&state.blind.length)return true; // 盲听记录（功能4）
-    if(Array.isArray(state.rec)&&state.rec.length)return true;     // 跟读录音自评（功能6）
-    // build/fc 启动即被初始化成空骨架（bdState 塞 {solved:{},wrong:{},rnd:{n:0,ok:0}}、state.fc={}
-    // 再被 renderDeck 补成 {weak:{},hist:[],scope}），truthy 但无实质内容，必须深度判断实质：
-    var b=state.build;
-    if(b&&(Object.keys(b.solved||{}).length||Object.keys(b.wrong||{}).length||(b.rnd&&b.rnd.n>0)))return true;
-    var f=state.fc;
-    if(f&&(Object.keys(f.weak||{}).length||(Array.isArray(f.hist)&&f.hist.length)))return true;
-    // 故意不判 state.auto（trkTick 打开即累加的计时）、state.wfc（结构随练习演化、空骨架难辨）、
-    // today/badges（ensureSchema 初始化）：这些全新设备一加载就非空，纳入判断会让空设备误判为
-    // 「有数据」而抢先上行——saveCloudState 内部用 Date.now() 当 updated_at，云端被刷成最新，
-    // 旧设备下次刷新 cloudTs>localTs 成立、反向拉取到近空数据，学习记录被清空（不可逆）。
-    // 漏判只是这台设备数据暂不主动上云（仍在 cloudPayload 内，随其他字段触发时一起上传），
-    // 误判却会清空旧设备——宁可漏判不可误判。
-    return false;
-  }catch(e){return false;}
-}
 /* 字段级合并：把云端数据 d 并入本地 state（多设备各有增量时用，调用前须已备份 KEY|bak）。
    原则「幂等 + 宁少勿丢」：
-   - 并集类（known/badges/logs/fc.hist）：两边都保留，按内容去重——重复合并结果不变；
+   - 单词和日志有共同基线时保留双方的删除动作。旧档恢复及徽章、练习历史以并集去重；
    - 计数类（auto/cnt/today/build.rnd/fc.weak）：按 key 取 max。不取和：本设备「拉取合并→
      推回云端」后再刷新会把已并入的数再加一遍，和会虚增；max 幂等，代价是两台同周期各自
      练习时轻微低估总量，对个人学习统计可接受；
-   - ms（0→1→2 手动循环状态）与 wfc/scope（偏好类）：无法从数据判断谁更新，整份取云端，
-     本机版本已在备份里，真被顶掉可从 KEY|bak 找回。 */
-function mergeCloudData(d){
+   - 手动里程碑和题型偏好有待传修改时优先留在本机。 */
+function studyRows(data){
+  if(!data)return null;
+  return JSON.parse(JSON.stringify({known:data.known||[],logs:data.logs||[]}));
+}
+function mergeCloudData(d,base=null){
   function uniqArr(a,b){ // 并集去重：本机在前，云端独有的追加在后
     const seen=new Set(),out=[];
     (Array.isArray(a)?a:[]).concat(Array.isArray(b)?b:[]).forEach(function(x){
-      const k=typeof x==="string"?x:JSON.stringify(x);
+      const k=typeof x==="string"?x:studyJson(x);
       if(!seen.has(k)){seen.add(k);out.push(x);}
     });
     return out;
@@ -8249,9 +8314,19 @@ function mergeCloudData(d){
     if(b&&typeof b==="object")for(const k in b){out[k]=Math.max(out[k]||0,b[k]||0);}
     return out;
   }
-  if(Array.isArray(d.ms))state.ms=d.ms;
-  state.logs=uniqArr(state.logs,d.logs);
-  state.known=uniqArr(state.known,d.known);
+  if(!studySync.dirty&&Array.isArray(d.ms))state.ms=d.ms;
+  for(const name of ["logs","known"]){
+    let local=state[name],remote=d[name];
+    // 仅把双方上次都见过、后来消失的项当作删除。无时间戳的旧档不用于推断云端删除。
+    if(Array.isArray(base?.[name])&&Array.isArray(local)&&Array.isArray(remote)){
+      const old=new Set(base[name].map(studyJson)),here=new Set(local.map(studyJson));
+      const there=new Set(remote.map(studyJson));
+      remote=remote.filter(x=>!old.has(studyJson(x))||here.has(studyJson(x)));
+      if(studySync.baseAt&&d.updatedAt>=studySync.baseAt)
+        local=local.filter(x=>!old.has(studyJson(x))||there.has(studyJson(x)));
+    }
+    state[name]=uniqArr(local,remote);
+  }
   state.auto=maxMap(state.auto,d.auto);
   state.cnt=maxMap(state.cnt,d.cnt);
   state.badges=uniqArr(state.badges,d.badges);
@@ -8280,12 +8355,16 @@ function mergeCloudData(d){
       rnd:{n:Math.max((L&&L.rnd&&L.rnd.n)||0,(b&&b.rnd&&b.rnd.n)||0),
            ok:Math.max((L&&L.rnd&&L.rnd.ok)||0,(b&&b.rnd&&b.rnd.ok)||0)}};
   }
-  const f=d.fc,F=state.fc;
-  if(f||F){
-    state.fc={weak:maxMap(F&&F.weak,f&&f.weak),hist:uniqArr(F&&F.hist,f&&f.hist),
-      scope:(f&&f.scope)||(F&&F.scope)||"all"};
+  for(const key of ["fc","wfc"]){
+    const local=state[key]||{},remote=d[key];
+    if(!remote)continue;
+    const merged=studySync.dirty?{...remote,...local}:{...local,...remote};
+    merged.hist=uniqArr(local.hist,remote.hist);
+    merged.rounds=Math.max(local.rounds||0,remote.rounds||0);
+    merged.best=Math.max(local.best||0,remote.best||0);
+    if(key==="fc")merged.weak=maxMap(local.weak,remote.weak);
+    state[key]=merged;
   }
-  if(d.wfc)state.wfc=d.wfc;
   // 欠账：并集去重（欠账是账号级的，任何一台记的账都算数）；结算过的日子同样并集
   state.debt=uniqArr(state.debt,d.debt);
   state.debtDone=uniqArr(state.debtDone,d.debtDone);
@@ -8314,16 +8393,94 @@ function mergeCloudData(d){
   // 跟读录音自评记录（功能6，录音 blob 不上云，只同步评分记录）：并集去重
   state.rec=uniqArr(state.rec,d.rec);
 }
-function queueCloudSync(){
-  if(!_cloudMe||!window.Site)return;
-  if(!_cloudBooted)return; // 同 trkCloud：cloudBoot 完成前不放行
-  if(!hasLocalData())return; // 同 trkCloud：无真实学习数据不推送，避免空设备覆盖云端
-  clearTimeout(_syncTimer);
-  _syncTimer=setTimeout(async()=>{
-    const ok=await Site.saveCloudState("thai",cloudPayload());
-    if(ok){trkLastCloud=Date.now();trkCloudDirty=false;} // 动作触发的同步已带上计时数据，节流通道免重复上传
-    setCloudBadge(ok?"☁ 已同步":"☁ 同步失败（数据已存本机，联网后自动补同步）",ok);
-  },1200);
+function clearSyncTimer(){
+  clearTimeout(studySync.timer);
+  studySync.timer=0;
+}
+function scheduleSync(){
+  // 从第一笔改动起合并两分钟。持续答题不会无限推迟，失败后不轮询。
+  if(studySync.timer||!studySync.dirty||!canAutoSync())return;
+  studySync.timer=setTimeout(()=>{studySync.timer=0;syncStudy("batch");},120000);
+}
+function mergeStudyDoc(doc){
+  if(doc!==null&&(!doc?.data||typeof doc.data!=="object"||Array.isArray(doc.data)))
+    throw new Error("云存档格式异常");
+  const data=doc?.data;
+  const signature=studySignature(data||{});
+  let changed=false;
+  // 云档没变时，保留本机正要提交的取消掌握、删除日志等操作。
+  if(data&&(!studySync.dirty||signature!==studySync.remoteSig)){
+    const before=JSON.stringify(state);
+    try{
+      const d=JSON.parse(JSON.stringify(data));
+      if(!studySync.dirty&&!Object.keys(state.auto).length&&!state.debt.length&&studySignature(state)===studySignature({})){
+        // 新设备只接收允许跨设备同步的字段，保留设备自己的界面状态。
+        for(const k of Object.keys(cloudPayload()))if(d[k]!=null)state[k]=d[k];
+      }else mergeCloudData(d,studySync.baseRows);
+      ensureSchema();
+      debtRevalidate();
+      if(JSON.stringify(state)!==before){
+        try{localStorage.setItem(KEY+"|bak",before);}catch(e){}
+        renderAll();
+        changed=true;
+      }
+      studySync.localSig=studySignature(state);
+    }catch(error){
+      state=JSON.parse(before);
+      throw error;
+    }
+  }
+  studySync.remoteSig=signature;
+  studySync.expected=Site.learningSignature?.(data);
+  studySync.baseAt=data?.updatedAt||0;
+  studySync.baseRows=studyRows(data);
+  if(changed)saveLocal();
+}
+async function syncStudy(reason){
+  const sync=studySync,manual=reason==="manual",boot=reason==="boot";
+  if(!sync.uid||sync.closed||sync.busy||(!boot&&!manual&&!sync.dirty))return;
+  if(!manual&&!canAutoSync()){showSyncState();return;}
+  clearSyncTimer();
+  sync.busy=true;
+  const button=document.getElementById("syncNow");
+  document.getElementById("recoverThai").disabled=true;
+  button.disabled=true;
+  const uid=sync.uid;
+  try{
+    if(manual)setCloudBadge("正在同步…");
+    // 打开页面可以复用缓存。每批写入前重新读取，合并其他设备对同一份云档的修改。
+    const doc=await Site.loadCloudState("thai",{uid,strict:true,fresh:!boot});
+    if(sync.closed||(!manual&&!autoSyncOn()))return;
+    mergeStudyDoc(doc);
+    if(sync.dirty&&!boot){
+      if(!manual&&!canAutoSync()){showSyncState();return;}
+      const revision=sync.dirty;
+      const snapshot=JSON.parse(JSON.stringify(cloudPayload()));
+      const sig=studySignature(snapshot);
+      if(sig!==sync.remoteSig){
+        const saved=await Site.saveCloudState("thai",snapshot,{uid,fresh:manual,expected:sync.expected});
+        if(sync.closed)return;
+        if(saved!==true)throw new Error("未能保存云存档");
+        sync.remoteSig=sig;
+        sync.expected=Site.learningSignature?.(snapshot);
+        sync.baseAt=snapshot.updatedAt;
+        sync.baseRows=studyRows(snapshot);
+      }
+      // 请求期间新答题仍留在队列中，旧请求的成功回调不能清除下一批。
+      if(sync.dirty===revision){sync.dirty=0;saveLocal();}
+    }
+    if(sync.closed||sync.writeFailed)return;
+    if(sync.dirty){showSyncState();scheduleSync();}
+    else if(boot)showSyncState();
+    else setCloudBadge("已同步");
+  }catch(e){
+    if(sync.closed||sync.writeFailed)return;
+    setCloudBadge(sync.dirty?"同步失败 · 已留在本机":"读取失败 · 可重试",true);
+  }finally{
+    sync.busy=false;
+    button.disabled=false;
+    document.getElementById("recoverThai").disabled=false;
+  }
 }
 /* ================= 每格变体用的网络字体 =================
    格子里的三色小字和弹窗放大对照依赖这几款 Google 字体（Sarabun / Prompt 页头已加载、Mali 已内嵌）。
@@ -8341,81 +8498,62 @@ function loadVarFonts(){
   document.head.appendChild(l);
 }
 
+window.addEventListener("site:sync-mode",()=>{
+  clearSyncTimer();
+  showSyncState();
+  scheduleSync();
+});
+window.addEventListener("storage",event=>{if(event.key===LEGACY_OWNER)showRecovery();});
+window.addEventListener("site:account-change",()=>{
+  if(studySync.closed||STANDALONE)return;
+  trkPersist();
+  studySync.closed=true;
+  clearSyncTimer();
+  clearInterval(trkTimer);
+  document.body.inert=true;
+  location.reload();
+});
 (async function cloudBoot(){
-  if(!window.Site){setCloudBadge("本地模式");return;}
-  try{
-    const ok=await Site.init();
-    if(!ok){setCloudBadge("本地模式（云服务未配置）");return;}
-    const me=await Site.currentUser();
-    if(!me){setCloudBadge("本地模式 · 未登录（登录首页账号可跨设备同步）");return;}
-    _cloudMe=me;
-    const doc=await Site.loadCloudState("thai");
-    _cloudBooted=true; // 云数据已到手，后续合并同步执行无竞态，放行自动上行
-    const d=doc&&doc.data?doc.data:null;
-    /* 2026-10 再修：不再比较时间戳决定「谁覆盖谁」。云端 updated_at 是服务器「写入时刻」
-       （saveCloudState 内部 Date.now()），与本地 state.updatedAt「保存时刻」不可比——
-       两台都有数据时各自都判自己不比云端旧、轮流整份覆盖云端，
-       表现为「两台都显示已上传却互相同步不到」。mergeCloudData 是幂等的
-       （并集去重、计数取 max，重复合并结果不变），所以只要云端和本机都有数据就无条件合并；
-       合并没产生变化则不推送，避免每次刷新都白写一遍云端。 */
-    if(d&&hasLocalData()){
-      const before=JSON.stringify(state);
-      try{localStorage.setItem(KEY+"|bak",JSON.stringify(state));}catch(e){} // 合并前备份，可从 thaiStudyV1|bak 找回
-      mergeCloudData(d);
-      ensureSchema(); // 云端 today 可能已跨天，落地前再校验一次
-      debtRevalidate(); // 云端把 today 计数带回来后，今天已补上的欠账立刻销掉
-      if(JSON.stringify(state)!==before){
-        state.updatedAt=Date.now();
-        localStorage.setItem(KEY,JSON.stringify(state));
-        renderAll();
-        queueCloudSync(); // 把并集上行，云端成为两台设备的合集
-        setCloudBadge("☁ 已合并云端与本机数据（合并前已备份）",true);
-      }else{
-        setCloudBadge("☁ 云同步已开启（"+me.nickname+"）",true); // 本机已包含云端全部数据
-      }
-    } else if(d){
-      /* 本机无数据（新设备）：直接整份采用云端 */
-      if(d.ms)state.ms=d.ms;
-      if(d.logs)state.logs=d.logs;
-      if(d.known)state.known=d.known;
-      if(d.auto)state.auto=d.auto;
-      if(Array.isArray(d.badges))state.badges=d.badges;
-      if(d.cnt)state.cnt=d.cnt;
-      if(d.today)state.today=d.today;
-      if(d.build)state.build=d.build;
-      if(d.fc)state.fc=d.fc; // 抽认卡：薄弱池 + 历史成绩，跨设备接着练
-      if(d.wfc)state.wfc=d.wfc; // 单词抽认：历史成绩 + 范围偏好
-      if(d.tq)state.tq=d.tq; // 声调听辨成绩
-      /* 补齐上几轮遗漏的字段：新设备整份采用云端时，欠账/里程碑覆盖/迁移标记也要带过来，
-         否则新设备会丢掉这些（此前 adopt 分支只逐字段列到 wfc 为止） */
-      if(Array.isArray(d.debt))state.debt=d.debt;
-      if(Array.isArray(d.debtDone))state.debtDone=d.debtDone;
-      if(d.msOver)state.msOver=d.msOver;
-      if(d.msMigrated)state.msMigrated=d.msMigrated;
-      if(Array.isArray(d.blind))state.blind=d.blind;
-      if(typeof d.freeze==="number")state.freeze=d.freeze;
-      if(Array.isArray(d.makeup))state.makeup=d.makeup;
-      if(d.freezeEarned)state.freezeEarned=d.freezeEarned;
-      if(d.sen)state.sen=d.sen;
-      if(Array.isArray(d.rec))state.rec=d.rec;
-      if(d.lastVisit)state.lastVisit=d.lastVisit;
-      state.updatedAt=doc.updatedAt||Date.now();
-      ensureSchema();
-      debtRevalidate(); // 采用云端数据后按最新计数重验今天的欠账
-      localStorage.setItem(KEY,JSON.stringify(state));
-      renderAll();
-      setCloudBadge("☁ 已从云端恢复最新数据",true);
-    } else if(hasLocalData()){
-      // 云端为空或比本地旧，且本地确有学习数据 → 登录时主动上行一次。
-      // 修复「两台都登录却不同步」：此前 else 分支只亮徽章不推送，旧设备数据除非登录后
-      // 又产生新的学习动作（save→queueCloudSync），否则永远上不了云，新设备自然拉不到。
-      const okPush=await Site.saveCloudState("thai",cloudPayload());
-      setCloudBadge(okPush?"☁ 已上传本地数据（"+me.nickname+"）":"☁ 上传失败（数据已存本机，联网后自动补同步）",okPush);
-    } else {
-      setCloudBadge("☁ 云同步已开启（"+me.nickname+"）",true);
+  const wrap=document.querySelector(".wrap");
+  let me=null;
+  if(window.Site){
+    wrap.inert=true;
+    setCloudBadge("正在确认账号…");
+    try{if(await Site.init())me=await Site.sessionUser();}
+    catch(e){/* 无法确认账号时，只使用独立的访客空间。 */}
+  }
+  if(studySync.closed)return;
+  if(me?.uid)KEY=LEGACY_KEY+"|uid:"+encodeURIComponent(me.uid);
+  state=load();
+  ensureSchema();
+  try{_planOpen=localStorage.getItem(KEY+"|plan")==="1";}catch(e){}
+  if(me?.uid){
+    studySync.uid=me.uid;
+    if(state._pendingSync===true)studySync.dirty=++studySync.revision;
+    delete state._pendingSync;
+    studySync.baseAt=state._baseAt||0;
+    delete state._baseAt;
+    studySync.baseRows=state._baseRows||null;
+    delete state._baseRows;
+    const cached=Site.cachedLearning?.(me.uid,"thai");
+    // 只有已在这个账号合并过的版本能用作基线，不能拿陌生缓存跳过首次合并。
+    if(studySync.baseAt&&cached?.doc?.data?.updatedAt===studySync.baseAt){
+      studySync.baseRows=studyRows(cached.doc.data);
+      studySync.remoteSig=studySignature(cached.doc.data);
     }
-  }catch(e){setCloudBadge("本地模式");}
-  finally{_cloudBooted=true;} // 异常/未登录也要放行，避免本地模式下永远堵住（未登录时 _cloudMe 门仍拦着）
+    document.getElementById("syncNow").hidden=false;
+    showRecovery();
+    showSyncState();
+  }else setCloudBadge(STANDALONE?"本地模式":"访客 · 仅存本机");
+  studySync.ready=true;
+  applyRateUI();
+  debtCatchUp();
+  renderAll();
+  studySync.localSig=studySignature(state);
+  wrap.inert=false;
+  trkLastAct=trkLastTick=Date.now();
+  trkTimer=setInterval(trkTick,1000);
+  if(canAutoSync())await syncStudy("boot");
 })();
 
 /* PWA：注册 Service Worker（可安装到桌面 + 离线可用；注册失败静默降级，不影响页面） */
