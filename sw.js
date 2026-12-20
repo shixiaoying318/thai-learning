@@ -27,9 +27,9 @@
               v9→v10 强制刷新。
    2026-12-04(5)：补齐全库 871 条例句发音（ex-audio.js 390→1261 条），此前扩展词例句无离线音频。
               ex-audio.js 是缓存优先的懒加载包，v10→v11 强制刷新。 */
-const CACHE = "thai-v11";
+const CACHE = "thai-v12";
 const CORE = ["./", "./index.html", "./core-audio.js", "./manifest.webmanifest", "./icons/icon-1024.png",
-  "admin-uploads.js?v=20261220-local1", "theme.js?v=20261120", "theme.css?v=20261120"];
+  "admin-uploads.js?v=20261220-local1", "theme.js?v=20261220-ui2", "theme.css?v=20261220-ui2"];
 // 保留 v11 及已下载的音频，更新页面时无需重下整套离线包。
 const AUDIO_TTL = 24 * 60 * 60 * 1000;
 const AUDIO_STAMP = "X-Study-Audio-Cached-At";

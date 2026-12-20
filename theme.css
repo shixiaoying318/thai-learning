@@ -1,4 +1,4 @@
-/* 全站只共享昼夜偏好；各页保留自己的布局、字体和配色主题。 */
+/* 全站共享昼夜偏好和交互控件，保留各页配色。 */
 html[data-site-theme="light"] {
   color-scheme: light;
   --site-bg:#f6f5f0; --site-panel:#fffef9; --site-panel2:#eeede5;
@@ -156,4 +156,71 @@ html[data-site-theme="dark"] {
   html[data-site-page="chiangmai"][data-site-theme="dark"] :is(.tabs,.fact,.spot,.tw,.food,.mapbox,footer,.tab-btn,.spot .idx,.chip.solid) { background:var(--site-panel); }
   html[data-site-page="chiangmai"][data-site-theme="dark"] :is(.shot,.warn,tbody tr:nth-child(even) td) { background:var(--site-panel2); }
   html[data-site-page="chiangmai"][data-site-theme="dark"] :is(.tw a.nav,.food .price,td.pr) { color:#edb5ad; }
+}
+
+/* Shared interaction colors, without changing individual page backgrounds. */
+html[data-ui-area]{
+ --ui-accent:var(--site-accent);--ui-paper:var(--site-panel);--ui-ink:var(--site-text);
+ --ui-muted:var(--site-muted);--ui-soft:var(--site-panel2);--ui-border:var(--site-border);
+ --ui-corner:18px;
+}
+html[data-ui-area="portal"]{--ui-accent:#156c63;--ui-paper:#fff;--ui-soft:#e9f5ef;--ui-border:#d5e6de;--ui-ink:#223f43;--ui-muted:#536f73}
+html[data-ui-area="portal"][data-site-theme=dark]{--ui-paper:#1b1c2b;--ui-ink:#f4f3ff;--ui-muted:#b7bacf;--ui-border:#36374e;--ui-soft:#282940;--ui-accent:#b2b6ff}
+html:is([data-ui-area="korean"],[data-ui-area="english"],[data-ui-area="japanese"],[data-ui-area="tibetan"]){
+ --ui-ink:var(--ink,var(--site-text));--ui-muted:#526574;--ui-paper:var(--panel,var(--site-panel));--ui-soft:var(--panel2,var(--site-panel2));--ui-border:var(--line,var(--site-border));--ui-accent:var(--blue-deep,#34577d)
+}
+html[data-ui-area=korean]{--ui-accent:#2b5da3}
+html[data-ui-area=english]{--ui-accent:#214373}
+html[data-ui-area=japanese]{--ui-accent:#923d40}
+html[data-ui-area=tibetan]{--ui-accent:#873c46}
+html[data-ui-area=thai]{--ui-accent:var(--site-warm)}
+html[data-site-theme=dark]:is([data-ui-area=korean],[data-ui-area=english],[data-ui-area=japanese],[data-ui-area=tibetan]){--ui-accent:#accaef;--ui-muted:var(--site-muted);--ui-ink:var(--site-text);--ui-paper:var(--site-panel);--ui-soft:var(--site-panel2);--ui-border:var(--site-border)}
+html[data-site-theme=dark]:is([data-ui-area=japanese],[data-ui-area=tibetan]){--ui-accent:#ffb9af}
+html[data-ui-area] .ui-icon{width:1.18em;height:1.18em;display:inline-block;flex:none;vertical-align:-.2em;pointer-events:none;color:inherit;overflow:visible}
+html[data-ui-area] :where(button,a[href],input,select,textarea,[role=button],summary){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html[data-ui-area] :where(a,button,input,select,textarea,summary,[role=button],[tabindex]):focus-visible{outline:3px solid var(--ui-accent);outline-offset:3px}
+html[data-ui-area] :where(button:enabled,a[href],[role=button]):active{filter:brightness(.92)}
+html[data-ui-area]:not([data-ui-area=thai]) #site-theme-toggle{
+ color:var(--ui-accent);border:1px solid var(--ui-border);background:var(--ui-paper);
+ width:44px;height:44px;min-width:44px;min-height:44px;box-shadow:0 3px 12px #14233b13;
+ font-size:18px;transition:box-shadow .16s,scale .16s;right:max(14px,env(safe-area-inset-right));
+}
+html[data-ui-area] #site-theme-toggle:active{scale:.94}
+html[data-ui-area] a.ui-home{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:5px;
+ box-sizing:border-box;min-height:40px;min-width:44px;max-width:100%;padding:6px 14px 6px 10px!important;
+ font:600 14px/1.35 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif!important;
+ border-radius:99px!important;border:1px solid var(--ui-border)!important;color:var(--ui-accent)!important;
+ background:var(--ui-paper)!important;opacity:1!important;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 2px 7px #14233b09;
+}
+html[data-ui-area] a.ui-home .ui-icon{width:16px;height:16px;stroke-width:2.2}
+@media(max-width:680px){
+ html[data-ui-area] :is(input[type=search],input[type=email],input[type=password],input[type=text],input:not([type]),textarea):not([readonly]){font-size:16px}
+ html[data-ui-area] a.ui-home{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-ui-area]{scroll-behavior:auto!important}
+ html[data-ui-area] *,html[data-ui-area] *::before,html[data-ui-area] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+@media print{html[data-ui-area] #site-theme-toggle,html[data-ui-area] a.ui-home{display:none!important}}
+
+/* The theme switch belongs to the top of each document, clear of sticky navigation. */
+html[data-ui-area="thai"] #studyTools #site-theme-toggle{color:var(--accent);min-width:44px;width:44px;min-height:44px;border-radius:50%}
+html[data-ui-area=portal] :is(.language-button,.lane,.stab,.tile,.ovsec,.chip,.row){transition-property:border-color,box-shadow,transform}
+html[data-ui-area=portal] .portal-lock{color:var(--ui-accent)}
+html[data-ui-area=portal] .logo small{text-wrap:balance}
+@media(prefers-reduced-motion:reduce){html[data-ui-area] *,html[data-ui-area] *::before,html[data-ui-area] *::after{animation-delay:0s!important;transition-delay:0s!important}}
+@media(max-width:360px){html[data-ui-area=login] .coderow input{flex-basis:100%}html[data-ui-area=login] .coderow .btn{width:100%}}
+@media screen{
+  html[data-ui-area]:not([data-ui-area=thai]) #site-theme-toggle{position:absolute}
+  html[data-ui-area] #site-theme-toggle.ui-inbar{position:static;flex:none;margin:0}
+  html[data-ui-area] :is(.progress-strip,.topline).ui-has-toggle{padding-right:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  html[data-ui-area] .topline.ui-has-toggle{padding-right:0}
+  html[data-ui-area] .ui-has-toggle .save-state{flex:1;min-width:80px}
+  html[data-ui-area] .ui-has-toggle .save-state #syncStatus{overflow-wrap:anywhere}
+  html:is([data-ui-area=portal],[data-ui-area=login],[data-ui-area=admin]) .topbar{position:relative}
+  html:is([data-ui-area=portal],[data-ui-area=login],[data-ui-area=admin]) .topbar #site-theme-toggle{top:50%;right:12px;transform:translateY(-50%);box-shadow:none;color:var(--ui-accent);background:var(--ui-soft);border:none}
+  html[data-ui-area=admin] .pg-head{width:100%;font-family:inherit;text-align:left;border:0;cursor:pointer}
+  @media(max-width:540px){html[data-ui-area=portal] .topbar #site-theme-toggle{top:13px;transform:none}}
+  @media(max-width:420px){html[data-ui-area] .ui-has-toggle .save-state{font-size:11.5px;line-height:1.45;gap:3px}}
 }
