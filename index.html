@@ -1580,6 +1580,60 @@ html[data-site-theme="light"] body{
   .wfc-score{padding:0 0 10px}.wfc-ring{width:72px;font-size:19px}
   .wfc-summary{margin:0}.wfc-review{max-height:68px;margin:4px 0 8px}
   :is(#wfcBox,#nwBox,#senBox,#fcBox) .wfc-primary{min-height:44px}.wfc-secondary{margin-top:6px}}
+/* 抽认：先回忆，再核对或请求提示。 */
+.pm-freq .recall-memory{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:12px}
+.pm-freq .recall-memory span{padding:3px 8px;background:var(--wash);color:var(--ink2);border-radius:9px}
+.pm-freq .recall-memory b{color:var(--accent)}
+#wfcBox .wfc-set>[hidden]{display:none}
+#wfcBox .wfc-scopes{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+#wfcBox .wfc-scopes button{justify-content:space-between;padding-inline:clamp(8px,3vw,15px)}
+#wfcBox .wfc-scopes small{font-variant-numeric:tabular-nums;font-weight:600}
+#wfcBox .wfc-primary:disabled{background:var(--track);color:var(--ink2)}
+#wfcBox .wfc-progress{gap:9px;min-width:0}
+#wfcBox .wfc-progress strong{line-height:1.25}
+#wfcBox .wfc-progress small{white-space:nowrap}
+#wfcBox .recall-amber{color:var(--accent)}
+#wfcBox .recall-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#wfcBox .recall-actions button{padding:12px 4px;min-height:52px;background:var(--wash);font-size:15px;font-weight:650;border-radius:17px}
+#wfcBox .recall-actions .recall-yes{background:var(--cta);color:#331d07}
+#wfcBox .recall-verify .recall-yes{background:var(--ok-bg);color:var(--ok)}
+#wfcBox .recall-verify .recall-miss{background:var(--err-bg);color:var(--err)}
+#wfcBox .recall-actions .wfc-icon{font-size:18px}
+#wfcBox .recall-verify p{font-size:14px;color:var(--ink2);margin:0 0 12px;text-align:center}
+#wfcBox .recall-checked{min-height:29px}
+#wfcBox .recall-key{max-width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;overflow-wrap:anywhere}
+#wfcBox .recall-key .wfc-listen{width:48px;height:48px;font-size:22px;margin:3px 0 9px;box-shadow:none}
+#wfcBox .recall-key strong{font-size:clamp(25px,7vw,32px);line-height:1.4;color:var(--cream)}
+#wfcBox .recall-key b{margin-top:3px;font-size:19px;line-height:1.4;color:var(--cream)}
+#wfcBox .recall-key small{font-size:15px}
+#wfcBox .recall-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-radius:17px;background:var(--wash);margin:0 0 17px;padding:11px 0}
+#wfcBox .recall-stats>div{display:grid;gap:1px;align-content:center;font-size:13px}
+#wfcBox .recall-stats>div+div{border-left:1px solid var(--hair)}
+#wfcBox .recall-stats b{font-size:21px;line-height:1.3}
+#wfcBox .recall-stats small{font-size:12px}
+#wfcBox .recall-stats>div>small{color:var(--ink2)}
+#wfcBox .wfc-review small{white-space:nowrap}
+#wfcBox .wfc-review .wfc-zh{max-width:38%;overflow-wrap:anywhere}
+#wfcBox .wfc-review .thai,.wfc-playfield>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:370px){
+  #wfcBox .wfc-mode{font-size:12px;min-height:60px}
+  #wfcBox .wfc-progress{gap:5px;font-size:12px}
+  #wfcBox .wfc-progress .wfc-count{gap:1px}
+  #wfcBox .wfc-progress .wfc-icon{font-size:14px}
+  #wfcBox .wfc-progress strong{font-size:14px}
+  #wfcBox .wfc-set{gap:12px}
+  #wfcBox .wfc-secondary button{font-size:12px}
+}
+@media(min-width:560px) and (max-height:480px){
+  #wfcBox .wfc-set{align-items:end}
+  #wfcBox .wfc-stage{padding:6px}
+  #wfcBox .recall-key strong{font-size:22px}
+  #wfcBox .recall-key b{font-size:15px}
+  #wfcBox .recall-stats{padding:5px 0;margin:0 0 6px}
+  #wfcBox .recall-stats>div{display:flex;align-items:center;justify-content:center;gap:6px}
+  #wfcBox .recall-stats b{font-size:15px}
+}
+
 @media(prefers-reduced-motion:no-preference){
   :is(.fc-mask,.pm-mask,.info-mask).on :is(#wfcBox,#nwBox,#senBox,#fcBox){animation:wfcShow .22s ease-out}
   @keyframes wfcShow{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}}
@@ -2188,7 +2242,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
     <div><h2>单词库 <button class="infoBtn" onclick="openInfo('deck')" title="用法与发音说明" aria-label="词库用法与发音说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2><div class="sub" id="dkSub"></div></div>
     <div class="dk-tools">
       <button class="varbtn wfc-entry" onclick="nwOpen()" title="今日新词：引导过 12 个未学词（听音→摹写→认读），完成自动勾午段「学 12 新词」任务"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-book"/></svg>今日新词</button>
-      <button class="varbtn wfc-entry" onclick="wfcOpen()" title="单词抽认：听音选义 / 看义选词，对已掌握的词做验收"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg>单词抽认</button>
+      <button class="varbtn wfc-entry" onclick="wfcOpen()" title="单词抽认：听音、认读、反向回忆，可只抽今日学过的词"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg>单词抽认</button>
       <button class="varbtn wfc-entry" onclick="senOpen()" title="组句练习：看中文，把打乱的泰语词块按正确语序点回去（P0 验收「用结构词连句」）"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-sentence"/></svg>组句练习</button>
       <label class="switch"><input type="checkbox" id="hideKnown" onchange="renderDeck(1)"> 隐藏已掌握</label>
       <button class="chip" id="sortBtn" onclick="toggleDeckSort()">排序：分类</button>
@@ -2420,7 +2474,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
     <g id="wf-copy"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></g>
   </defs>
 </svg>
-<!-- 单词抽认弹窗：听音选义 / 看义选词，复用 fc 骨架，由 wfcRender* 渲染进 #wfcBox -->
+<!-- 单词抽认弹窗：先回忆再核对，复用 fc 骨架，由 wfcRender* 渲染进 #wfcBox -->
 <div class="fc-mask" id="wfcMask" onclick="if(event.target===this)wfcClose()">
   <div class="fc-box wfc-box" id="wfcBox" role="dialog" aria-modal="true" aria-label="单词抽认" tabindex="-1"></div>
 </div>
@@ -4070,7 +4124,7 @@ function togglePlan(){
 function heroGo(kind){
   if(kind==="deck"){
     tab("deck");
-    const i=DECK.findIndex(r=>!state.known.includes(r[1]));
+    const i=nwPick(1)[0]?.i??-1;
     openWordIdx(i>=0?i:0);
   }else if(kind==="build"){
     tab("build");
@@ -4450,10 +4504,10 @@ function deckCardHTML(o,bi){const{r,i}=o,kn=state.known.includes(r[1]);
     <div class="wcard ${kn?"known":""}" style="animation-delay:${Math.min(bi%20*22,300)}ms;cursor:pointer"
       tabindex="0" onkeydown="if(event.target===this&&event.key===\'Enter\')openWordIdx(${i})" title="点卡片 = 手写板：笔顺演示 + 四线描红" onclick="openWordIdx(${i})">
       <div class="top"><div class="thai">${r[1]}</div>
-        <button class="playbtn" aria-label="播放 ${r[1]} 发音" id="pb${i}" onclick="event.stopPropagation();speak('${r[1]}','pb${i}')">${wfcIcon("speaker")}</button></div>
+        <button class="playbtn" aria-label="播放 ${r[1]} 发音" id="pb${i}" onclick="event.stopPropagation();wfcStudy(DECK[${i}][1]);speak('${r[1]}','pb${i}')">${wfcIcon("speaker")}</button></div>
       <div class="ipa">${r[2]}<span class="tier t${r[7]||2}" title="词频：${TIERS[r[7]||2]}${fqTip}">${TIERS[r[7]||2]}</span>${kn?'<span class="ktag">✓ 已掌握</span>':""}</div>
       <div class="zh">${r[3]}<small>${r[4]}</small></div>
-      ${r[5]!=="—"?`<div class="ex"><button class="playbtn exsay" id="exs${i}" title="播放例句" onclick="event.stopPropagation();speak('${r[5]}','exs${i}')">${wfcIcon("speaker")}</button><span class="thai">${r[5]}</span>${r[6]?`<small class="exzh">${r[6]}</small>`:""}</div>`:""}
+      ${r[5]!=="—"?`<div class="ex"><button class="playbtn exsay" id="exs${i}" title="播放例句" onclick="event.stopPropagation();wfcStudy(DECK[${i}][1]);speak('${r[5]}','exs${i}')">${wfcIcon("speaker")}</button><span class="thai">${r[5]}</span>${r[6]?`<small class="exzh">${r[6]}</small>`:""}</div>`:""}
       <button class="kn ${kn?"on":""}" aria-pressed="${kn}" onclick="event.stopPropagation();toggleKnown('${r[1]}')">${wfcIcon(kn?"check":"plus")}${kn?"已掌握":"标记掌握"}</button>
     </div>`;}
 function paintDeck(){
@@ -4497,12 +4551,14 @@ function renderDeck(reset){
   paintDeck();
 }
 function toggleKnown(w){
+  wfcStudy(w);
   const k=state.known.indexOf(w);
   k>=0?state.known.splice(k,1):state.known.push(w);
   save();renderDeck();refreshStats();renderRadar(); // 词汇维跟着掌握数走
 }
 /* 单词手写板：复用摹写弹窗（笔顺引擎已支持多字母词）· 认读 = 大字 + 读音 + 释义同屏 */
 function openWord(thai,rom,mean,pos,ex,exzh){
+  wfcStudy(thai);
   trkCount("cards"); // 今日任务/徽章计数：翻词卡
   const romLine=[rom,mean,pos&&pos!=="—"?pos:""].filter(Boolean).join(" · ");
   const hasEx=ex&&ex!=="—";
@@ -4516,7 +4572,7 @@ function openWord(thai,rom,mean,pos,ex,exzh){
       ? `口语字幕出现 <b>${fmt(os)}</b> 次 · 常用度 <b>#${rank}</b> · 新闻 ${n} 次 · 维基 ${k} 次`
       : `口语字幕未单独收录（词组被分词拆开）· 新闻 ${n} 次 · 维基 ${k} 次`;
   }
-  pmOpen({char:thai,rom:romLine,loopText:thai,exText:hasEx?ex:"",freq:freqTxt,
+  pmOpen({char:thai,rom:romLine,loopText:thai,exText:hasEx?ex:"",freq:freqTxt+wfcMemoryLine(thai),
     words:hasEx?`<button class="playbtn exsay" id="pmExSay" onclick="sayPmEx()" title="播放例句">${wfcIcon("speaker")}</button><span class="thai exline" style="font-size:17px" onclick="sayPmEx()" title="点例句也能播">${ex}</span>${exzh?`<small class="exzh">${exzh}</small>`:""}`:"",
     wordsTitle:"例句",origin:"",isWord:true,say:()=>speak(thai)});
 }
@@ -4928,6 +4984,10 @@ document.addEventListener("keydown",e=>{
 
     if(on("pmMask")||on("infoMask")||!wfcQ||e.ctrlKey||e.metaKey||e.altKey)return; // 单词抽认：数字选择、0=不认识、Backspace 撤销；详情弹窗开着时不透传
     if(e.key==="Backspace"){e.preventDefault();wfcUndo();}
+    else if(e.repeat||wfcQ.done||wfcQ.lock)return;
+    else if(e.key===" "&&wfcQ.step==="ask"&&e.target.id==="wfcBox"){e.preventDefault();wfcReveal("check");}
+    else if(e.key.toLowerCase()==="h")wfcReveal("hint");
+    else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();wfcJudge(e.key==="ArrowRight");}
     else if(/^[1-4]$/.test(e.key))wfcAnswer(+e.key-1);
     else if(e.key==="0")wfcDontKnow();
     return;
@@ -4979,14 +5039,15 @@ document.addEventListener("wheel",e=>{ // 桌面滚轮同规则
 const INFO={
   deck:{title:"词库 · 用法与发音说明",html:`
     <div class="isec"><h5>怎么用</h5>点卡片 = 手写板：笔顺演示 + 四线格描红，大字 + 读音 + 释义同屏认读；点右上 ▶ 听单词发音；学会的点「标记掌握」，勾上顶部「隐藏已掌握」就只剩生词。描红时淡色引导词出现后跟着写，动画按视觉从左到右逐字母演示（与实际笔顺或略有出入），红圈 = 起笔头。<br><b>例句</b>：每张卡下方的泰语例句配了一行中文小字——先自己认例句、猜意思，再对中译。<b>词频三档</b>：卡片上的小徽章标 高频 / 常用 / 进阶；点右上「排序：词频」把高频词排到最前，先啃每天真会碰到的 75 个。</div>
-    <div class="isec"><h5>今日新词</h5>对应午段核心任务「学 12 个新词」的<b>引导流程</b>：自动挑 12 个还没掌握的词（词频高的优先），每个词<b>自动读 3 遍</b>，可 ✍ 打开手写板摹写、认读例句，学会了点「✅ 记住了」自标、下一个。<b>过完一轮自动勾掉午段「学 12 新词」任务，并自动衔接本组抽认验收</b>（3 秒倒计时进入，可跳过）：🔊 听音选义 / 📖 看义选词逐词验收，<b>答对才坐实掌握、答错摘回未掌握并进错题复习</b>——学完不算完，验收通过才算数。中途关掉不影响已标的词，没过完的下次还会再出现。</div>
-    <div class="isec"><h5>单词抽认</h5>用<b>听音选义</b>和<b>看义选词</b>检查记忆，也可以混合出题。选好范围和题量后开始。已掌握少于 4 个词时会从全库抽题。<br>答错的词会转回未掌握，误选可撤销。点<b>不认识，查看详情</b>会记为错题，关闭详情后继续下一题。结算时可以单独重练错题。</div>
+    <div class="isec"><h5>今日新词</h5>每组最多 12 词，优先学没接触过的高频词。看过的卡片会加入「今日学习」，包括跳过的词。「记住了」只记录本轮自评，学完可直接抽认这组词。</div>
+    <div class="isec"><h5>单词抽认</h5>先在心里说出答案，再核对。需要选项时点「给点提示」。三种方向各自安排复习，自动标记掌握需要跨天独立答对。</div>
     <div class="isec"><h5>发音说明</h5><b>词库单词</b>用 Google 泰语音源（离线内嵌，声调清晰可分——原先的微软音源中平/低/高三调轮廓几乎重合，听不出声调差）；<b>字母、组字音节、例句</b>仍为微软泰语神经语音。全部离线可用，手机无网也能播放。机器音准确但略机械——真实语感靠泰剧和歌曲喂；个别声调拿不准的词去 <b>thai-language.com</b> 听真人发音。音标为近似 Paiboon 方案，仅供辅助。</div>`},
   wfc:{title:"单词抽认 · 玩法说明",html:`
-    <div class="isec"><h5>三种题型</h5><b>听音选义</b>时，听泰语发音，从四个中文释义中选出答案。点扬声器可以重听。<br><b>看义选词</b>时，根据中文释义选择对应的泰文。泰文使用课本带圈的书写体。<br><b>混合出题</b>会随机穿插这两种题型。</div>
-    <div class="isec"><h5>范围和题量</h5>每次打开会沿用上次的设置。已掌握的词不足 4 个时，系统会从全库抽题。</div>
-    <div class="isec"><h5>答错和复习</h5>答错的词会转回未掌握。点<b>不认识，查看详情</b>也会计入错题，打开后可以听发音、练书写、看例句。关闭详情会继续下一题。误选时可撤销，结束后也可以单独重练错题。</div>
-    <div class="isec"><h5>键盘快捷键</h5><b>1–4</b> 选择 · <b>0</b> 不认识 · <b>Backspace</b> 撤销 · <b>Esc</b> 关闭当前弹窗。中途退出不结算本轮。</div>`},
+    <div class="isec"><h5>先想，再核对</h5>听音或看泰文想中文，也可以看中文想泰语。混合模式会穿插三种题型。点「想起来了」看答案，按实际情况选「想对了」或「想错了」。</div>
+    <div class="isec"><h5>提示与重练</h5>「给点提示」显示四个选项，选对记为模糊。「不认识」会打开详情。题量允许时，错词隔 3 题再练一次。结算只统计初答，提示和错词可一起重练。</div>
+    <div class="isec"><h5>今日学习</h5>按本机日期记录实际看过的新词卡、词库点读和详情、完成听打及抽认作答的词。相同的词只计一次，没学过的词只可能作为干扰选项。更新前的旧记录没有逐词日期。</div>
+    <div class="isec"><h5>复习与掌握</h5>陌生或模糊的词 10 分钟后到期。独立想起后隔 1、3、7 天复习，最长间隔 30 天。各个练过的方向都要独立答对 3 个不同日期才会自动标记掌握。使用提示或答错会重新累计该方向，已掌握的词也会移出。词库仍可手动标记。</div>
+    <div class="isec"><h5>快捷键</h5>空格核对，H 提示，1–4 选项，0 不认识，← 想错了，→ 想对了，Backspace 撤销，Esc 退出。退出保留已作答的单词记录。</div>`},
   alpha:{title:"字母表 · 字体与声调规则",html:`
     <div class="isec"><h5>怎么练</h5>点辅音卡 / 元音卡 = <b>直接听单字母音</b>：辅音统一按「字母+占位 อ」读一个音节（如 ก→กอ、ข→ขอ）；只想听音就点卡片，想进详情（书写演示 + 四线格摹写 + 字体对照）点卡片右上的 <b>✎</b>。<b>进辅音详情弹窗会自动播「字母+代表词」词组音</b>（如 ก ไก่，传统记法帮认读），弹窗里点「🔤 单音」随时切回本音；弹窗点灰色空白处关闭。<br>声调不在这里练：规则看下面的总表，<b>听辨与训练去「组字练习」的关4 · 五调对战</b>（同一声母+元音只换声调符，五调连打）。</div>
     <div class="isec"><h5>字母抽认（右上 🎴 开始抽认）</h5>认读自测：每轮<b>随机抽 20 个</b>，只给字形，自己判「认识 / 不认识」。辅音 44 + 元音 25 <b>混在一起抽</b>（真实阅读里两类本来就混着出现），另有<b>薄弱</b>（只抽答错过的）和<b>到期</b>（间隔重复该复习的）两个筛选范围。<br>
@@ -5588,40 +5649,126 @@ function fcRenderResult(g,rate,ok,n){
 function fcDetail(t,i){if(t==="c")openTCons(i);else openTVow(i);}
 function fcAgainWrong(){if(fcQ&&fcQ.wrong.length)fcStart(fcQ.wrong);}
 
-/* ================= 单词抽认（听音选义 / 看义选词） =================
-   词库的「验收」环节：把标记掌握的词拿来出题，答错说明还没真记住。
-   题型可在开始前自选：混合（听音/看义随机混出，默认）、只听音选义、只看义选词。
-   默认只抽「已掌握」的词，不足 4 个自动回退全库；错题进本轮清单，结算页可点开手写板复习。
-   与字母抽认共用 fc-mask / fc-box 外壳、撤销栈与结算习惯，数据存 state.wfc 随登录云同步。 */
-const WFC_N=10;
-/* 每轮题数可选：0=全部（干扰项始终从全库取，题数只决定出多少题） */
-const WFC_NOPTS=[[10,"10 题"],[20,"20 题"],[0,"全部"]];
-/* 题型可选：mix=听音/看义随机混出（默认），listen=只听音选义，meaning=只看义选词。
-   [值, 名称, 图标, 一句话说明] */
-const WFC_MODES=[["mix","混合出题","shuffle","随机练习听音和看义"],["listen","听音选义","speaker","听泰语，选中文释义"],["meaning","看义选词","book","看中文，选泰语单词"]];
-function wfcN(){const n=wfcSt().n;return WFC_NOPTS.some(x=>x[0]===n)?n:WFC_N;}
-function wfcPickN(n){wfcSt().n=n;save();wfcRenderStart(".wfc-amounts .on");}
-function wfcMode(){const m=wfcSt().mode;return WFC_MODES.some(x=>x[0]===m)?m:"mix";}
-function wfcPickMode(m){
-  wfcSt().mode=m;save();
-  if(m!=="meaning"){ensureWordAudio();ensureDeckAudio();} // 切到含听音的题型：提前补发音包
-  wfcRenderStart(".wfc-modes .on");
-}
-let wfcScope="known",wfcQ=null;const wfcUndoStack=[];
-let wfcSetList=null,wfcSetLabel=null; // 「本组验收」轮固定词表（今日新词衔接用），结算可原表重开
+/* 单词抽认。每个泰文在词库内唯一，按词存最近学习日和每个方向的复习状态。 */
+const WFC_N=10,WFC_NOPTS=[[10,"10 题"],[20,"20 题"],[0,"全部"]];
+const WFC_MODES=[
+  ["listen","听音回忆","speaker","听发音，想中文意思"],
+  ["read","看词回忆","book","看泰文，想中文意思"],
+  ["meaning","反向回忆","sentence","看中文，想泰语单词"],
+  ["mix","混合出题","shuffle","听音、认读和表达交替练习"]
+];
+const WFC_TYPES=["listen","read","meaning"];
+const WFC_SCOPES={today:"今日学习",due:"到期复习",known:"已掌握",all:"全库"};
+const WFC_LEVELS=["陌生","模糊","初记","熟悉","已掌握"];
+const WFC_WORDS=DECK.map((r,i)=>({r,i}));
+let wfcScope="all",wfcQ=null;
+const wfcUndoStack=[];
 function wfcSt(){
-  if(!state.wfc||typeof state.wfc!=="object")state.wfc={};
-  const f=state.wfc;
+  const f=state.wfc&&typeof state.wfc==="object"&&!Array.isArray(state.wfc)?state.wfc:(state.wfc={});
   if(!Array.isArray(f.hist))f.hist=[];
-  if(f.scope!=="all")f.scope="known";
-  if(!WFC_MODES.some(x=>x[0]===f.mode))f.mode="mix";
+  if(!f.cards||typeof f.cards!=="object"||Array.isArray(f.cards))f.cards={};
+  if(!Object.prototype.hasOwnProperty.call(WFC_SCOPES,f.scope))f.scope="all";
+  if(!WFC_MODES.some(([m])=>m===f.mode))f.mode="listen";
   return f;
 }
+function wfcN(){const n=wfcSt().n;return WFC_NOPTS.some(x=>x[0]===n)?n:WFC_N;}
+function wfcPickN(n){wfcSt().n=n;save();wfcRenderStart(".wfc-amounts .on");}
+function wfcMode(){return wfcSt().mode;}
+function wfcPickMode(m){
+  wfcSt().mode=m;save();
+  if(m==="listen"||m==="mix"){ensureWordAudio();ensureDeckAudio();}
+  wfcRenderStart(".wfc-modes .on");
+}
+// 只挂接真实的学习动作。预取的词表、干扰项、后台发音不改变今日范围。
+function wfcStudy(word){
+  if(!DECK_WORDS.has(word))return;
+  const cards=wfcSt().cards,day=todayStr(),old=cards[word];
+  if(old?.seen===day)return;
+  cards[word]={...old,seen:day};
+  if(typeof saveLocal==="function")saveLocal();else save();
+}
+function wfcMemoryLine(word){
+  const c=wfcSt().cards[word];
+  if(!c)return "";
+  const names={listen:"听音",read:"认读",meaning:"表达"};
+  const items=WFC_TYPES.filter(t=>c[t]).map(t=>{
+    const r=c[t],level=WFC_LEVELS[Number(r.level)]||"待练";
+    const days=Math.min(3,Math.max(0,Number(r.days)||0));
+    const due=r.due<=Date.now()?" · 已到期":"";
+    return `<span>${names[t]} <b>${level}</b> ${days}/3 天${due}</span>`;
+  });
+  return items.length?`<div class="recall-memory">${items.join("")}</div>`:"";
+}
+function wfcDueTypes(card,mode,now){
+  if(!card)return [];
+  return (mode==="mix"?WFC_TYPES:[mode]).filter(t=>card[t]?.due<=now);
+}
 function wfcPool(scope){
-  const all=DECK.map((r,i)=>({r,i}));
-  if(scope==="all")return all;
-  const kn=all.filter(o=>state.known.includes(o.r[1]));
-  return kn.length>=4?kn:all; // 掌握词太少凑不出四选一，回退全库
+  const f=wfcSt(),today=todayStr(),now=Date.now();
+  if(scope==="today")return WFC_WORDS.filter(o=>f.cards[o.r[1]]?.seen===today);
+  if(scope==="due")return WFC_WORDS.filter(o=>wfcDueTypes(f.cards[o.r[1]],f.mode,now).length);
+  if(scope==="known"){
+    const known=new Set(state.known);
+    return WFC_WORDS.filter(o=>known.has(o.r[1]));
+  }
+  return WFC_WORDS.slice();
+}
+function wfcType(card,mode,now){
+  if(mode!=="mix")return mode;
+  const due=wfcDueTypes(card,mode,now);
+  if(due.length)return fcShuffle(due).sort((a,b)=>card[a].due-card[b].due)[0];
+  const weak=WFC_TYPES.filter(t=>card?.[t]?.level<=1);
+  if(weak.length)return fcShuffle(weak)[0];
+  const missing=WFC_TYPES.filter(t=>!card?.[t]);
+  return fcShuffle(missing.length?missing:WFC_TYPES.slice())[0];
+}
+// 普通轮按到期、模糊、错词、已掌握分配 4:3:2:1，余量优先用范围内尚未测过的词补足。
+function wfcDraw(pool,size,mode){
+  const cards=wfcSt().cards,known=new Set(state.known),now=Date.now();
+  const groups=[[],[],[],[],[]],out=[];
+  for(const ans of fcShuffle(pool)){
+    const word=ans.r[1],card=cards[word],type=wfcType(card,mode,now),rec=card?.[type];
+    const group=rec?.due<=now?0:rec?.level===1?1:rec?.level===0?2:known.has(word)?3:4;
+    groups[group].push({ans,type});
+  }
+  [4,3,2,1].forEach((share,i)=>out.push(...groups[i].splice(0,Math.floor(size*share/10))));
+  for(const i of [0,4,1,2,3])out.push(...groups[i].slice(0,size-out.length));
+  return fcShuffle(out);
+}
+// 每次都新建方向记录，撤销时恢复原对象。一天最多增加一次，提示或答错重置该方向。
+function wfcRecord(word,type,result){
+  const cards=wfcSt().cards,card=cards[word]||{},prev=card[type],day=todayStr(),at=Date.now();
+  const independent=result==="ok";
+  const prior=Number(prev?.days)||0;
+  const days=independent?Math.min(6,prior+(prev?.day===day&&prior?0:1)):0;
+  const level=independent?Math.min(4,days+1):result==="hint"?1:0;
+  const wait=[0,1,3,7,14,21,30][days];
+  const next=new Date(at);
+  if(wait)next.setDate(next.getDate()+wait);
+  const due=independent&&prev?.day===day&&prior&&prev.due?prev.due:(wait?next.getTime():at+600000);
+  const rec={at,day,days,level,due,ok:prev?.ok||0,hint:prev?.hint||0,miss:prev?.miss||0};
+  rec[result]++;
+  const updated=cards[word]={...card,seen:day,[type]:rec};
+  const index=state.known.indexOf(word);
+  // 保留旧档或手工标记。出现薄弱项时降级，自动授予掌握要求已测方向均通过。
+  if(!independent&&index>=0)state.known.splice(index,1);
+  else if(index<0&&level===4&&WFC_TYPES.every(t=>!updated[t]||updated[t].level===4))state.known.push(word);
+  return {level,wait,changed:(index>=0)!==state.known.includes(word)};
+}
+// 已有的进度同步批次内按词、按方向合并，旧版存档没记录的方向保留在本机。
+function wfcMergeCards(local={},remote={}){
+  const out={};
+  for(const word of new Set([...Object.keys(local||{}),...Object.keys(remote||{})])){
+    if(!DECK_WORDS.has(word))continue;
+    const a=local?.[word]||{},b=remote?.[word]||{};
+    const merged={seen:(a.seen||"")>(b.seen||"")?a.seen:b.seen};
+    for(const t of WFC_TYPES){
+      const newer=(a[t]?.at||0)>(b[t]?.at||0)?a[t]:b[t];
+      if(newer)merged[t]=newer;
+    }
+    out[word]=merged;
+  }
+  return out;
 }
 function wfcIcon(name){
   const waves=name==="speaker"?'<path class="wave" d="M15.8 8.4a5.1 5.1 0 0 1 0 7.2"/><path class="wave" d="M18.6 5.6a9.1 9.1 0 0 1 0 12.8"/>':"";
@@ -5652,7 +5799,7 @@ function wfcTab(e){
   }
 }
 function wfcOpen(){
-  if(wfcMode()!=="meaning"){ensureWordAudio();ensureDeckAudio();}
+  if(["listen","mix"].includes(wfcMode())){ensureWordAudio();ensureDeckAudio();}
   wfcScope=wfcSt().scope;wfcQ=null;wfcUndoStack.length=0;
   wfcShow();wfcRenderStart();
 }
@@ -5668,20 +5815,54 @@ function wfcCancelPending(){
 function wfcClose(){
   wfcCancelPending();
   document.getElementById("wfcMask").classList.remove("on");
-  wfcQ=null;
+  wfcQ=null;wfcUndoStack.length=0;clearTimeout(wfcRefreshAt);
   if(wfcOpener&&wfcOpener.isConnected)wfcOpener.focus({preventScroll:true});
   wfcOpener=null;
 }
-function wfcBack(){wfcCancelPending();wfcQ=null;wfcRenderStart();}
+function wfcBack(){
+  wfcCancelPending();wfcQ=null;wfcUndoStack.length=0;wfcScope=wfcSt().scope;wfcRenderStart();
+}
+// 设置页在后台跨日或到期后，返回时刷新数量；作答中始终保留原题组。
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&!wfcQ&&document.getElementById("wfcMask").classList.contains("on"))wfcRenderStart();
+});
 
-/* ---------- 视图 1：范围选择 ---------- */
+/* 抽认设置。小词表只缩短本轮，四选一的干扰项另取。 */
+let wfcRefreshAt=0;
+// 只在设置页可见时预约下一次到期或换日，不轮询。
+function wfcScheduleRefresh(){
+  clearTimeout(wfcRefreshAt);
+  if(document.hidden)return;
+  const now=Date.now(),midnight=new Date(now);
+  midnight.setHours(24,0,0,0);
+  let next=midnight.getTime();
+  const {cards,mode}=wfcSt(),types=mode==="mix"?WFC_TYPES:[mode];
+  for(const c of Object.values(cards))for(const t of types){
+    const due=c?.[t]?.due;
+    if(due>now&&due<next)next=due;
+  }
+  wfcRefreshAt=setTimeout(()=>{
+    if(document.hidden||wfcQ||!document.getElementById("wfcMask").classList.contains("on"))return;
+    const target=document.activeElement;
+    const focus=target.closest?.(".wfc-segments");
+    const selector=focus?`.${focus.classList[1]} button:nth-child(${[...focus.children].indexOf(target)+1})`:null;
+    wfcRenderStart(selector);
+  },next-now+80);
+}
 function wfcRenderStart(focus){
-  const f=wfcSt(),kn=state.known.length,last=f.hist[0],mode=wfcMode();
-  const pool=wfcPool(wfcScope),n=Math.min(wfcN()||pool.length,pool.length);
-  const few=wfcScope==="known"&&kn<4;
+  wfcScheduleRefresh();
+  const f=wfcSt(),last=f.hist[0],mode=wfcMode(),sets={};
+  for(const key of Object.keys(WFC_SCOPES))sets[key]=wfcPool(key).length;
+  const total=sets[wfcScope],n=Math.min(wfcN()||total,total);
   const selected=on=>`aria-pressed="${on}"`;
   const desc=WFC_MODES.find(x=>x[0]===mode)[3];
-  const previous=last?`${escapeLogText(last.d.slice(5).replace("-","/"))} · ${last.mode==="all"?"全库":last.mode==="newset"?"新词验收":"已掌握"} · 上轮 ${last.ok}/${last.n}（${last.r}%）`:"";
+  const text={
+    today:total?"今天看过的新词、点读和练习过的词，重复只算一次。":"今天还没有记录。学一张新词卡或点读词库后再来。",
+    due:total?"只复习当前题型中已到期的词。":"当前题型还没有到期词，可以切换到「混合出题」。",
+    known:total?"只抽已掌握的词。提示后答对或答错会移出已掌握。":"还没有已掌握的词，可以先从今日学习或全库开始。",
+    all:"优先复习到期词和薄弱词，也会抽查已掌握的词。"
+  };
+  const previous=last?`上轮 · ${last.mode==="newset"?"新词验收":last.mode==="retry"?"薄弱词":WFC_SCOPES[last.mode]||"抽认"} · ${last.hint==null?"答对":"独立想起"} ${+last.ok}/${+last.n}（${+last.r}%）`:"";
   wfcView(`
     <div class="wfc-top"><h3 class="wfc-title">${wfcIcon("cards")}单词抽认</h3>
       <button class="wfc-tool" onclick="openInfo('wfc')" title="玩法说明" aria-label="玩法说明">${wfcIcon("help")}</button>
@@ -5693,51 +5874,32 @@ function wfcRenderStart(focus){
           `<button class="wfc-mode ${mode===v?"on":""}" ${selected(mode===v)} onclick="wfcPickMode('${v}')">${wfcIcon(ic)}${t}</button>`).join("")}</div>
       </div>
       <div>
-        <div class="wfc-label">抽认范围</div>
-        <div class="wfc-segments wfc-scopes" role="group" aria-label="抽认范围">
-          <button class="${wfcScope==="known"?"on":""}" ${selected(wfcScope==="known")} onclick="wfcPickScope('known')">已掌握 <small>${kn}</small></button>
-          <button class="${wfcScope==="all"?"on":""}" ${selected(wfcScope==="all")} onclick="wfcPickScope('all')">全库 <small>${DECK.length}</small></button>
-        </div>
+        <div class="wfc-label">抽认范围<span>${total} 个词</span></div>
+        <div class="wfc-segments wfc-scopes" role="group" aria-label="抽认范围">${Object.entries(WFC_SCOPES).map(([key,t])=>
+          `<button class="${wfcScope===key?"on":""}" ${selected(wfcScope===key)} onclick="wfcPickScope('${key}')">${t} <small>${sets[key]}</small></button>`).join("")}</div>
       </div>
-      <div>
+      <div ${total?"":"hidden"}>
         <div class="wfc-label">每轮题量</div>
         <div class="wfc-segments wfc-amounts" role="group" aria-label="每轮题量">${WFC_NOPTS.map(([v,lb])=>
-          `<button class="${wfcN()===v?"on":""}" ${selected(wfcN()===v)} onclick="wfcPickN(${v})">${v===0?`全部 <small>${pool.length}</small>`:lb}</button>`).join("")}</div>
+          `<button class="${wfcN()===v?"on":""}" ${selected(wfcN()===v)} onclick="wfcPickN(${v})">${v===0?`全部 <small>${total}</small>`:lb}</button>`).join("")}</div>
       </div>
     </div>
-    <div class="wfc-note">${few?"<strong>已掌握不足 4 个，本轮从全库抽题</strong>":wfcN()>pool.length?`<strong>当前范围有 ${n} 个词，本轮抽 ${n} 题</strong>`:""}答错的词会转回未掌握</div>
-    <button class="wfc-primary" onclick="wfcStart()">${wfcIcon("play")}开始抽认 · ${n} 题</button>
-    ${last?`<div class="wfc-history">${previous}${f.rounds>1?` · 共 ${f.rounds} 轮 · 最好 ${f.best}%`:""}</div>`:""}`,focus);
+    <div class="wfc-note">${text[wfcScope]}</div>
+    <button class="wfc-primary" onclick="wfcStart()" ${n?"":"disabled"}>${wfcIcon("play")}${n?`开始抽认 · ${n} 题`:"暂无可抽认的词"}</button>
+    ${!n&&wfcScope==="today"?`<div class="wfc-secondary"><button onclick="wfcClose();nwOpen()">${wfcIcon("book")}去学新词</button></div>`:""}
+    ${last?`<div class="wfc-history">${previous}</div>`:""}`,focus);
 }
 function wfcPickScope(s){wfcScope=s;wfcSt().scope=s;save();wfcRenderStart(".wfc-scopes .on");}
-
-/* ---------- 视图 2：逐题作答 ---------- */
 function wfcStart(list,label){
-  /* 传 list = 错题重练 / 本组验收：只练这几个词本身，不补齐、不掺新词（干扰项本来就取自全库）；
-     传 label = 验收轮（今日新词学完衔接）：范围记 newset，答对当场标掌握、答错摘掌握；
-     不传 = 常规轮：当前范围洗牌后按所选题数截取 */
-  let items;
-  if(list&&list.length){items=list.slice();}
-  else{
-    const p=fcShuffle(wfcPool(wfcScope)),want=wfcN()||p.length;
-    items=p.slice(0,Math.min(want,p.length));
-  }
-  if(!items.length){showToast("当前范围没有可出题的词");return;}
-  const mode=wfcMode(); // 出题前定住本轮题型：中途改设置不会串到当前这一轮
-  const q=items.map(o=>{
-    const type=mode==="mix"?(Math.random()<.5?"listen":"meaning"):mode;
-    /* 干扰项从全库挑 3 个：两种题型都排除「同泰文」+「同中文释义」。
-       看义选词原先只排同泰文——词库里一旦出现同义/变体词（อะ 与 อ่ะ 都译「啊」），
-       两个会同时进选项 = 两个正确答案，答对答错都说不清 */
-    const distract=fcShuffle(DECK.map((r,i)=>({r,i})).filter(x=>
-      x.r[1]!==o.r[1]&&x.r[3]!==o.r[3])).slice(0,3);
-    const opts=fcShuffle([o].concat(distract));
-    return {ans:o,type,opts,ci:opts.indexOf(o)};
-  });
-  wfcQ={scope:label?"newset":wfcScope,label:label||null,mode,q,idx:0,ok:0,wrong:[],lock:false,done:false};
-  wfcSetList=label?items.slice():null;wfcSetLabel=label||null;
+  const mode=wfcMode(),cards=wfcSt().cards,now=Date.now();
+  const pool=Array.isArray(list)?list:wfcPool(wfcScope);
+  if(!pool.length){wfcRenderStart();return;}
+  clearTimeout(wfcRefreshAt);
+  const q=Array.isArray(list)
+    ?pool.map(o=>({ans:o.ans||o,type:o.type||wfcType(cards[o.r[1]],mode,now)}))
+    :wfcDraw(pool,Math.min(wfcN()||pool.length,pool.length),mode);
+  wfcQ={scope:label?"newset":list?"retry":wfcScope,label,mode,q,total:q.length,idx:0,ok:0,hint:0,weak:[],lock:false,done:false};
   wfcUndoStack.length=0;
-  if(!label){wfcSt().scope=wfcScope;save();} // 验收轮不污染用户选的常规范围
   wfcRenderCard();
 }
 function wfcSpeak(text,btnId,onEnd){
@@ -5749,191 +5911,203 @@ function wfcReplay(){
   clearTimeout(wfcQ._readT);
   wfcSpeak(wfcQ.q[wfcQ.idx].ans.r[1],"wfcListen");
 }
-function wfcRenderCard(){
-  const round=wfcQ,q=round.q[round.idx],n=round.q.length,r=q.ans.r;
-  const listening=q.type==="listen";
-  const stage=listening
-    ? `<button class="wfc-listen" id="wfcListen" onclick="wfcReplay()" aria-label="重播发音" title="再放一遍">${wfcIcon("speaker")}</button>
-       <div>听发音，选择中文释义</div>`
-    : `<div class="wfc-prompt">${r[3]}</div><div>看释义，选择泰语单词</div>`;
-  const opts=q.opts.map((o,k)=>
-    `<button class="wfc-opt ${listening?"":"th"}" ${listening?"":'lang="th"'} id="wo${k}" onclick="wfcAnswer(${k})">${listening?o.r[3]:o.r[1]}</button>`).join("");
-  wfcView(`
-    <div class="wfc-top">
-      <div class="wfc-progress">
-        <strong>第 ${round.idx+1} <small>/ ${n} 题</small></strong>
-        <span class="wfc-count wfc-ok" title="答对">${wfcIcon("check")}<span id="wfcOk">${round.ok}</span></span>
-        <span class="wfc-count wfc-err" title="答错">${wfcIcon("x")}<span id="wfcErr">${round.wrong.length}</span></span>
+// 只在请求提示后生成和渲染选项。复习全库时无需预先建立上千组干扰项。
+function wfcOptions(q){
+  const r=q.ans.r,th=new Set([r[1]]),zh=new Set([r[3]]);
+  const opts=[q.ans];
+  for(const o of fcShuffle(WFC_WORDS.slice())){
+    if(th.has(o.r[1])||zh.has(o.r[3]))continue;
+    th.add(o.r[1]);zh.add(o.r[3]);opts.push(o);
+    if(opts.length===4)break;
+  }
+  q.opts=fcShuffle(opts);q.ci=q.opts.indexOf(q.ans);
+}
+function wfcReveal(step){
+  const round=wfcQ;
+  if(!round||round.done||round.lock||round.step!=="ask")return;
+  if(step==="hint")wfcOptions(round.q[round.idx]);
+  wfcRenderCard(step);
+}
+function wfcRenderCard(step="ask"){
+  const round=wfcQ,q=round.q[round.idx],r=q.ans.r;
+  const listen=q.type==="listen",reverse=q.type==="meaning",check=step==="check",hint=step==="hint";
+  round.step=step;
+  const primary=round.ok+round.weak.length;
+  const heading=q.retry?"错词再练":`第 ${primary+1} <small>/ ${round.total} 题</small>`;
+  const play=`<button class="wfc-listen" id="wfcListen" onclick="wfcReplay()" aria-label="重播发音" title="再放一遍">${wfcIcon("speaker")}</button>`;
+  let stage,actions;
+  if(check){
+    stage=`<div class="recall-key" aria-live="polite">${play}<strong lang="th" class="thai">${r[1]}</strong>
+      <small>${r[2]}</small><b>${r[3]}</b></div>`;
+    actions=`<div class="recall-verify"><p>刚才想的答案对吗？</p>
+      <div class="recall-actions"><button class="recall-miss" onclick="wfcJudge(false)">${wfcIcon("x")}想错了</button>
+      <button class="recall-yes" onclick="wfcJudge(true)">${wfcIcon("check")}想对了</button></div></div>`;
+  }else{
+    const prompt=listen?play:`<div class="wfc-prompt" ${reverse?"":'lang="th"'}>${reverse?r[3]:r[1]}</div>`;
+    const ask=reverse?"想一想，用泰语怎么说？":listen?"听到的词是什么意思？":"这个词是什么意思？";
+    stage=prompt+`<div>${hint?(reverse?"选出对应的泰语单词":"选出对应的中文释义"):ask}</div>`;
+    actions=hint?`<div class="wfc-opts">${q.opts.map((o,k)=>
+      `<button class="wfc-opt ${reverse?"th":""}" ${reverse?'lang="th"':""} id="wo${k}" onclick="wfcAnswer(${k})">${reverse?o.r[1]:o.r[3]}</button>`).join("")}</div>`:
+      `<div class="recall-actions"><button class="recall-yes" onclick="wfcReveal('check')">${wfcIcon("check")}想起来了</button>
+       <button onclick="wfcReveal('hint')">${wfcIcon("help")}给点提示</button></div>`;
+  }
+  wfcView(`<div class="wfc-top">
+      <div class="wfc-progress"><strong>${heading}</strong>
+        <span class="wfc-count wfc-ok" title="独立想起">${wfcIcon("check")}${round.ok}</span>
+        <span class="wfc-count recall-amber" title="提示后答对">${wfcIcon("help")}${round.hint}</span>
+        <span class="wfc-count wfc-err" title="未想起">${wfcIcon("x")}${round.weak.length-round.hint}</span>
       </div>
       <button class="wfc-tool" id="wfcUndo" onclick="wfcUndo()" aria-label="撤销上一题" title="撤销上一题（Backspace）" ${wfcUndoStack.length?"":"disabled"}>${wfcIcon("undo")}</button>
       ${wfcCloseButton("退出本轮，不结算")}</div>
-    <div class="wfc-track" aria-hidden="true"><i style="width:${round.idx/n*100}%"></i></div>
+    <div class="wfc-track" aria-hidden="true"><i style="width:${primary/round.total*100}%"></i></div>
     <div class="wfc-playfield">
-      <div class="wfc-stage">${stage}</div>
-      <div class="wfc-opts">${opts}</div>
+      <div class="wfc-stage">${stage}</div>${actions}
     </div>
-    <div class="wfc-feedback">
-      <button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()" title="计入错题，打开单词详情复习">${wfcIcon("book")}不认识，查看详情${wfcIcon("chevron")}</button>
+    <div class="wfc-feedback${check?" recall-checked":""}">
+      ${check?"":`<button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()">${wfcIcon("book")}不认识，查看详情${wfcIcon("chevron")}</button>`}
       <div id="wfcHint" role="status"></div>
     </div>
-    <div class="wfc-keys">1–4 选择　0 不认识　Backspace 撤销　Esc 退出</div>`);
-  if(listening)round._readT=setTimeout(()=>{
+    <div class="wfc-keys">${check?"← 想错了　→ 想对了":(hint?"1–4 选择":"空格 核对　H 提示")+"　0 不认识"}　Backspace 撤销</div>`);
+  clearTimeout(round._readT);
+  if((step==="ask"&&listen)||(check&&reverse))round._readT=setTimeout(()=>{
     if(wfcQ===round&&!round.lock&&!round.done&&round.q[round.idx]===q)wfcReplay();
-  },260);
-}
-function wfcFeedback(q,k){
-  clearTimeout(wfcQ._readT);
-  const right=k===q.ci,r=q.ans.r;
-  q.opts.forEach((o,i)=>{
-    const b=document.getElementById("wo"+i);
-    b.disabled=true;
-    if(i!==q.ci&&i!==k)return;
-    b.classList.add(i===q.ci?"right":"wrong");
-    b.insertAdjacentHTML("beforeend",wfcIcon(i===q.ci?"check":"x"));
-  });
-  document.getElementById("wfcUndo").disabled=false;
-  document.getElementById("wfcOk").textContent=wfcQ.ok;
-  document.getElementById("wfcErr").textContent=wfcQ.wrong.length;
-  document.querySelector("#wfcBox .wfc-track i").style.width=(wfcQ.idx+1)/wfcQ.q.length*100+"%";
-  document.getElementById("wfcDunno").remove();
-  document.getElementById("wfcHint").innerHTML=`
-    <b class="${right?"wfc-ok":"wfc-err"}">${wfcIcon(right?"check":"x")}${right?"正确":k<0?"不认识":"答错"}</b>
-    <span class="thai" lang="th">${r[1]}</span> ${r[2]} · ${r[3]}`;
+  },180);
 }
 function wfcAnswer(k){
-  if(!wfcQ||wfcQ.lock||wfcQ.done)return;
+  if(!wfcQ||wfcQ.lock||wfcQ.done||wfcQ.step!=="hint")return;
   const q=wfcQ.q[wfcQ.idx];
-  if(k<0||k>=q.opts.length)return;
-  wfcPushUndo(false);
-  wfcQ.lock=true;
-  const right=k===q.ci,r=q.ans.r;
-  if(right){
-    wfcQ.ok++;
-    /* 验收轮（新词组衔接）：答对 = 真掌握了，当场标进 known——学→验收→掌握闭环 */
-    if(wfcQ.scope==="newset"&&!state.known.includes(r[1])){
-      state.known.push(r[1]);renderDeck();refreshStats();
-      showToast(`验收通过：「${r[1]}」已标掌握`);
+  if(!Number.isInteger(k)||!q.opts[k])return;
+  wfcGrade(k===q.ci?"hint":"miss",k);
+}
+function wfcJudge(right){
+  if(wfcQ?.step==="check")wfcGrade(right?"ok":"miss");
+}
+function wfcDontKnow(){
+  if(wfcQ?.step!=="check")wfcGrade("miss",null,true);
+}
+function wfcGrade(result,chosen=null,detail=false){
+  const round=wfcQ;
+  if(!round||round.lock||round.done)return;
+  round.lock=true;
+  clearTimeout(round._readT);
+  const q=round.q[round.idx],r=q.ans.r,word=r[1],f=wfcSt();
+  const undo={idx:round.idx,ok:round.ok,hint:round.hint,weak:round.weak.length,
+    word,card:f.cards[word],known:state.known.indexOf(word)};
+  wfcUndoStack.push(undo);
+  let message;
+  if(q.retry){
+    // 隔三题的短时再练只作巩固，不重复计分、不增加跨天记录。
+    message=result==="ok"?"这次想起来了 · 保留本轮初答":"继续复习 · 保留本轮初答";
+  }else{
+    if(result==="ok")round.ok++;
+    else{
+      round.weak.push({ans:q.ans,type:q.type,result});
+      if(result==="hint")round.hint++;
+      else if(round.idx+4<=round.q.length){
+        undo.insert=round.idx+4;
+        round.q.splice(undo.insert,0,{ans:q.ans,type:q.type,retry:true});
+      }
     }
-  }
-  else{
-    wfcQ.wrong.push(q.ans);
-    /* 已掌握的词答错 = 没真记住，直接转回未掌握（记在撤销栈顶，撤销可恢复） */
-    const ki=state.known.indexOf(r[1]);
-    if(ki>=0){
-      state.known.splice(ki,1);
-      const top=wfcUndoStack[wfcUndoStack.length-1];if(top)top.unmark=r[1];
-      renderDeck();refreshStats();
-      showToast(`「${r[1]}」答错，已转回未掌握`);
-    }
-  }
-  wfcFeedback(q,k);
-  /* 看义选词：点谁读谁——选对即强化读音；选错先听自己选的词，读完跟读正确词 */
-  if(q.type==="meaning"){
-    const sel=q.opts[k].r[1];
-    const round=wfcQ;
-    wfcSpeak(sel,null,right?null:()=>{
-      if(wfcQ===round&&round.lock&&round.q[round.idx]===q)wfcSpeak(r[1],null);
-    });
+    const {level,wait,changed}=wfcRecord(word,q.type,result);
+    if(changed){renderDeck();refreshStats();renderRadar();}
+    const typeName={listen:"听音",read:"认读",meaning:"表达"}[q.type];
+    const status=result==="hint"?"提示答对 · 模糊":result==="miss"?"未想起":typeName+" · "+WFC_LEVELS[level];
+    message=status+" · "+(undo.insert?"隔 3 题再练":wait?wait+" 天后复习":"10 分钟后复习");
   }
   save();
-  const round=wfcQ;
+  document.getElementById("wfcUndo").disabled=false;
+  document.querySelector("#wfcBox .wfc-track i").style.width=(round.ok+round.weak.length)*100/round.total+"%";
+  const counts=document.querySelectorAll("#wfcBox .wfc-progress .wfc-count");
+  [round.ok,round.hint,round.weak.length-round.hint].forEach((num,i)=>counts[i].lastChild.textContent=num);
+  document.getElementById("wfcDunno")?.remove();
+  document.querySelectorAll("#wfcBox .recall-actions button,#wfcBox .wfc-opt").forEach(b=>b.disabled=true);
+  if(round.step==="hint"){
+    document.getElementById("wo"+q.ci).classList.add("right");
+    if(chosen!==null&&chosen!==q.ci)document.getElementById("wo"+chosen).classList.add("wrong");
+  }
+  const ink=result==="ok"?"wfc-ok":result==="hint"?"recall-amber":"wfc-err";
+  document.getElementById("wfcHint").innerHTML=`<b class="${ink}">${message}</b>${round.step==="check"?"":`<br><span class="thai" lang="th">${word}</span> ${r[2]} · ${r[3]}`}`;
+  if(detail){
+    round.detail=true;
+    openWordIdx(q.ans.i);
+    return;
+  }
+  if(round.step==="hint"&&q.type==="meaning"){
+    const sel=q.opts[chosen].r[1];
+    wfcSpeak(sel,null,sel===word?null:()=>{
+      if(wfcQ===round&&round.lock&&round.q[round.idx]===q)wfcSpeak(word,null);
+    });
+  }else if(q.type==="read")wfcSpeak(word,null);
   round._advT=setTimeout(()=>{
     if(wfcQ===round&&!round.done&&round.q[round.idx]===q)wfcNext();
-  },right?1000:1700);
+  },result==="ok"?1000:1900);
 }
-/* ---------- 「不认识」：不瞎选，直接判错 + 进单词详情（手写板/读音/例句）学一遍 ----------
-   与答错同一套后果：计入错题、摘掉已掌握标记（撤销栈可恢复）；区别是不自动跳题，
-   等详情弹窗关掉（pmClose → wfcAfterDetail）才进下一题——学完再看，节奏由用户掌控 */
-function wfcDontKnow(){
-  if(!wfcQ||wfcQ.lock||wfcQ.done)return;
-  const q=wfcQ.q[wfcQ.idx],r=q.ans.r;
-  wfcPushUndo(false);
-  wfcQ.lock=true;
-  wfcQ.wrong.push(q.ans);
-  const ki=state.known.indexOf(r[1]);
-  if(ki>=0){
-    state.known.splice(ki,1);
-    const top=wfcUndoStack[wfcUndoStack.length-1];if(top)top.unmark=r[1];
-    renderDeck();refreshStats();
-  }
-  wfcFeedback(q,-1);
-  save();
-  wfcQ.detail=true;
-  openWordIdx(q.ans.i); // 复用词库手写板弹窗：笔顺演示 + 大字认读 + 例句，打开即自动循环发音
-}
-function wfcAfterDetail(){if(wfcQ&&wfcQ.detail&&!wfcQ.done){wfcQ.detail=false;wfcNext();}}
-/* ---------- 撤销上一题（与字母抽认同一套栈式回滚） ---------- */
-function wfcPushUndo(fin){
-  const f=wfcSt(),s={idx:wfcQ.idx,ok:wfcQ.ok,wrong:wfcQ.wrong.slice(),fin:!!fin};
-  if(fin){s.hist=f.hist.slice();s.rounds=f.rounds||0;s.best=f.best||0;}
-  wfcUndoStack.push(s);
-}
+function wfcAfterDetail(){if(wfcQ?.detail&&!wfcQ.done){wfcQ.detail=false;wfcNext();}}
 function wfcUndo(){
-  if(!wfcQ){showToast("先开始一轮抽认");return;}
-  if(!wfcUndoStack.length){showToast("没有可撤销的作答");return;}
-  const f=wfcSt();let s=wfcUndoStack.pop();
-  if(s.fin){f.hist=s.hist;f.rounds=s.rounds;f.best=s.best;s=wfcUndoStack.pop();}
-  if(!s){wfcRenderStart();return;}
+  const round=wfcQ,s=wfcUndoStack.pop();
+  if(!round||!s){showToast("没有可撤销的作答");return;}
+  const f=wfcSt();
   wfcCancelPending();
-  wfcQ.done=false;wfcQ.lock=false;wfcQ.detail=false; // 清 detail：撤销即放弃「关详情自动进题」的挂起
-  wfcQ.idx=s.idx;wfcQ.ok=s.ok;wfcQ.wrong=s.wrong;
-  if(s.unmark&&!state.known.includes(s.unmark)){ // 恢复被该题答错摘掉的「已掌握」标记
-    state.known.push(s.unmark);renderDeck();refreshStats();
+  if(s.finish)Object.assign(f,s.finish);
+  if(s.insert)round.q.splice(s.insert,1);
+  if(s.card)f.cards[s.word]=s.card;else delete f.cards[s.word];
+  const now=state.known.indexOf(s.word);
+  if((now<0)!==(s.known<0)){
+    if(now<0)state.known.splice(s.known,0,s.word);else state.known.splice(now,1);
+    renderDeck();refreshStats();renderRadar();
   }
+  Object.assign(round,{idx:s.idx,ok:s.ok,hint:s.hint,done:false,lock:false,detail:false});
+  round.weak.length=s.weak;
   save();wfcRenderCard();
-  showToast("已撤销，重答第 "+(s.idx+1)+" 题");
 }
 function wfcNext(){
-  if(!wfcQ||wfcQ.done)return;
+  if(!wfcQ||wfcQ.done||!wfcQ.lock||wfcQ.detail)return;
+  clearTimeout(wfcQ._advT);
   wfcQ.idx++;wfcQ.lock=false;
   if(wfcQ.idx>=wfcQ.q.length)wfcFinish();else wfcRenderCard();
 }
-/* ---------- 视图 3：结算 ---------- */
 function wfcFinish(){
-  const f=wfcSt(),n=wfcQ.q.length,ok=wfcQ.ok,rate=Math.round(ok/n*100);
-  wfcPushUndo(true);
-  wfcQ.done=true;
-  f.hist.unshift({d:todayStr(),mode:wfcQ.scope,ok:ok,n:n,r:rate});
-  f.hist=f.hist.slice(0,12);
+  const f=wfcSt(),round=wfcQ,n=round.total,ok=round.ok,hint=round.hint,rate=Math.round(ok/n*100);
+  wfcUndoStack[wfcUndoStack.length-1].finish={hist:f.hist,rounds:f.rounds||0,best:f.best||0};
+  round.done=true;
+  f.hist=[{d:todayStr(),mode:round.scope,type:round.mode,ok,hint,n,r:rate},...f.hist].slice(0,12);
   f.rounds=(f.rounds||0)+1;
   f.best=Math.max(f.best||0,rate);
-  save();
-  wfcRenderResult(rate,ok,n);
-  checkBadges();
+  save();wfcRenderResult(rate,ok,n);checkBadges();
+}
+function wfcAgain(){
+  const round=wfcQ;
+  if(!round?.done)return;
+  if(round.weak.length)wfcStart(round.weak);
+  else if(round.scope==="newset"||round.scope==="retry")wfcStart(round.q.filter(q=>!q.retry),round.label);
+  else if(round.scope==="due")wfcBack();
+  else wfcStart();
 }
 function wfcRenderResult(rate,ok,n){
-  const w=wfcQ.wrong;
-  const modeTxt=wfcQ.scope==="all"?"全库":wfcQ.scope==="newset"?(wfcQ.label||"本组验收"):"已掌握";
-  const typeTxt=(WFC_MODES.find(x=>x[0]===(wfcQ.mode||"mix"))||WFC_MODES[0])[1];
-  const heading=ok===n?"本轮全对":`答对 ${ok} / ${n} 题`;
-  const retry=w.length?`wfcStart(wfcWrongList()${wfcQ.scope==="newset"?",'本组错题'":""})`
-    :wfcSetList?"wfcStart(wfcSetList.slice(),wfcSetLabel)":"wfcStart()";
-  const action=w.length?`只练错题 · ${w.length} 题`:wfcSetList?"再来一轮本组":"再来一轮";
+  const round=wfcQ,weak=round.weak,hint=round.hint,miss=n-ok-hint;
+  const scope=round.label||WFC_SCOPES[round.scope]||"薄弱词重练";
+  const type=WFC_MODES.find(x=>x[0]===round.mode)[1];
+  const action=weak.length?`重练薄弱词 · ${weak.length} 词`:round.scope==="due"?"选择下一组":"再来一轮";
+  const marks=[["独立想起",ok,"wfc-ok"],["提示答对",hint,"recall-amber"],["未想起",miss,"wfc-err"]];
   wfcView(`
     <div class="wfc-top"><h3 class="wfc-title">${wfcIcon("cards")}抽认完成</h3>${wfcCloseButton()}</div>
     <div class="wfc-score">
-      <div class="wfc-ring" role="img" aria-label="正确率 ${rate}%">
-        <svg aria-hidden="true" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="45"/>
-          ${rate?`<circle class="wfc-value" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="${rate} 100"/>`:""}
-        </svg>${rate}%
-      </div>
-      <div><h4>${heading}</h4>
-        <p>${modeTxt} · ${typeTxt}</p>
-        <p>${todayStr().slice(5).replace("-","/")} · 共 ${n} 题</p>
-      </div>
+      ${drillScore(ok,n,true,`独立回忆率 ${rate}%`)}
+      <div><h4>独立回忆率</h4><p>${scope} · ${type}</p>
+        <p>共 ${n} 词 · 只计第一次作答</p></div>
     </div>
-    ${w.length?`<div class="wfc-summary">错题复习 · ${w.length}<span>点开查看单词详情</span></div>
-      <div class="wfc-review">${w.map(o=>`<button onclick="openWordIdx(${o.i})">
-        <span lang="th" class="thai">${o.r[1]}</span><span class="wfc-zh">${o.r[3]}</span>${wfcIcon("chevron")}
+    <div class="recall-stats">${marks.map(([name,count,ink])=>`<div><b class="${ink}">${count} <small>词</small></b>${name}<small>${Math.round(100*count/n)}%</small></div>`).join("")}</div>
+    ${weak.length?`<div class="wfc-summary">薄弱词 · ${weak.length}<span>点开查看单词详情</span></div>
+      <div class="wfc-review">${weak.map(({ans:o,result})=>`<button onclick="openWordIdx(${o.i})">
+        <span lang="th" class="thai">${o.r[1]}</span><span class="wfc-zh">${o.r[3]}</span>
+        <small class="${result==="hint"?"recall-amber":"wfc-err"}">${result==="hint"?"模糊":"未想起"}</small>${wfcIcon("chevron")}
       </button>`).join("")}</div>`:""}
-    <button class="wfc-primary" onclick="${retry}">${wfcIcon("reset")}${action}</button>
+    <button class="wfc-primary" onclick="wfcAgain()">${wfcIcon("reset")}${action}</button>
     <div class="wfc-secondary">
-      ${wfcUndoStack.length?`<button onclick="wfcUndo()">${wfcIcon("undo")}重答上一题</button>`:""}
+      <button onclick="wfcUndo()">${wfcIcon("undo")}重答上一题</button>
       <button onclick="wfcBack()">${wfcIcon("sliders")}调整设置</button>
     </div>`);
 }
-function wfcWrongList(){return wfcQ?wfcQ.wrong.slice():[];}
 
 /* ---------- 成绩分享卡：canvas 画一张可发朋友的图 ----------
    仓库是公开的，朋友也能玩；结算页一键生成成绩图 = 天然社交闭环。
@@ -7243,6 +7417,7 @@ function tyPress(ch){
 function tyItemDone(){
   const mode=tyQ.mode,item=tyCurItem();
   if(mode==="article")speak(item);
+  if(mode==="word")wfcStudy(item.thai);
   tyQ.idx++;
   if(tyQ.idx>=tyQ.items.length){
     tyQ.done=true;
@@ -7591,18 +7766,18 @@ function tqRenderDone(el){
 function tqAgain(){const s=tqScope;tqQ=null;tqScope=s;tqStart();}
 function tqQuit(){tqQ=null;renderTone();}
 
-/* ================= 今日新词引导会话（2026-10）=================
-   午段核心任务「学 12 个新词」的引导流程：自动挑未学词（词频优先），每词「听音(自动播 3 遍)
-   → 摹写 → 认读例句」，学会的标掌握，过完一轮自动勾午段任务。会话中间态不持久化（刷新重开），
-   但「标掌握」进 known、「勾任务」进 today.checks，都随云同步；标掌握的词自动进「单词抽认」验收池。
-   2026-10-28：过完一轮自动衔接「本组抽认验收」（wfc 的 newset 轮）——学完不算完，抽认答对才真标掌握，
-   答错摘掌握并进错题复习；结算页 3 秒倒计时自动进入，可跳过。 */
+/* 今日新词。实际展示时计入今天，记住按钮只作本组自评，抽认独立记录。 */
 let nwQ=null;
 let nwLastSet=null,nwQuizT=0,nwQuizIv=0; // 本组词表 + 衔接验收的倒计时定时器
 const NW_GOAL=12;
-function nwPick(n){ // 未掌握词，词频升序优先高频(1)，同频保持词库原序
-  const un=DECK.map((r,i)=>({r,i})).filter(o=>!state.known.includes(o.r[1]));
-  un.sort((a,b)=>(a.r[7]||2)-(b.r[7]||2));
+function nwPick(n){
+  const cards=wfcSt().cards,known=new Set(state.known);
+  const un=WFC_WORDS.filter(o=>!known.has(o.r[1]));
+  // 新词优先。全部看过后按最近学习日由早到晚复习，避免连续几轮拿到同一组。
+  un.sort((a,b)=>{
+    const x=cards[a.r[1]]?.seen||"",y=cards[b.r[1]]?.seen||"";
+    return (x<y?-1:x>y?1:0)||(a.r[7]||2)-(b.r[7]||2);
+  });
   return un.slice(0,n);
 }
 /* 新词与组句共用的弹窗标题、进度和播放状态。 */
@@ -7676,13 +7851,14 @@ function nwRenderStart(){
       <div>${wfcIcon("pen")}摹写认读</div>
       <div>${wfcIcon("cards")}本组抽认</div>
     </div>
-    <p class="wfc-note">优先学习还没掌握的高频词。<br>点「记住了」标为已掌握，学完后再抽认一遍。</p>
+    <p class="wfc-note">优先学习还没掌握的高频词。<br>点「记住了」记录本轮自评，学完可在「今日学习」中再练。</p>
     <button class="wfc-primary" onclick="nwStart()">${wfcIcon("play")}开始学习 · ${g} 词</button>
     <div class="wfc-history">已掌握 ${state.known.length} / ${DECK.length} 词</div>`;
 }
 function nwStart(){if(!nwQ||!nwQ.total)return;nwQ.idx=0;nwQ.marked=0;nwRenderCard();}
 function nwRenderCard(){
   const r=nwQ.items[nwQ.idx].r;
+  wfcStudy(r[1]);
   const ex=r[5]&&r[5]!=="—"?r[5]:"",exzh=r[6]&&r[6]!=="—"?r[6]:"";
   const meta=[r[4]&&r[4]!=="—"?r[4]:"",TIERS[r[7]]].filter(Boolean).join(" · ");
   document.getElementById("nwBox").innerHTML=`
@@ -7741,7 +7917,8 @@ function nwNext(known){
   if(!nwQ)return;
   const w=nwQ.items[nwQ.idx],r=w.r;
   drillStopAudio(nwQ);
-  if(known&&!state.known.includes(r[1])){state.known.push(r[1]);nwQ.marked++;}
+  wfcStudy(r[1]);
+  if(known)nwQ.marked++;
   nwQ.idx++;
   if(nwQ.idx>=nwQ.total){nwDone();return;}
   save();renderDeck();
@@ -7763,7 +7940,7 @@ function nwDone(){
         ${taskChecked?"<p>已完成午段新词任务</p>":""}</div>
     </div>
     <div class="nw-timer" id="nwTimer">${wfcIcon("clock")}<span><b id="nwCd">3</b> 秒后自动开始本组抽认</span></div>
-    <p class="wfc-note">答对的词标为已掌握，答错的词转回未掌握。</p>
+    <p class="wfc-note">本组已收录到「今日学习」。先回忆再核对，提示答对记为模糊。</p>
     <button class="wfc-primary" onclick="nwGoQuiz()">${wfcIcon("cards")}立即抽认 · ${tot} 题</button>
     <div class="wfc-secondary">
       <button id="nwSkipQuiz" onclick="nwCancelQuiz()">${wfcIcon("skip")}跳过验收</button>
@@ -7791,6 +7968,7 @@ function nwGoQuiz(){
   const list=nwLastSet;
   if(!list||!list.length){showToast("没有可验收的本组词表");return;}
   nwClose();
+  wfcScope=wfcSt().scope;
   ensureWordAudio();ensureDeckAudio();
   wfcShow();
   wfcStart(list.slice(),"本组新词验收");
@@ -8363,6 +8541,10 @@ function mergeCloudData(d,base=null){
     merged.rounds=Math.max(local.rounds||0,remote.rounds||0);
     merged.best=Math.max(local.best||0,remote.best||0);
     if(key==="fc")merged.weak=maxMap(local.weak,remote.weak);
+    else {
+      merged.cards=wfcMergeCards(local.cards,remote.cards);
+      merged.hist=merged.hist.sort((a,b)=>String(b.d).localeCompare(String(a.d))).slice(0,12);
+    }
     state[key]=merged;
   }
   // 欠账：并集去重（欠账是账号级的，任何一台记的账都算数）；结算过的日子同样并集
@@ -8413,7 +8595,7 @@ function mergeStudyDoc(doc){
     const before=JSON.stringify(state);
     try{
       const d=JSON.parse(JSON.stringify(data));
-      if(!studySync.dirty&&!Object.keys(state.auto).length&&!state.debt.length&&studySignature(state)===studySignature({})){
+      if(!studySync.dirty&&!Object.keys(state.wfc?.cards||{}).length&&!Object.keys(state.auto).length&&!state.debt.length&&studySignature(state)===studySignature({})){
         // 新设备只接收允许跨设备同步的字段，保留设备自己的界面状态。
         for(const k of Object.keys(cloudPayload()))if(d[k]!=null)state[k]=d[k];
       }else mergeCloudData(d,studySync.baseRows);
