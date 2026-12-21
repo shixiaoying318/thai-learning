@@ -155,7 +155,6 @@ header::after{content:"สวัสดี";position:absolute;right:18px;top:-14p
 .rec-card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px}
 .rec-input textarea{width:100%;font-family:'Mali','Sarabun','Noto Sans Thai Looped','Cordia New',sans-serif;font-size:18px;resize:vertical;line-height:1.5}
 .rec-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.rec-qhint{font-size:11.5px;color:var(--mute)}
 .rec-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
 .rec-cbtn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:99px;padding:11px 18px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .15s}
 .rec-cbtn:hover{border-color:var(--gold-dim)}
@@ -197,7 +196,6 @@ header::after{content:"สวัสดี";position:absolute;right:18px;top:-14p
 #senBox .sen-zh{margin:22px 0;text-align:center;font-size:clamp(20px,5.6vw,25px);font-weight:700;line-height:1.5;text-wrap:balance;overflow-wrap:anywhere}
 #senBox .sen-ans,#senBox .sen-pool{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #senBox .sen-ans{min-height:74px;background:var(--track);padding:10px;border-radius:18px}
-#senBox .sen-ph{margin:auto;text-align:center;color:var(--ink2);font-size:14px}
 #senBox .sen-pool{margin-top:14px;justify-content:center}
 #senBox button.sen-chip{max-width:100%;background:var(--tile);border:1px solid var(--hair);padding:6px 12px;
   font:600 19px/1.6 'Mali','Sarabun','Cordia New',sans-serif;overflow-wrap:anywhere;border-radius:13px;box-shadow:0 2px 3px #321e080a}
@@ -234,7 +232,6 @@ nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;back
 /* 组字学模式：金框提示正确部件 */
 .bd-tile.guide{outline:2px dashed var(--gold);outline-offset:2px;animation:guidePulse 1.4s ease infinite}
 @keyframes guidePulse{0%,100%{outline-color:rgba(242,169,59,.85)}50%{outline-color:rgba(242,169,59,.3)}}
-.bd-learn-tip{font-size:12.5px;color:var(--gold-soft);margin-top:6px;line-height:1.6}
 /* ---------- 声调听辨（2026-10） ---------- */
 .tone-card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:20px 18px;margin-top:4px}
 .tone-play{width:96px;height:96px;border-radius:50%;border:2px solid var(--gold-dim);background:rgba(242,169,59,.08);
@@ -533,8 +530,6 @@ input:focus,textarea:focus{border-color:var(--gold-dim)}
 .acard .penbtn{position:absolute;top:8px;right:8px;width:26px;height:26px;font-size:13px}
 /* 元音卡复用辅音卡样式；IPA 用玉色，与辅音的罗马名区分 */
 .acard .meta .ip{color:var(--jade)}
-footer{margin-top:0;text-align:center;color:var(--mute);font-size:12px;line-height:2}
-footer .thai{color:var(--gold-dim);font-size:14px}
 /* ---------- 曼谷城市画卷页脚（2026-10-29，参照 thai2english.com 底部动画） ----------
    扁平剪影式天际线：守护神像/民主纪念碑/大秋千/大理石寺/BANGKOK 牌/金塔，
    高架桥上 BTS 天铁循环驶过、路面公交与嘟嘟车对向行驶、云缓慢漂移——纯 CSS transform 动画。
@@ -799,7 +794,6 @@ footer .thai{color:var(--gold-dim);font-size:14px}
 #sec-rec textarea::placeholder{font-size:14px}
 #sec-rec .rec-quick .study-action{color:var(--ink);font:600 15px/1.55 'Mali','Sarabun',sans-serif;padding:6px 12px}
 #sec-rec .rec-quick button[aria-pressed=true]{color:var(--accent);background:var(--raised);box-shadow:inset 0 0 0 1px var(--accent)}
-#sec-rec .rec-qhint{color:var(--ink2);font-size:12px;line-height:1.5}
 #sec-rec .rec-controls{margin:15px 0 0;gap:8px}
 #sec-rec .rec-mic.on{background:var(--err-bg);color:var(--err);animation:none;box-shadow:inset 0 0 0 1px currentColor}
 #sec-rec .rec-status,#sec-rec .rec-live,#sec-rec .rec-histhead{display:flex;align-items:center;gap:7px;line-height:1.4}
@@ -861,7 +855,6 @@ footer .thai{color:var(--gold-dim);font-size:14px}
   #sec-rec .rec-status{justify-content:center;margin:0;padding-top:2px}
   #sec-rec .rec-quick{display:grid;grid-template-columns:1fr;gap:5px}
   #sec-rec .rec-quick .study-action{justify-content:flex-start;padding:5px 12px}
-  #sec-rec .rec-qhint{margin-top:3px}
 }
 @media(max-width:380px){
   #sec-alpha .alpha-sound{gap:3px}
@@ -899,7 +892,6 @@ footer .thai{color:var(--gold-dim);font-size:14px}
 .vfi.print .g{color:var(--c-print)}
 .vfi.phone .g{color:var(--c-phone)}
 .vfi.disp .g{color:var(--c-disp)}
-/* 每格字体变体的图例说明已迁入模块头 ❗ 弹窗（INFO.alpha），页面里不再占一块 */
 body.novar .vfonts{display:none}
 /* 弹窗里的放大对照条：四种字体一字排开 */
 .pm-vrow{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;width:100%}
@@ -960,7 +952,7 @@ body.novar .vfonts{display:none}
 @keyframes bdshake{0%,100%{transform:none}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
 @keyframes bdpop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media(max-width:640px){.bd-built{font-size:40px;min-width:110px}.bd-play{width:52px;height:52px;font-size:21px}}
-/* ---------- 模块头统一提示：❗按钮 + 弹窗（替代散落在页面里的长说明块） ---------- */
+/* 里程碑与声调规则 */
 .infoBtn{width:21px;height:21px;border-radius:50%;border:1px solid var(--gold-dim);background:rgba(242,169,59,.12);
   color:var(--gold);font-size:13px;font-weight:800;cursor:pointer;line-height:1;padding:0;flex:none;margin-left:8px;
   display:inline-flex;align-items:center;justify-content:center;transition:all .15s;vertical-align:2px;font-family:inherit}
@@ -977,16 +969,21 @@ body.novar .vfonts{display:none}
 .info-box .isec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .info-box .isec:first-child{margin-top:0;padding-top:0;border-top:none}
 .info-box h5{font-size:12.5px;color:var(--jade);margin-bottom:5px;letter-spacing:1px;font-weight:700}
-.info-box .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 8px;vertical-align:middle}
-.info-box .dot.print{background:var(--c-print)}.info-box .dot.phone{background:var(--c-phone)}.info-box .dot.disp{background:var(--c-disp)}
-/* 提示弹窗里的声调规则表：行=辅音类别，列=声调符号 */
-.itab{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
-.itab th,.itab td{border:1px solid var(--line);padding:5px 7px;text-align:center;line-height:1.6}
-.itab th{color:var(--mute);font-weight:600}
-.itab td.c{font-weight:700;white-space:nowrap}
-.itab td.c.mid{color:var(--gold)}.itab td.c.high{color:var(--crimson)}.itab td.c.low{color:var(--jade)}
-.itab .thai{font-size:14px;color:var(--gold-soft)}
-@media(max-width:560px){.info-box{padding:18px 16px}.itab{font-size:10.5px}.itab th,.itab td{padding:4px 3px}}
+/* 声调总表：一行一种条件，三类辅音并排对照 */
+.itab{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0 12px;font-size:14px}
+.itab th,.itab td{border:1px solid var(--line);padding:7px 3px;text-align:center;line-height:1.45;overflow-wrap:normal}
+.itab th{color:var(--cream);font-weight:600;background:var(--wash)}
+.itab th:first-child{width:26%}
+.itab th .thai{font-size:21px;line-height:1.5}
+.itab td .thai{display:block;font-size:16px;color:var(--accent);line-height:1.65}
+.itab small{display:block;font-size:12px;font-weight:400;color:var(--ink2)}
+.tone-defs{margin:0;padding:0;line-height:1.65;overflow-wrap:normal}
+.tone-defs .thai{font-size:15px;white-space:nowrap}
+.tone-defs div+div{margin-top:6px}
+@media(max-width:560px){.info-box{padding:18px 14px}.itab{font-size:13px}.itab th,.itab td{padding:5px 2px}}
+#sec-alpha .alpha-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#sec-alpha .alpha-heading .varbtn{min-height:38px;font-size:13px;padding:6px 12px;border-radius:14px}
+#sec-type #tySub:empty{display:none}
 
 /* ---------- 字母抽认卡：范围选择 → 逐题认读 → 认识率与熟悉度评分 ----------
    z-index 110 刻意压在摹写弹窗(120)与说明弹窗(130)之下：答「不认识」时详情弹窗
@@ -1002,8 +999,6 @@ body.novar .vfonts{display:none}
 .fc-go{width:100%;border:none;border-radius:99px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
   background:linear-gradient(160deg,var(--gold),#d98d1e);color:#2a1804;transition:filter .15s}
 .fc-go:hover{filter:brightness(1.09)}
-.fc-last{font-size:11.5px;color:var(--mute);margin-top:13px;line-height:1.7}
-.fc-last b{color:var(--ink)}
 /* 答题态 */
 .fc-prog{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--mute);margin-bottom:13px;white-space:nowrap}
 .fc-prog .ok{color:var(--jade)}
@@ -1179,14 +1174,13 @@ body.novar .vfonts{display:none}
 #bdStage .bd-clear .mini{margin-top:9px}
 #bdStage .bd-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 12px}
 #bdStage .bd-prog{color:var(--ink2);line-height:1.6}
-#bdStage .bd-prog b,#bdStage .bd-meta .spec b,#bdStage .bd-learn-tip{color:var(--accent)}
+#bdStage .bd-prog b,#bdStage .bd-meta .spec b{color:var(--accent)}
 #bdStage .bd-top .mini,#bdStage .bd-meta .mini{padding:6px 10px;font-size:13px;margin:0}
 #bdStage .bd-prompt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
 #bdStage .bd-play{width:54px;height:54px;font-size:25px}
 #bdStage .bd-meta .cn{font-size:18px;line-height:1.45}
 #bdStage .bd-meta .rom{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #bdStage .bd-meta .spec{line-height:1.5;color:var(--ink2)}
-#bdStage .bd-learn-tip{font-size:12px;line-height:1.5;margin:4px 0 0}
 #bdStage .bd-prev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px;margin:14px 0 0;align-items:stretch}
 #bdStage .bd-built{display:grid;place-items:center;font-size:clamp(24px,5vw,40px);min-width:0;line-height:1.4;
   background:var(--track);color:var(--accent);border:1px solid transparent;padding:4px;overflow-wrap:anywhere}
@@ -1411,8 +1405,6 @@ body.novar .vfonts{display:none}
 .fc-no:hover:not(:disabled){background:rgba(212,85,63,.16);border-color:var(--crimson)}
 .fc-yes{border-color:rgba(79,182,143,.45);color:var(--c-print)}
 .fc-yes:hover:not(:disabled){background:rgba(79,182,143,.16);border-color:var(--jade)}
-.fc-hint{font-size:11px;color:var(--mute);margin-top:12px;line-height:1.7}
-.fc-hint kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-family:inherit;font-size:10.5px;color:var(--ink)}
 /* 结算态 */
 .fc-rate{font-size:50px;font-weight:800;color:var(--gold-soft);line-height:1.25;font-variant-numeric:tabular-nums}
 .fc-rate small{font-size:15px;color:var(--mute);font-weight:600;margin-left:2px}
@@ -1420,7 +1412,6 @@ body.novar .vfonts{display:none}
 .fc-grade.S,.fc-grade.A{border:1px solid rgba(79,182,143,.5);background:rgba(79,182,143,.13);color:var(--c-print)}
 .fc-grade.B,.fc-grade.C{border:1px solid var(--gold-dim);background:rgba(242,169,59,.12);color:var(--gold)}
 .fc-grade.D,.fc-grade.E{border:1px solid rgba(212,85,63,.5);background:rgba(212,85,63,.12);color:var(--c-disp)}
-.fc-verdict{font-size:14px;color:var(--ink);font-weight:600;margin-top:10px}
 .fc-advice{font-size:12.5px;color:var(--mute);line-height:1.8;margin-top:5px}
 .fc-split{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
 .fc-pill{font-size:11.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
@@ -1437,7 +1428,6 @@ body.novar .vfonts{display:none}
 .wfc-entry{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
 .wfc-entry .wfc-icon{font-size:19px}
 #sec-deck .wfc-entry{font-size:14px;color:var(--gold-soft);font-weight:600;padding:6px 15px}
-#sec-deck .infoBtn{width:44px;height:44px;vertical-align:middle;background:none;border:0;color:var(--gold-soft);font-size:22px;margin:-6px 0}
 @media(max-width:600px){
   #sec-deck .dk-head .dk-tools{width:100%;gap:7px}
   #sec-deck .wfc-entry{flex:0 0 calc((100% - 14px)/3);padding:6px 1px;gap:4px;font-size:13px}
@@ -1490,9 +1480,8 @@ html[data-site-theme="light"] body{
 :is(#wfcBox,#nwBox,#senBox,#fcBox) .wfc-mode{flex-direction:column;gap:5px;min-height:70px}
 .wfc-mode .wfc-icon{font-size:23px}
 .wfc-segments small{font-size:13px;font-weight:500}
-.wfc-note,.wfc-history,.wfc-keys{color:var(--ink2);font-size:13px;line-height:1.6;text-align:center}
+.wfc-note,.wfc-history{color:var(--ink2);font-size:13px;line-height:1.6;text-align:center}
 .wfc-note{margin-bottom:16px;text-wrap:pretty}
-.wfc-note strong{display:block;font-weight:550;color:var(--accent)}
 .wfc-history{font-size:12px;margin-top:12px;text-wrap:balance}
 :is(#wfcBox,#nwBox,#senBox,#fcBox) .wfc-primary{min-height:51px;width:100%;gap:9px;border-radius:17px;color:#331d07;background:var(--cta);font-size:16px;font-weight:700}
 .wfc-primary .wfc-icon{font-size:19px}
@@ -1527,7 +1516,6 @@ html[data-site-theme="light"] body{
 #wfcHint{text-align:center;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
 #wfcHint .thai{font-size:19px;font-weight:600}
 #wfcHint b{display:inline-flex;align-items:center;gap:3px;margin-right:8px}
-.wfc-keys{margin-top:9px;font-size:12px}
 .wfc-score{display:flex;gap:20px;align-items:center;padding:12px 0 23px}
 .wfc-ring{width:104px;aspect-ratio:1;position:relative;display:grid;place-items:center;flex:none;font-size:27px;font-weight:700}
 .wfc-ring svg{position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%;stroke:var(--track);fill:none;stroke-width:7}
@@ -1547,7 +1535,6 @@ html[data-site-theme="light"] body{
 @media(hover:hover){
   :is(#wfcBox,#nwBox,#senBox,#fcBox) button:not(.on):not(:disabled):hover{box-shadow:inset 0 0 0 1.5px var(--gold-dim)}
   :is(#wfcBox,#nwBox,#senBox,#fcBox) .wfc-primary:hover{filter:brightness(1.05)}}
-@media(pointer:coarse),(max-width:600px){.wfc-keys{display:none}}
 @media(max-width:364px){
   :is(.fc-mask,.pm-mask,.info-mask){padding:8px}:is(#wfcBox,#nwBox,#senBox,#fcBox){--pad:13px}
   .wfc-progress{gap:7px;margin-right:0}.wfc-progress strong{font-size:15px}.wfc-progress small{font-size:12px}
@@ -1569,8 +1556,8 @@ html[data-site-theme="light"] body{
   .wfc-label{margin-bottom:3px}
   .wfc-modes{grid-auto-flow:row;padding:2px}
   :is(#wfcBox,#nwBox,#senBox,#fcBox) .wfc-mode{flex-direction:row;gap:12px;min-height:44px}
-  .wfc-note{margin-bottom:6px;font-size:12px}.wfc-note strong{display:inline;margin-right:10px}
-  .wfc-history,.wfc-keys{display:none}
+  .wfc-note{margin-bottom:6px;font-size:12px}
+  .wfc-history{display:none}
   .wfc-playfield{display:grid;grid-template-columns:2fr 3fr;gap:12px;align-items:center;margin-top:9px}
   .wfc-stage{min-height:0;padding:4px 0;font-size:13px}
   .wfc-opts{gap:7px}
@@ -1599,7 +1586,6 @@ html[data-site-theme="light"] body{
 #wfcBox .recall-verify .recall-yes{background:var(--ok-bg);color:var(--ok)}
 #wfcBox .recall-verify .recall-miss{background:var(--err-bg);color:var(--err)}
 #wfcBox .recall-actions .wfc-icon{font-size:18px}
-#wfcBox .recall-verify p{font-size:14px;color:var(--ink2);margin:0 0 12px;text-align:center}
 #wfcBox .recall-checked{min-height:29px}
 #wfcBox .recall-key{max-width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;overflow-wrap:anywhere}
 #wfcBox .recall-key .wfc-listen{width:48px;height:48px;font-size:22px;margin:3px 0 9px;box-shadow:none}
@@ -1680,8 +1666,6 @@ header::after,.hero::after{display:none}
 #studyTools #rateBtn,#studyTools #site-theme-toggle{position:static;width:auto;min-width:42px;height:42px;padding:0 12px;font-size:13px;transform:none}
 #studyTools #rateBtn{margin-left:auto}
 #studyTools #site-theme-toggle{padding:0;width:42px;min-width:42px}
-.wrap footer{margin-top:26px;padding:14px 0;line-height:1.7;border-top:1px solid var(--hair)}
-.wrap footer .thai{color:var(--accent);font-size:17px}
 .stats{gap:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));transform:none}
 body header .stats .stat{min-width:0;border:0;border-radius:0;background:none;padding:4px 14px}
 header .stat+.stat{box-shadow:inset 1px 0 var(--hair)}
@@ -1709,7 +1693,7 @@ section .dk-head h2,.card h2{font-family:inherit;color:var(--cream);font-size:20
 .card h2{font-size:17px}
 section .dk-head .sub{font-size:13px;line-height:1.6;margin-top:3px;overflow-wrap:anywhere}
 section .dk-head .sub .wfc-icon{font-size:16px}
-.wrap section .infoBtn,#sec-deck .infoBtn{display:inline-grid;place-items:center;
+.wrap section .infoBtn{display:inline-grid;place-items:center;
   width:38px;height:40px;font-size:20px;border:0;border-radius:50%;padding:0;margin:-6px 0;
   color:var(--accent);background:none;vertical-align:middle;transform:none;box-shadow:none}
 .wrap section .infoBtn:hover{color:var(--cream)}
@@ -1834,7 +1818,6 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 #fcBox .fc-acts button,#fcBox .fc-wi{color:var(--ink);background:var(--wash);font-size:14px;min-width:115px}
 #fcBox .fc-wi{min-width:44px}
 #fcBox .fc-acts .pri{color:#331d07;background:var(--cta);width:100%;flex-basis:100%}
-#fcBox .fc-hint{font-size:12px;color:var(--ink2)}
 #fcBox .fc-acts .wfc-icon,#fcBox .fc-btns .wfc-icon{font-size:19px}
 @media(max-width:900px){
   .wrap{padding:14px 14px 70px}
@@ -2161,9 +2144,8 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
       <div class="txt" id="msTxt">0 / 5 完成</div>
     </div>
     <div class="sprint">
-    <div class="sp-head" style="margin-bottom:0"><strong><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-target"/></svg> 阶段目标 · 3 个月到 B1 · 泰国自由行沟通无阻</strong><span class="sp-ddl" id="spDdl"></span>
-      <button class="infoBtn" onclick="openInfo('road')" title="三段式日程 · P0–P3 梯队 · 四档防崩强度"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button>
-      <span style="font-size:12px;color:var(--mute);font-weight:400">每天 3 小时 · 点击问号查看安排</span></div>
+    <div class="sp-head" style="margin-bottom:0"><strong><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-target"/></svg> 阶段目标 · 3 个月到 B1</strong><span class="sp-ddl" id="spDdl"></span>
+      <span style="font-size:12px;color:var(--mute);font-weight:400">每天 3 小时</span></div>
   </div>
     <div class="timeline" id="timeline"></div>
   </div>
@@ -2173,18 +2155,17 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <section id="sec-log" role="tabpanel" aria-labelledby="tb-log">
   <div class="log-grid">
     <div class="card">
-      <h2>掌握度雷达 <button class="infoBtn" onclick="openInfo('radar')" title="四个维度怎么算"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2>
+      <h2>掌握度雷达</h2>
       <div id="radarBox"></div>
     </div>
     <div class="card">
-      <h2>手动补记 <button class="infoBtn" onclick="openInfo('log')" title="自动计时规则与数据说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2>
-      <div class="sub" style="margin:-6px 0 12px;font-size:12.5px;color:var(--mute);line-height:1.6">只补记<b style="color:var(--gold-soft)">面板外</b>的学习（泰剧 / 视频课 / 纸质书），面板内自动计时不用填</div>
+      <h2>站外学习补记</h2>
       <div class="frow">
         <input type="date" id="inDate">
         <input type="number" id="inMin" min="1" max="600" placeholder="分钟" title="学习分钟数">
         <button class="goldbtn" onclick="addEntry()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-plus"/></svg>补记</button>
       </div>
-      <textarea id="inNote" placeholder="学了什么？（例：看了 15 分钟泰剧 / 刷了 2 个视频课 / 跟读了 3 句生存句）"></textarea>
+      <textarea id="inNote" placeholder="学习内容"></textarea>
       <div class="entries" id="entries"></div>
     </div>
     <div class="card">
@@ -2215,15 +2196,14 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
       </div>
     </div>
     <div class="card span2">
-      <h2>盲听进度 <button class="infoBtn" onclick="openInfo('blind')" title="盲听记录怎么用"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2>
-      <div class="sub" style="margin:-6px 0 12px;font-size:12.5px;color:var(--mute);line-height:1.6">同一段泰剧 / 音频，隔段时间重听、记下<b style="color:var(--gold-soft)">听懂几成</b>——这是计划里唯一的客观进步指标，折线往上走就是在变强</div>
+      <h2>盲听进度</h2>
       <div class="blind-form">
         <input type="date" id="blindDate">
-        <input type="text" id="blindClip" placeholder="片段名（如 泰剧EP1片段A / 播客XX）">
+        <input type="text" id="blindClip" placeholder="片段名称">
         <label class="blind-pct">听懂 <b id="blindPctVal">5</b> 成
           <input type="range" id="blindPct" min="0" max="10" step="1" value="5" oninput="document.getElementById('blindPctVal').textContent=this.value">
         </label>
-        <input type="text" id="blindNote" placeholder="备注（哪个音听不出，可选）">
+        <input type="text" id="blindNote" placeholder="备注（可选）">
         <button class="goldbtn" onclick="addBlind()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-plus"/></svg>记录</button>
       </div>
       <div class="blind-chart" id="blindChart"></div>
@@ -2239,11 +2219,11 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 词库 ================= -->
 <section id="sec-deck" role="tabpanel" aria-labelledby="tb-deck">
   <div class="dk-head">
-    <div><h2>单词库 <button class="infoBtn" onclick="openInfo('deck')" title="用法与发音说明" aria-label="词库用法与发音说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2><div class="sub" id="dkSub"></div></div>
+    <div><h2>单词库</h2><div class="sub" id="dkSub"></div></div>
     <div class="dk-tools">
-      <button class="varbtn wfc-entry" onclick="nwOpen()" title="今日新词：引导过 12 个未学词（听音→摹写→认读），完成自动勾午段「学 12 新词」任务"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-book"/></svg>今日新词</button>
-      <button class="varbtn wfc-entry" onclick="wfcOpen()" title="单词抽认：听音、认读、反向回忆，可只抽今日学过的词"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg>单词抽认</button>
-      <button class="varbtn wfc-entry" onclick="senOpen()" title="组句练习：看中文，把打乱的泰语词块按正确语序点回去（P0 验收「用结构词连句」）"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-sentence"/></svg>组句练习</button>
+      <button class="varbtn wfc-entry" onclick="nwOpen()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-book"/></svg>今日新词</button>
+      <button class="varbtn wfc-entry" onclick="wfcOpen()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg>单词抽认</button>
+      <button class="varbtn wfc-entry" onclick="senOpen()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-sentence"/></svg>组句练习</button>
       <label class="switch"><input type="checkbox" id="hideKnown" onchange="renderDeck(1)"> 隐藏已掌握</label>
       <button class="chip" id="sortBtn" onclick="toggleDeckSort()">排序：分类</button>
     </div>
@@ -2258,10 +2238,13 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 字母表 ================= -->
 <section id="sec-alpha" role="tabpanel" aria-labelledby="tb-alpha">
   <div class="dk-head">
-    <div><h2>字母表速查 <button class="infoBtn" onclick="openInfo('alpha')" title="字体说明 + 中/高/低辅音声调规则"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2><div class="sub">点卡听单字母音 · <svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-pen"/></svg> 四线摹写 · <svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg> 抽认自测</div></div>
+    <div class="alpha-heading">
+      <h2>字母表速查</h2>
+      <button class="varbtn study-action" type="button" aria-haspopup="dialog" aria-controls="infoMask" onclick="openToneRules()">声调规则总表</button>
+    </div>
     <div class="dk-tools">
-      <button class="varbtn study-action study-primary" onclick="fcOpen()" title="字母抽认：每轮随机抽 20 个字母，认读自测「认识 / 不认识」；不认识的自动打开详情弹窗，结束给认识率与熟悉度评分"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg>开始抽认</button>
-      <button class="varbtn study-action" id="varBtn" role="switch" aria-checked="true" onclick="toggleVars()" title="开关：每个辅音卡 / 元音卡的格子里，同时挂上这个字母在其他字体里的写法">每格字体变体<span class="alpha-switch" aria-hidden="true"></span></button>
+      <button class="varbtn study-action study-primary" onclick="fcOpen()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg>开始抽认</button>
+      <button class="varbtn study-action" id="varBtn" role="switch" aria-checked="true" onclick="toggleVars()">每格字体变体<span class="alpha-switch" aria-hidden="true"></span></button>
     </div>
     <div class="chips study-segments" role="group" aria-label="字母类别" id="alphaChips"></div>
   </div>
@@ -2272,7 +2255,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 文章学习 ================= -->
 <section id="sec-read" role="tabpanel" aria-labelledby="tb-read">
   <div class="dk-head">
-    <div><h2>文章学习 <button class="infoBtn" onclick="openInfo('read')" title="分级与跟读方法说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2><div class="sub">泰国小朋友级别的分级短文 · <svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-play"/></svg> 全文音频（可循环）· 点任意词查释义 · 金色波浪线 = 学习词</div></div>
+    <div><h2>文章学习</h2></div>
   </div>
   <div id="readBox"></div>
 </section>
@@ -2280,7 +2263,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 组字练习 ================= -->
 <section id="sec-build" role="tabpanel" aria-labelledby="tb-build">
   <div class="dk-head">
-    <div><h2>组字练习 <button class="infoBtn" onclick="openInfo('build')" title="玩法与设计思路说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2><div class="sub">听音 → 点部件把音节拼回去 · 新音节先带拼 2 遍再考核 · 你词库里的词优先出 · 答对过的不再出</div></div>
+    <div><h2>组字练习</h2></div>
   </div>
   <div class="chips" id="bdChips"></div>
   <div class="bd-card" id="bdStage"></div>
@@ -2289,7 +2272,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 声调听辨（2026-10：泰语五调是听懂的命门，Google 源音频五调可分） ================= -->
 <section id="sec-tone" role="tabpanel" aria-labelledby="tb-tone">
   <div class="dk-head">
-    <div><h2>声调听辨 <button class="infoBtn" onclick="openInfo('tone')" title="玩法与五调说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2><div class="sub">听音节 → 辨声调 · 答完看这个音的真实音高轮廓 · 可五调连播对比 · 用 Google 音源（五调清晰可分）</div></div>
+    <div><h2>声调听辨</h2></div>
   </div>
   <div class="tone-card" id="toneStage"></div>
 </section>
@@ -2297,12 +2280,11 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 跟读录音（功能6，2026-10）================= -->
 <section id="sec-rec" role="tabpanel" aria-labelledby="tb-rec">
   <div class="dk-head">
-    <div><h2>跟读录音 <button class="infoBtn" onclick="openInfo('rec')" title="录音 A/B 对比怎么用"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2>
-      <div class="sub">听原声 → 录自己的 → A/B 连播对比 → 自评存档 · 口语输出的镜子（录音只存本机当前会话，评分记录长期保存并云同步）</div></div>
+    <div><h2>跟读录音</h2><div class="sub">录音仅限本次会话，学习记录不含音频。</div></div>
   </div>
   <div class="rec-card">
     <div class="rec-input">
-      <textarea id="recTextInput" rows="2" aria-label="要读的泰语" oninput="recMarkQuick()" placeholder="要读的泰语（留空则自由说一段，如「今天做了什么」）。点下方快捷句可带一句过来"></textarea>
+      <textarea id="recTextInput" rows="2" aria-label="要读的泰语" oninput="recMarkQuick()" placeholder="泰语原文（留空可自由说）"></textarea>
       <div class="rec-quick" id="recQuick"></div>
     </div>
     <div class="rec-controls">
@@ -2342,15 +2324,15 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
         <div class="pm-freq" id="pmFreq"></div>
         <div class="pm-sec" id="pmSecWords"><h4>组词 / 代表词</h4><div class="bd" id="pmWords"></div></div>
         <div class="pm-sec" id="pmSecOrigin"><h4>这个字母的缘由</h4><div class="bd" id="pmOrigin"></div></div>
-        <div class="pm-sec" id="pmSecVars"><h4>同一个字，四种字体 · 金框 = 本页手写体</h4><div class="bd">
+        <div class="pm-sec" id="pmSecVars"><h4>字形对照</h4><div class="bd">
           <div class="pm-vars" id="pmVars"></div>
         </div></div>
       </div>
       <div class="pm-prac">
         <div class="pm-btns">
           <button onclick="pmCur&&pmCur.say()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-wave"/></svg>发音</button>
-          <button id="pmLoop" onclick="toggleWordLoop()" title="打开单词自动循环 10 遍，点击切换"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-repeat"/></svg>循环</button>
-          <button id="pmSay2" style="display:none" title="辅音专用：听字母加占位 อ 的单音" onclick="pmCur&&pmCur.say2&&pmCur.say2()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-music"/></svg>单音</button>
+          <button id="pmLoop" onclick="toggleWordLoop()" title="循环 10 遍"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-repeat"/></svg>循环</button>
+          <button id="pmSay2" style="display:none" title="字母加占位 อ" onclick="pmCur&&pmCur.say2&&pmCur.say2()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-music"/></svg>单音</button>
           <button onclick="pmPlay()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-pen"/></svg>重播笔顺</button>
           <button onclick="pmUndo()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-undo"/></svg>撤销一笔</button>
           <button onclick="pmClear()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-reset"/></svg>清空重写</button>
@@ -2365,7 +2347,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
     </div>
   </div>
 </div>
-<!-- 模块头统一提示弹窗：点各模块标题旁的 ❗ 打开，内容见脚本里的 INFO 表 -->
+<!-- 声调规则和里程碑详情共用弹窗 -->
 <div class="info-mask" id="infoMask" onclick="if(event.target===this)closeInfo()">
   <div class="info-box" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
     <button class="pm-close" onclick="closeInfo()" aria-label="关闭说明" title="关闭说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-x"/></svg></button>
@@ -2376,11 +2358,11 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 打字练习 ================= -->
 <section id="sec-type" role="tabpanel" aria-labelledby="tb-type">
   <div class="dk-head">
-    <div><h2>打字练习 <button class="infoBtn" onclick="openInfo('type')" title="单词听打 / 文章跟打玩法"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button></h2>
+    <div><h2>打字练习</h2>
       <div class="sub" id="tySub"></div></div>
     <div class="dk-tools">
-      <button class="chip" id="tyFontBtn" onclick="tyToggleFont()" title="切换目标词的显示字形：课本带圈（当前主练）/ 社媒无圈（后续专题）">字形：课本带圈</button>
-      <button class="chip" id="tyKsayBtn" onclick="tyToggleKsay()" title="敲击键帽时播放该字母的发音：辅音离线、元音走 TTS">按键发音：开</button>
+      <button class="chip" id="tyFontBtn" onclick="tyToggleFont()">字形：课本带圈</button>
+      <button class="chip" id="tyKsayBtn" onclick="tyToggleKsay()">按键发音：开</button>
     </div>
   </div>
 
@@ -2406,16 +2388,11 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
   <div class="ty-kbwrap">
     <div class="ty-kbhead">
       <button class="kb-shift" id="tyShiftBtn" onclick="tyToggleShift()" aria-pressed="false"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-arrow"/></svg> Shift</button>
-      <div class="ty-kblegend"><span class="lg-no">上排 · 社媒无圈</span><span class="lg-lo">下排 · 课本带圈</span><br>同一键对应两种字形，右上角为 QWERTY 键位。</div>
+      <div class="ty-kblegend"><span class="lg-no">上排 · 社媒无圈</span><span class="lg-lo">下排 · 课本带圈</span></div>
     </div>
     <div class="ty-kbscroll"><div id="tyKb"></div></div>
   </div>
 </section>
-<footer>
-  <div class="thai">สู้ๆนะ!</div>
-  加油！· 路线详情与导入 Anki 说明见 docs/README.md · 兴趣队列在 docs/notes/兴趣队列.md
-</footer>
-
 <!-- 字母抽认卡弹窗：三个视图（范围选择 / 答题 / 结算）都由 fcRender* 动态渲染进 #fcBox -->
 <div class="fc-mask" id="fcMask" onclick="if(event.target===this)fcClose()">
   <div class="fc-box" id="fcBox" role="dialog" aria-modal="true" aria-label="字母抽认" tabindex="-1"></div>
@@ -4237,7 +4214,6 @@ function renderRoad(){
     <div class="slot-ico">${wfcIcon("clock")}</div>
     <div class="slot-main">
       <div class="slot-name">${DAY_TOTAL.name}</div>
-      <div class="slot-win">面板内自动计时 + 手动补记合并统计</div>
       <div class="slotbar"><i style="width:${Math.min(mins/15*100,100)}%"></i></div>
     </div>
     <div class="slot-pv">${totalOk?'<span class="ck">✓ 完成</span>':mins+" / 15 分"}</div>
@@ -4248,7 +4224,7 @@ function renderRoad(){
   if(hero)hero.innerHTML=`
     ${warn}
     <div class="hmin">${mins}<small>分钟</small></div>
-    <div class="hsub"><span class="live${trkLive?"":" off"}"></span>${trkLive?"自动计时中":"计时暂停 · 切后台 / 发呆超 3 分钟"} · 今日任务 ${done}/4${done===4?" 🎉":""}</div>
+    <div class="hsub"><span class="live${trkLive?"":" off"}"></span>${trkLive?"自动计时中":"计时暂停"} · 今日任务 ${done}/4${done===4?" 🎉":""}</div>
     <div class="hero-quick">
       ${dueN>0
         ?`<button class="hq-btn alert" onclick="openDueReview()" title="字母间隔重复：今天该复习的到期了">${wfcIcon("clock")}复习到期 <b>${dueN}</b> 个</button>`
@@ -4270,7 +4246,6 @@ function renderRoad(){
      ${dd>0?`<span style="color:var(--gold);font-weight:700">D-${dd}</span>`:(dd===0?'<span style="color:var(--gold);font-weight:700">今天截止</span>':"")}
      ${debtN?`<span style="color:#e0574e;font-weight:700" title="时段过点未完成会记欠账；完成当天任务后多做一次同类，每天可销 1 笔历史账">待补 ${debtN}</span>`:""}
      <span class="pbar"><i style="width:${done/4*100}%"></i></span>
-     <button class="infoBtn" onclick="openInfo('road')" title="冲刺安排 · 加班缓冲 · 弃坑预警 · 主线说明"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button>
      <button class="mini" aria-controls="planBox" aria-expanded="${_planOpen}" onclick="togglePlan()">${_planOpen?"收起计划":"完整计划"}${wfcIcon("chevron")}</button>`;
   const pb=document.getElementById("planBox");
   if(pb)pb.hidden=!_planOpen;
@@ -4292,7 +4267,7 @@ function renderRoad(){
         <h3><span class="m-tag">${m.tag}</span>${m.name}</h3>
         <span class="when">${m.when}</span>
         <button class="infoBtn" onclick="msInfo(${i})" title="验收标准与推进提示"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-help"/></svg></button>
-        <button onclick="cycleMs(${i})" title="${over?"已手动调整 · 点回与进度一致的值可恢复自动":"按累计学时自动判定 · 点击可手动调整（如验收提前通过）"}">${labels[s]}${over?" · 手动":""}</button>
+        <button onclick="cycleMs(${i})" title="${over?"手动进度":"按累计学时计算"}">${labels[s]}${over?" · 手动":""}</button>
       </div>`;
     el.appendChild(div);
   });
@@ -4338,8 +4313,8 @@ function radarVals(){
   const sp=t13?(done("L1")+done("L2")+done("L3"))/t13:0;
   const tn=tot("L4")?done("L4")/tot("L4"):0;
   const vb=DECK.length?state.known.length/DECK.length:0;
-  return [{n:"字母",v:alpha,tip:"字母抽认 / 到期复习"},{n:"组字",v:sp,tip:"组字练习 关1–3"},
-          {n:"声调",v:tn,tip:"组字练习 关4 · 五调对战"},{n:"词汇",v:vb,tip:"词库标记掌握"}];
+  return [{n:"字母",v:alpha},{n:"组字",v:sp},
+          {n:"声调",v:tn},{n:"词汇",v:vb}];
 }
 function renderRadar(){
   const box=document.getElementById("radarBox");if(!box)return;
@@ -4360,8 +4335,8 @@ function renderRadar(){
   box.innerHTML=`<div class="radar-wrap">
     <svg width="260" height="242" viewBox="0 0 260 242" role="img" aria-label="掌握度雷达图">${rings}${axes}${shape}${dots}${labs}</svg>
     <div class="radar-side">${zero
-      ?`还没有数据：去跑一轮抽认、过一关组字、或标记几个掌握，雷达就会亮起来。`
-      :`最偏的一科是 <b style="color:var(--gold-soft)">${min.n}</b>（${Math.round(min.v*100)}%）→ 去「${min.tip}」练。<br>
+      ?`暂无练习记录`
+      :`待加强　<b style="color:var(--gold-soft)">${min.n}</b>（${Math.round(min.v*100)}%）<br>
         <span style="color:var(--mute);font-size:11.5px;line-height:1.7">字母 = 抽认历轮平均认识率 · 组字 / 声调 = 组字练习通关率 · 词汇 = 词库掌握率</span>`}</div></div>`;
 }
 function escapeLogText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
@@ -4369,7 +4344,7 @@ function renderLog(){
   const el=document.getElementById("entries");
   el.innerHTML=state.logs.length?state.logs.map((l,i)=>
     `<div class="entry"><span class="d">${escapeLogText(l.date)}</span><span class="m">${escapeLogText(l.min)} 分钟</span><span class="n">${escapeLogText(l.note||"")}</span><button class="del" aria-label="删除这条记录" onclick="delEntry(${i})">${wfcIcon("trash")}</button></div>`
-  ).join(""):'<div style="color:var(--mute);font-size:13px;padding:10px">还没有补记。面板内的学习时间会自动记录，这里只记面板外的学习（泰剧/视频课/纸质书）。</div>';
+  ).join(""):'<div style="color:var(--mute);font-size:13px;padding:10px">暂无补记</div>';
   renderChart();
   renderHeatmap();
   renderBadges();
@@ -4410,7 +4385,7 @@ function renderBlind(){
   const arr=blindSt();
   if(!arr.length){
     chart.innerHTML="";
-    list.innerHTML='<div style="color:var(--mute);font-size:13px;padding:8px 0">还没有盲听记录。找一段泰剧/播客，不看字幕听一遍，估个「听懂几成」记下来；过两周重听同一段再记，就能看到进步。</div>';
+    list.innerHTML='<div style="color:var(--mute);font-size:13px;padding:8px 0">暂无盲听记录</div>';
     return;
   }
   list.innerHTML=arr.slice(0,15).map((b,i)=>
@@ -4502,7 +4477,7 @@ function deckCardHTML(o,bi){const{r,i}=o,kn=state.known.includes(r[1]);
   const fqTip=q&&q[0]>0?` · 口语字幕 ${q[0]} 次（常用度 #${q[1]}）`:"";
   return `
     <div class="wcard ${kn?"known":""}" style="animation-delay:${Math.min(bi%20*22,300)}ms;cursor:pointer"
-      tabindex="0" onkeydown="if(event.target===this&&event.key===\'Enter\')openWordIdx(${i})" title="点卡片 = 手写板：笔顺演示 + 四线描红" onclick="openWordIdx(${i})">
+      tabindex="0" onkeydown="if(event.target===this&&event.key===\'Enter\')openWordIdx(${i})" onclick="openWordIdx(${i})">
       <div class="top"><div class="thai">${r[1]}</div>
         <button class="playbtn" aria-label="播放 ${r[1]} 发音" id="pb${i}" onclick="event.stopPropagation();wfcStudy(DECK[${i}][1]);speak('${r[1]}','pb${i}')">${wfcIcon("speaker")}</button></div>
       <div class="ipa">${r[2]}<span class="tier t${r[7]||2}" title="词频：${TIERS[r[7]||2]}${fqTip}">${TIERS[r[7]||2]}</span>${kn?'<span class="ktag">✓ 已掌握</span>':""}</div>
@@ -4515,7 +4490,7 @@ function paintDeck(){
   if(_deckIO){_deckIO.disconnect();_deckIO=null;}
   const n=Math.min(_deckShown,_deckRows.length);
   box.innerHTML=_deckRows.slice(0,n).map(deckCardHTML).join("")
-    +(!n?'<div class="deck-empty">当前分类没有待学单词，关闭「隐藏已掌握」可查看全部。</div>':"")
+    +(!n?'<div class="deck-empty">当前分类没有待学单词</div>':"")
     +(n<_deckRows.length?'<div id="deckSentinel" style="grid-column:1/-1"></div>':"");
   if(n>=_deckRows.length)return;
   if("IntersectionObserver" in window){
@@ -4543,7 +4518,7 @@ function renderDeck(reset){
   });
   const sb=document.getElementById("sortBtn");
   if(sb){sb.innerHTML=wfcIcon("sort")+(state.deckSort==="freq"?"排序 · 语料频率":"排序 · 分类");
-    sb.title=state.deckSort==="freq"?"当前按口语字幕出现次数从高到低排序，点一下切回分类序":"当前按分类原序，点一下改按语料频率排序（口语字幕出现次数）";}
+    sb.title=state.deckSort==="freq"?"切换为分类排序":"按口语字幕词频排序";}
   document.getElementById("dkSub").textContent=
     `显示 ${rows.length} / ${DECK.length} 词 · 已掌握 ${state.known.length}`;
   _deckRows=rows;
@@ -4694,7 +4669,7 @@ function renderAlpha(){
       <div class="acard" id="ac${i}">
         <div class="alpha-top">
           <button class="alpha-sound" onclick="speakCons(${i})" aria-label="听辅音 ${r[0]} 的发音" title="听单字母音（字母+อ）"><span class="big" lang="th">${r[0]}</span>${wfcIcon("speaker")}</button>
-          <button class="penbtn" onclick="openTCons(${i})" aria-label="摹写辅音 ${r[0]}" title="详情：书写演示 + 四线格摹写 + 字体对照">${wfcIcon("pen")}</button>
+          <button class="penbtn" onclick="openTCons(${i})" aria-label="摹写辅音 ${r[0]}" title="摹写与字形对照">${wfcIcon("pen")}</button>
         </div>
         <div class="vfonts">${varHtml(r[0])}</div>
         <div class="meta"><span class="nm thai">${r[1]}</span> · ${r[2]}<br><span class="cn">${r[4]}</span> · ${r[5]}</div>
@@ -4710,14 +4685,14 @@ function renderAlpha(){
       <div class="acard" id="av${i}">
         <div class="alpha-top">
           <button class="alpha-sound" onclick="speak('${r[2]}','av${i}')" aria-label="听元音 ${r[1]} 的发音" title="听元音本音"><span class="big" lang="th" style="font-size:${bigFs(r[1])}px">${r[1]}</span>${wfcIcon("speaker")}</button>
-          <button class="penbtn" onclick="openTVow(${i})" aria-label="摹写元音 ${r[1]}" title="详情：书写演示 + 四线格摹写 + 字体对照">${wfcIcon("pen")}</button>
+          <button class="penbtn" onclick="openTVow(${i})" aria-label="摹写元音 ${r[1]}" title="摹写与字形对照">${wfcIcon("pen")}</button>
         </div>
         <div class="vfonts">${varHtml(vf)}</div>
         <div class="meta"><span class="ip">${r[3]}</span> · <span class="cn">${r[4]}</span><br>如 <span class="nm thai">${r[5]}</span></div>
       </div>`;}).join("");
   document.getElementById("alphaVow").innerHTML=
     `<div class="ahead"><span class="atag mid">基础元音 · ${grpA.length}</span>
-      <span class="memo">元音符号写在占位辅音 อ 的前后上下；短长成对记（短音带 ะ 或 -็）。点卡片听本音，点 ${wfcIcon("pen")} 看书写演示与描红。</span></div>
+      <span class="memo">元音符号写在占位辅音 อ 的前后上下；短长成对记（短音带 ะ 或 -็）。</span></div>
     <div class="agrid">${cardHtml(grpA)}</div>
     <div class="ahead"><span class="atag low">复合与特殊元音 · ${grpB.length}</span>
       <span class="memo">双元音/三元音和特殊形式；拼读规则里 อำ ไอ ใอ เา 按长元音处理。</span></div>
@@ -4745,7 +4720,7 @@ const RATES=[1,0.8,0.6];
 function rateOf(){return RATES.indexOf(state.rate)>=0?state.rate:1;}
 function applyRateUI(){
   const b=document.getElementById("rateBtn");
-  if(b){b.innerHTML=wfcIcon("wave")+"语速 "+rateOf()+"×";b.title="播放倍速 "+rateOf()+"x（点击切换；慢速适合听声调）";}
+  if(b){b.innerHTML=wfcIcon("wave")+"语速 "+rateOf()+"×";b.title="播放倍速 "+rateOf()+"x";}
 }
 function cycleRate(){
   state.rate=RATES[(RATES.indexOf(rateOf())+1)%RATES.length];
@@ -4754,7 +4729,7 @@ function cycleRate(){
   if(artAudio){try{artAudio.playbackRate=state.rate;}catch(e){}} // 文章播放中切换也即时生效
   if(artSrc){try{artSrc.playbackRate.value=state.rate;}catch(e){}} // 文章 WebAudio 直播路径同理
   applyRateUI();
-  showToast("语速 ×"+state.rate+(state.rate<1?" · 慢一点，声调才听得清":""));
+  showToast("语速 ×"+state.rate);
 }
 /* 每格字体变体开关：只切 body 类，变体 DOM 一直在，开关即时生效不用重渲染 */
 function varsOn(){return state.vars!==false;}
@@ -5033,105 +5008,29 @@ document.addEventListener("wheel",e=>{ // 桌面滚轮同规则
   const atTop=sc.scrollTop<=0,atBot=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1;
   if((atTop&&e.deltaY<0)||(atBot&&e.deltaY>0))e.preventDefault();
 },{passive:false});
-/* ================= 模块头统一提示（标题旁 ❗ → 弹窗） =================
-   原先散落在页面里的长说明块（词库发音说明 / 字母表字体图例 / 组字玩法……）统一收进 INFO：
-   模块头保持清爽，想看时点标题旁的 ❗。内容改动只动这一张表 */
-const INFO={
-  deck:{title:"词库 · 用法与发音说明",html:`
-    <div class="isec"><h5>怎么用</h5>点卡片 = 手写板：笔顺演示 + 四线格描红，大字 + 读音 + 释义同屏认读；点右上 ▶ 听单词发音；学会的点「标记掌握」，勾上顶部「隐藏已掌握」就只剩生词。描红时淡色引导词出现后跟着写，动画按视觉从左到右逐字母演示（与实际笔顺或略有出入），红圈 = 起笔头。<br><b>例句</b>：每张卡下方的泰语例句配了一行中文小字——先自己认例句、猜意思，再对中译。<b>词频三档</b>：卡片上的小徽章标 高频 / 常用 / 进阶；点右上「排序：词频」把高频词排到最前，先啃每天真会碰到的 75 个。</div>
-    <div class="isec"><h5>今日新词</h5>每组最多 12 词，优先学没接触过的高频词。看过的卡片会加入「今日学习」，包括跳过的词。「记住了」只记录本轮自评，学完可直接抽认这组词。</div>
-    <div class="isec"><h5>单词抽认</h5>先在心里说出答案，再核对。需要选项时点「给点提示」。三种方向各自安排复习，自动标记掌握需要跨天独立答对。</div>
-    <div class="isec"><h5>发音说明</h5><b>词库单词</b>用 Google 泰语音源（离线内嵌，声调清晰可分——原先的微软音源中平/低/高三调轮廓几乎重合，听不出声调差）；<b>字母、组字音节、例句</b>仍为微软泰语神经语音。全部离线可用，手机无网也能播放。机器音准确但略机械——真实语感靠泰剧和歌曲喂；个别声调拿不准的词去 <b>thai-language.com</b> 听真人发音。音标为近似 Paiboon 方案，仅供辅助。</div>`},
-  wfc:{title:"单词抽认 · 玩法说明",html:`
-    <div class="isec"><h5>先想，再核对</h5>听音或看泰文想中文，也可以看中文想泰语。混合模式会穿插三种题型。点「想起来了」看答案，按实际情况选「想对了」或「想错了」。</div>
-    <div class="isec"><h5>提示与重练</h5>「给点提示」显示四个选项，选对记为模糊。「不认识」会打开详情。题量允许时，错词隔 3 题再练一次。结算只统计初答，提示和错词可一起重练。</div>
-    <div class="isec"><h5>今日学习</h5>按本机日期记录实际看过的新词卡、词库点读和详情、完成听打及抽认作答的词。相同的词只计一次，没学过的词只可能作为干扰选项。更新前的旧记录没有逐词日期。</div>
-    <div class="isec"><h5>复习与掌握</h5>陌生或模糊的词 10 分钟后到期。独立想起后隔 1、3、7 天复习，最长间隔 30 天。各个练过的方向都要独立答对 3 个不同日期才会自动标记掌握。使用提示或答错会重新累计该方向，已掌握的词也会移出。词库仍可手动标记。</div>
-    <div class="isec"><h5>快捷键</h5>空格核对，H 提示，1–4 选项，0 不认识，← 想错了，→ 想对了，Backspace 撤销，Esc 退出。退出保留已作答的单词记录。</div>`},
-  alpha:{title:"字母表 · 字体与声调规则",html:`
-    <div class="isec"><h5>怎么练</h5>点辅音卡 / 元音卡 = <b>直接听单字母音</b>：辅音统一按「字母+占位 อ」读一个音节（如 ก→กอ、ข→ขอ）；只想听音就点卡片，想进详情（书写演示 + 四线格摹写 + 字体对照）点卡片右上的 <b>✎</b>。<b>进辅音详情弹窗会自动播「字母+代表词」词组音</b>（如 ก ไก่，传统记法帮认读），弹窗里点「🔤 单音」随时切回本音；弹窗点灰色空白处关闭。<br>声调不在这里练：规则看下面的总表，<b>听辨与训练去「组字练习」的关4 · 五调对战</b>（同一声母+元音只换声调符，五调连打）。</div>
-    <div class="isec"><h5>字母抽认（右上 🎴 开始抽认）</h5>认读自测：每轮<b>随机抽 20 个</b>，只给字形，自己判「认识 / 不认识」。辅音 44 + 元音 25 <b>混在一起抽</b>（真实阅读里两类本来就混着出现），另有<b>薄弱</b>（只抽答错过的）和<b>到期</b>（间隔重复该复习的）两个筛选范围。<br>
-      答<b>不认识</b>会直接弹出这个字母的详情页（书写演示 + 四线摹写 + 字体对照），<b>关掉详情就自动进下一题</b>，不用手动操作；答<b>认识</b>闪一下答案（字母名 + 中/高/低 + 含义）继续。桌面端可用键盘：<b>← 不认识 / → 认识 / Esc 退出</b>。<br>
-      结束给<b>认识率</b>和<b>熟悉度评分 S–E</b>（≥95% S · ≥85% A · ≥70% B · ≥50% C · ≥25% D），并分别报辅音 / 元音的命中率；错得集中在某一类辅音（≥3 个）会给出对应的口诀或配对记法。<br>
-      <b>薄弱池</b>：答错累积一次、答对抵消一次，清空即出池。成绩与薄弱池存本机并随登录云同步，换设备接着练。<b>建议节奏</b>：每天一轮全范围 + 一轮只抽薄弱，比一周刷一次整表有效得多。</div>
-    <div class="isec"><h5>四线格描红（弹窗手写板）</h5>动画播完会出现淡色引导字，在四线练习条上跟着描红：<b>辅音主体坐基线</b>（第三条线），<b>声调符号 / 上元音进顶区</b>，<b>下元音进底区</b>；红圈 = 起笔头。动画按视觉从左到右逐字母演示，与实际笔顺或略有出入。</div>
-    <div class="isec"><h5>字体变体（每格里的小字）</h5>卡片大字 = <b>课本手写体 Mali</b>（带圈手写体，摹写也按它）；下面一行小字 = 同一个字母在其他字体里的写法：
-      <i class="dot print"></i>印刷带圈体（公文 / 讲义 / 新闻）
-      <i class="dot phone"></i>无圈体（手机 App / 社交媒体——最容易"眼熟但认不出"的一类）
-      <i class="dot disp"></i>广告体（海报 / 综艺字幕 / 招牌）
-      <br>三类只是笔画装饰不同，<b>字形结构一样</b>：无圈体就是把起笔的小圆圈（หัว）省掉。用带圈体学认读，刷手机看到无圈体照样认得。小字可用右上「每格字体变体」按钮关掉；点卡片上的 ✎ 打开详情弹窗，里面还有四款字体的放大对照。<span id="varNet"></span></div>
-    <div class="isec"><h5>中 / 高 / 低辅音：声调规则总表</h5>44 个辅音按古音分成三类，<b>类别决定音节的声调</b>（各分类头和辅音弹窗里也有本类的规则）：
-      <table class="itab">
-        <tr><th>辅音类</th><th>无符号 · 活</th><th>无符号 · 死</th><th>่</th><th>้</th><th>๊</th><th>๋</th></tr>
-        <tr><td class="c mid">中（9）</td><td>中平 <span class="thai">กา</span></td><td>低 <span class="thai">เตะ</span></td><td>低 <span class="thai">ป่า</span></td><td>降 <span class="thai">ต้ม</span></td><td>高 <span class="thai">ป๊า</span></td><td>升 <span class="thai">ตั๋ว</span></td></tr>
-        <tr><td class="c high">高（11）</td><td>升 <span class="thai">ขา</span></td><td>低 <span class="thai">สุด</span></td><td>低 <span class="thai">ข่า</span></td><td>降 <span class="thai">ข้าว</span></td><td colspan="2">基本不用</td></tr>
-        <tr><td class="c low">低（24）</td><td>中平 <span class="thai">คอ</span></td><td>短＝高 <span class="thai">นะ</span><br>长＝降 <span class="thai">มาก</span></td><td>降 <span class="thai">พี่</span></td><td>高 <span class="thai">ม้า</span></td><td colspan="2">极少用</td></tr>
-      </table>
-      活音节 = 长元音开音节，或以 ม น ง ย ร ล ว 等响音收尾；死音节 = 短元音，或以 ก บ ด 塞音收尾。<b>学法</b>：先拿中辅音记「符号 = 声调」的基准，再记高、低的偏移（同一个 ่，中辅音读低，低辅音却读降）。</div>`},
-  build:{title:"组字练习 · 玩法与设计思路",html:`
-    <div class="isec"><h5>玩法</h5>先点 🔊 听音节（也可看音标 / 词义，随机演练则直接给「配方卡」），再从部件盘点字——声母（绿）、元音（金）、声调（橙）、尾音（蓝，后两关才有）。上方大字实时组合，按「检查」判定；判错会告诉你<b>哪个槽不对</b>（绿框 = 对的槽，红框 = 错的槽），可以改了再试。</div>
-    <div class="isec"><h5>📖 学模式（先学后考）</h5>没亲手拼过 2 遍的新音节会先进「学模式」：拆解直接摆在眼前（声母是谁 + 哪个元音 + 什么声调），<b>正确部件带金色虚线框</b>，照着点就能拼对，点错只提醒不惩罚。跟拼 2 遍后才转正式考核（无提示）。学模式的跟拼<b>计入今日任务</b>，但「通关」和徽章大满贯只认独立答对——不掺水。</div>
-    <div class="isec"><h5>📚 和词库联动</h5>出题<b>优先你词库里的词</b>（กิน 吃、น้ำ 水这类），拼对后会点破「这就是你词库里的词」——组字不是孤立练拼写，是在给你正背的词加固拼写记忆。</div>
-    <div class="isec"><h5>为什么这样练</h5>泰语拼写困难，九成是难在「这个元音放辅音的哪边、这种声调组合要不要加符号」——把音节拆成部件再亲手装回去，练的是<b>位置规则</b>，比抄写有效。</div>
-    <div class="isec"><h5>发音说明</h5><b>固定关卡音节</b>用 Google 泰语音源（离线内嵌，声调清晰可分——原微软源中平 / 低 / 高三调轮廓重合、听不准）；<b>随机演练</b>是机器现组的任意音节、无法预生成，仍用微软离线音频，生僻组合个别可能读不准，以配方卡规则为准、耳朵做辅助。随机演练是 B0 验收式抽查，<b>永远直接考</b>，不走学模式。</div>`},
-  read:{title:"文章学习 · 分级与跟读方法",html:`
-    <div class="isec"><h5>分级</h5>初级 → 中级 → 高级 → 进阶，每级 10 篇共 40 篇，都是泰国小朋友级别的生活短文（问候 / 吃饭 / 购物 / 出行这类日常场景），没有高深内容。</div>
-    <div class="isec"><h5>怎么用</h5>点 ▶ 播放全文音频，可开循环反复听；正文已<b>逐词切分</b>（词间有细隙），<b>点任意一个词</b>都能弹出释义 + 发音，词库里的词还带罗马音和例句；<b>金色波浪线</b> = 本篇学习词，点开可四线格跟写。</div>
-    <div class="isec"><h5>跟读建议</h5>一篇三步：① 不看字听一遍，猜大意；② 逐句暂停跟读，生词逐个点开认读（慢听可切右上角「语速」倍速）；③ 挑战原速同步跟读。生词点完记得去「词库」标记掌握，隔几天再回来重听。</div>`},
-  road:{title:"学习路线 · 2027 目标与三段式日程",html:`
-    <div class="isec"><h5>总目标（2027-01-31 P3 达成 · 倒计时对准这里）</h5>每天 <b>3 小时</b>、131 天、词库 <b>396 → 1,500</b>，到 <b>B1 稳、摸 B2 下沿</b>。届时能：<b>泰国自由行完全自由</b>（就医 / 投诉 / 办事 / 砍价）、和泰国朋友连聊 30 分钟熟悉话题、跟上泰剧主线剧情、日常对话不必脑内翻译。仍不能：无字幕看完一整集不暂停、聊抽象 / 专业话题、读懂泰语新闻。诚实说：完全自由沟通(B2 上)约需 600 学时，393 学时买不到——但已比 75 分钟版跨了一整个等级，2 月能真正开口聊起来。</div>
-    <div class="isec"><h5>核心原则：听说占七成</h5>「自由沟通」的瓶颈不是词汇量，是<b>输出流利度和听力反应速度</b>。3 小时不是把背词拉长，而是重新分配：🎧 听力 80'(44%) · 🗣 口语输出 45'(25%) · 📖 背词复习 60'(33%) · ⌨ 打字书写 15'(8%)（有重叠，合计 180'）。词数倒推：每天 <b>12 个新词</b> × 131 天 ≈ 1,572，覆盖 P0–P3 共 1,230 词，余 342 缓冲。</div>
-    <div class="isec"><h5>每日三段式（分散到一天，绝不连坐 3 小时）</h5><b>🌅 早段 30'（8:30 在家出声）</b>：影子跟读 15'(放泰剧滞后 1–2 秒跟着说，不管懂不懂嘴要动) + 泛听 15'(歌 / 播客，洗漱通勤时放，只求语感)。<b>🌞 午段 30'（13:30 全程静音）</b>：学 12 新词(听音 3 遍 + 摹写 2 遍 + 默读例句) + 标记掌握 + 单词抽认 1 轮(≥80%)。<b>🌙 晚段 120'（21:30 主攻）</b>：精听泰剧 30' + 口语输出 30'(例句朗读 + 各造 2 句 + 自言自语 5') + 文章学习 20' + 复习抽认 15' + 打字 15' + 打卡复盘 5'。<br><b>清单怎么勾</b>：每时段展开的就是上面的子任务清单——面板内能计数的（跟读 / 翻词卡 / 组字）<b>自动打勾</b>；面板外的动作（影子跟读 / 泛听 / 精听 / 口语…）<b>做完手动勾</b>。时段内全部勾完才算这个时段完成，过点没勾完就记欠账 📒。</div>
-    <div class="isec"><h5>阶段时间线（词库梯队）</h5>P0 口语骨架(120 词) 10-21~10-30 → 396 · A2；P1 日常血肉(330 词) 10-31~11-27 → 732 · A2+（自由行全场景无卡壳）；P2 泰剧情感层(280 词) 11-28~12-21 → 1,020 · B1-（盲听泰剧 5 成，质变点）；P3 深化抽象(500 词) 12-22~01-31 → 1,512 · B1；🔥 沉浸冲刺月(0 新词) 02-01~02-28 → B1 稳 · 摸 B2（连聊 30 分钟验收）。<br><b>里程碑自动推进</b>：状态按「累计学时（面板计时 + 手动补记）对照上面的节点」自动判定——到节点日期且学时达标 → 已完成；在阶段窗口内 → 进行中；节点日过了学时不够 → 保持进行中（落后看得见）。验收提前通过等情况可点状态按钮<b>手动调整</b>，点回与进度一致的值即恢复自动。</div>
-    <div class="isec"><h5>四档防崩强度（都算达标）</h5>🔥 满血日 180'(三段全做) · 🌤 疲劳日 60'(早 + 午，加班 / 累) · 🛟 <b>底线日 22'</b>(午段学 12 新词 + 打卡，生病 / 极忙) · 🌙 弹性日 35'(早段 + 打卡，<b>每周日固定</b>)。四条铁律：①连续天数不可断，宁可只学 22 分钟也打卡；②每周日必须弹性，是防倦怠机制不是奖励，不许补做；③早段可躺做，泛听在洗漱通勤时进行，门槛低到没借口；④不追进度，已留 342 词缓冲，漏几天不用补，按当天档位走。</div>
-    <div class="isec"><h5>弃坑悬崖预警</h5>字母和拼读规则是全程弃坑率最高的地方。觉得难受是正常的，所有人都一样——熬到 P2 盲听泰剧听懂 5 成就豁然开朗。难受时打开「学习记录」看热力图上自己点亮的格子。连崩 3 天以上 → 来找我重排，别自己硬扛然后弃坑。</div>
-    <div class="isec"><h5>周检 / 月检</h5>每周日 15'：满血日 ≥5 天？新词 ≥84？抽认正确率对比上周？盲听同片段听懂几成（唯一客观指标）？录 1 分钟口语自述存档对比。每月末：词库对上节点表(偏差 &gt;5% 调日计划) + 阶段验收 + 🎁 月度奖励(看一部泰剧 / 听一场演出，只享受不学习——这是你最初的动机，不能丢)。</div>`},
-  sen:{title:"组句练习 · 玩法说明",html:`
-    <div class="isec"><h5>练什么</h5>认识词 ≠ 会造句。组句练的是<b>泰语语序</b>——泰语基本是「主-动-宾」，但<b>修饰成分后置</b>（形容词在名词后）、所属 / 关系用 <span class="thai">ที่ / ของ</span>、并列用 <span class="thai">และ / แต่</span>。这正是 P0 阶段验收「能把散词连成完整句子」要考的。</div>
-    <div class="isec"><h5>怎么玩</h5>给一句中文，下面是打乱的泰语词块。<b>点词块</b>按你认为的正确语序排进上方框里（点错了再点一下退回），排完按「✅ 检查」。答错会显示正确语序 + 你的排列对照，并自动播放整句。</div>
-    <div class="isec"><h5>题目来源</h5>全部取自<b>词库例句</b>（你正在背的词的例句），用浏览器原生泰语分词切成词块，只保留能完整切分的句子。练的就是你词库里的真实句子，组句和背词互相加强。</div>
-    <div class="isec"><h5>提示</h5>拿不准语序就先「🔊 听整句」找语感；泰语没有词间空格，词块边界已由分词切好，你只需管<b>顺序</b>。成绩与轮数存本机并云同步。</div>`},
-  rec:{title:"跟读录音 · A/B 对比用法",html:`
-    <div class="isec"><h5>为什么录</h5>影子跟读、口语输出最容易「自我感觉良好」——你以为读准了，录下来一听才发现声调、连读、卡壳全暴露。<b>录音是最好的老师</b>：原声和你的声音 A/B 一连播，差距立刻听出来。</div>
-    <div class="isec"><h5>怎么用</h5>① 输入要读的泰语（或点快捷句、或留空自由说一段）；② 🔊 听原声（TTS 示范）；③ 🎙 录下你自己读的；④ 🔁 A/B 对比连播（原声 → 你的）反复听差距；⑤ 自评 1–5 星 + 记下卡在哪，保存存档。</div>
-    <div class="isec"><h5>隐私与存储</h5><b>录音只存在本机当前会话</b>（内存里，刷新页面即清除，不上传、不占空间）；长期保存的是<b>自评记录</b>（日期 / 文本 / 评分 / 备注 / 时长），会云同步，用来画你的口语进步曲线。</div>
-    <div class="isec"><h5>冲刺月用法</h5>2 月沉浸冲刺月的晚段有「每天录 5 分钟自述、回听找卡壳点」——就用这个模块：留空文本自由说 5 分钟，录完回听，把卡壳的词 / 句记进备注，第二天重点练。</div>`},
-  type:{title:"打字练习 · 单词听打 / 文章跟打",html:`
-    <div class="isec"><h5>为什么练打字</h5>会打字 = 能查词典、能发信息、能搜歌词——从「认读」跨到「能用」的分水岭。键位是泰国标准 <b>Kedmanee</b>（键位表取自 xkeyboard-config 标准定义，和 Windows/macOS 的泰语键盘一致）。</div>
-    <div class="isec"><h5>两种模式（不再敲陌生字母）</h5><b>🔤 单词听打</b>：从词库抽词（默认<b>优先已掌握</b>，掌握不足 4 个自动从全库抽），<b>进词先播放这个词的音频</b>，看词、听音、对意思再照着打，🔊 可随时重播、✍ 详情可开手写板复习。<b>📖 文章跟打</b>：选一篇分级短文，<b>整篇正文逐段跟着打</b>，<b>打完一段自动播放该段音频</b>，上方上下文条实时显示整篇进度（已打绿 / 当前金框 / 待打灰）。目标词字形<b>默认课本带圈（书写体）</b>——现阶段先练熟它；「字形」按钮可切到社媒无圈，那是抽出来搁置的后续专题。</div>
-    <div class="isec"><h5>明确的开始入口</h5>先选模式、选好范围或篇目，再点醒目的 <b>「▶ 开始」大按钮</b>才开始一轮——不会再点一下就莫名其妙开始。一轮打完有结算页，可「▶ 再来一轮」或「← 返回选择」。</div>
-    <div class="isec"><h5>双字形键帽（一一对应）</h5>每个键帽同屏显示同一个键的两种字形：<b style="color:var(--c-phone)">上·蓝 = 社媒无圈</b>（真实输入的清爽写法）、<b style="color:var(--c-print)">下·绿 = 课本带圈</b>（教材里带圈装饰的写法），认一个键就同时认得两种书写体。键帽右上角小字母 = 它在物理键盘（QWERTY）上的位置。当前阶段以<b>带圈书写体</b>为主练；无圈字形在键帽上仅作对照认读，专门的社媒识别训练搁为后续专题。</div>
-    <div class="isec"><h5>边打边认</h5>目标词下方<b>提示条</b>随时报当前字「叫什么、怎么读、按哪个键」；<b>点目标词里任意一个字</b>可单独听音 + 看身份；金框键 = 下一个该按的键，需要 Shift 时 Shift 钮亮金边；打错时你按错的键标红、<b>正确的键金色脉冲两下</b>，提示条报「打成了 X（谁）· 应打 Y（谁）· 按哪个键」。<b>打错不跳字</b>，原地重打并记一次错。真键盘直接敲（页面接管按键，不用切输入法）；平板/手机点屏幕键盘。目标词按泰文「字素簇」渲染，声调符、上下元音都贴着辅音，整词可读。</div>`},
-  radar:{title:"掌握度雷达 · 四个维度怎么算",html:`
-    <div class="isec"><h5>维度口径</h5><b>字母</b> = 抽认卡历轮认识率的平均（最近 12 轮）；<b>组字</b> = 组字练习关1–3 的音节通关率；<b>声调</b> = 关4「五调对战」通关率；<b>词汇</b> = 词库「标记掌握」数 / 词库总数（随词库扩展自动跟）。全部是已有学习数据的再加工，不额外埋点。</div>
-    <div class="isec"><h5>怎么用</h5>雷达看的是<b>偏科</b>，不是总分：哪一维凹进去，下一步就练哪一块（图旁会直接给出去向）。四角都鼓之前，别急着加新内容——先把凹的那维填平。</div>`},
-  log:{title:"学习记录 · 自动计时与数据说明",html:`
-    <div class="isec"><h5>自动计时（iOS 图书式）</h5>打开页面<b>且有操作</b>就开始计时：点击 / 触摸 / 键盘 / 滚动 / 播放音频都算活跃。切后台、切标签页<b>立即暂停</b>；页面在前台但发呆超过 <b>3 分钟</b>也暂停（防止挂机灌水）；音频还在播（文章循环 / 发音）则继续计。数据<b>每 30 秒</b>写入本机，离开页面时立即保存；云端上传按<b>每 2 分钟</b>节流 + 退后台/关页时补传一次。开多个标签页时只有最近操作的那个计时，不会重复。</div>
-    <div class="isec"><h5>手动补记</h5>面板外的学习（泰剧 / 视频课 / 纸质书）自动计不到，用上方表单补记。自动分钟 + 补记分钟会合并进：累计分钟、14 天柱状图、热力图、连续天数（每天合计 ≥15 分钟算 1 天）。</div>
-    <div class="isec"><h5>数据安全</h5>学习记录先保存在本机。登录并开启自动同步后，练习进度约每两分钟合并上传一次。单纯计时或切换页面不会触发上传。换设备前可点「立即同步」，清缓存前请导出数据。</div>
-    <div class="isec"><h5>打卡建议</h5>保连续性 &gt; 保强度：加班崩盘日也至少把「今日任务」的刷 5 张卡做完（约 10 分钟），视频欠账挪周末补。难受的时候看看热力图上自己点亮的格子。</div>`},
-  blind:{title:"盲听进度 · 记录与用法",html:`
-    <div class="isec"><h5>这是什么</h5>「盲听」= <b>不看字幕</b>听一段泰语（泰剧片段 / 播客 / 歌），估一下<b>听懂了几成</b>记下来。计划里把「同一段素材听懂几成」列为<b>唯一的客观进步指标</b>——背了多少词、学了多久都是投入，只有盲听成数是真的「听力产出」。</div>
-    <div class="isec"><h5>怎么用</h5>① 找一段<b>固定素材</b>（比如某泰剧的某 2 分钟片段），第一次盲听后记下成数；② 过 1–2 周<b>重听同一段</b>，再记一次；③ 看折线——同一素材的成数往上走，就是听力在真涨。<b>片段名尽量固定</b>（如「泰剧EP1片段A」），方便日后对比同一段。</div>
-    <div class="isec"><h5>几成怎么估</h5>0 成 = 完全听不懂；5 成 = 抓得到大概、一半词能反应；8 成 = 基本听懂、个别词卡；10 成 = 每个词都听得出。不用精确，凭第一感觉，重要的是<b>同一段的前后对比</b>。备注可记「哪个音 / 哪类词听不出」，指导下一步练什么。</div>
-    <div class="isec"><h5>和周检的关系</h5>计划每周日 15 分钟周检里就有一条「盲听指标：同一段记下听懂几成」。把这个模块当周检的落地工具——每周日固定记一次，三个月后这条折线就是你继续学下去的最强燃料。</div>`},
-  tone:{title:"声调听辨 · 玩法与五调说明",html:`
-    <div class="isec"><h5>为什么练这个</h5>泰语是<b>声调语言</b>：同一个音节，声调不同就是完全不同的词（<span class="thai">มา</span> 来 / <span class="thai">ม้า</span> 马）。<b>听懂泰语的关键就是分辨五调</b>——这也是计划里「盲听泰剧 5 成」质变点的前置能力。组字练习关4 练「看配方拼出声调」（产出），这里练「听到声音辨出声调」（输入），两者互补。</div>
-    <div class="isec"><h5>怎么玩</h5>点 🔊 听一个音节（进场自动播一遍，可反复听、可在右上角调慢速），从<b>中平 / 低 / 降 / 高 / 升</b>五个声调里选出听到的那个。答完立刻显示：这个音节的<b>真实音高轮廓图</b>（音高怎么走）+ 五调标准轮廓对照 + 一个该声调的常用例词。点「🔊 连播五调」把同一组五个调连着播，对比着听最清楚。</div>
-    <div class="isec"><h5>泰语五调</h5><b>中平</b>：中域平直。<b>低</b>：低域平直。<b>降</b>：高起、陡降到低。<b>高</b>：高域平直。<b>升</b>：低起、升到中高（V 形）。中辅音能发全五调、规则最干净：无符号=中平、่=低、้=降、๊=高、๋=升。</div>
-    <div class="isec"><h5>音源说明</h5>本模块用 <b>Google 泰语音源</b>，五调实测清晰可分（音高轮廓两两不同）；与词库 / 组字用的微软音源分开——那套中平 / 低 / 高三调轮廓接近，不适合做听辨。答完的轮廓图是对当前音频的<b>实时音高分析</b>，所见即所听。</div>`}
-};
-let _varNetMsg=""; // 每格字体变体的联网状态提示（图例迁入弹窗后，打开 alpha 提示时补显）
+/* 声调总表与里程碑详情 */
+function openToneRules(){
+  openInfoHtml("声调规则总表",`
+    <table class="itab" aria-label="中、高、低辅音声调对照">
+      <thead><tr><th scope="col">条件</th><th scope="col">中辅音<small>9 个</small></th><th scope="col">高辅音<small>11 个</small></th><th scope="col">低辅音<small>24 个</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">无符号<small>活音节</small></th><td>中平<span class="thai" lang="th">กา</span></td><td>升<span class="thai" lang="th">ขา</span></td><td>中平<span class="thai" lang="th">คอ</span></td></tr>
+        <tr><th scope="row">无符号<small>死音节</small></th><td>低<span class="thai" lang="th">เตะ</span></td><td>低<span class="thai" lang="th">สุด</span></td><td>短音 → 高<span class="thai" lang="th">นะ</span>长音 → 降<span class="thai" lang="th">มาก</span></td></tr>
+        <tr><th scope="row"><span class="thai" lang="th">◌่</span></th><td>低<span class="thai" lang="th">ป่า</span></td><td>低<span class="thai" lang="th">ข่า</span></td><td>降<span class="thai" lang="th">พี่</span></td></tr>
+        <tr><th scope="row"><span class="thai" lang="th">◌้</span></th><td>降<span class="thai" lang="th">ต้ม</span></td><td>降<span class="thai" lang="th">ข้าว</span></td><td>高<span class="thai" lang="th">ม้า</span></td></tr>
+        <tr><th scope="row"><span class="thai" lang="th">◌๊</span></th><td>高<span class="thai" lang="th">ป๊า</span></td><td rowspan="2">基本不用</td><td rowspan="2">极少用</td></tr>
+        <tr><th scope="row"><span class="thai" lang="th">◌๋</span></th><td>升<span class="thai" lang="th">ตั๋ว</span></td></tr>
+      </tbody>
+    </table>
+    <div class="tone-defs">
+      <div><b>活音节</b>　长元音无尾音，或以响音收尾，如 <span class="thai" lang="th">ม น ง ย ร ล ว</span>。</div>
+      <div><b>死音节</b>　短元音无尾音，或以塞音收尾，如 <span class="thai" lang="th">ก บ ด</span>。</div>
+    </div>`);
+}
 function openInfoHtml(title,html){
   document.getElementById("infoTitle").textContent=title;
   document.getElementById("infoBody").innerHTML=html;
   document.getElementById("infoMask").classList.add("on");
-}
-function openInfo(k){
-  const d=INFO[k];if(!d)return;
-  openInfoHtml(d.title,d.html);
-  if(k==="wfc")document.querySelector("#infoMask .pm-close").focus({preventScroll:true});
-  if(k==="alpha"){const v=document.getElementById("varNet");if(v&&_varNetMsg)v.textContent=_varNetMsg;}
 }
 /* 里程碑详情：验收标准与推进提示收进弹窗，路线列表里每个里程碑只留一行卡片 */
 function msInfo(i){
@@ -5143,8 +5042,6 @@ function msInfo(i){
 }
 function closeInfo(){
   document.getElementById("infoMask").classList.remove("on");
-  const help=document.querySelector("#wfcMask.on [onclick*='openInfo']");
-  if(help)help.focus({preventScroll:true});
 }
 /* 泰文笔顺演示：对真实字形做像素分析，自动定位起笔小圈（หัว）→
    ① 笔尖先画圆圈 ② 墨迹从小圈出发、沿笔画连通方向延伸（BFS 测地距离），笔尖贴着书写前沿。
@@ -5367,7 +5264,7 @@ function openTVow(i){
      原先原样进主标题/四线格引导字，占位符和个别字形在部分设备字体子集里缺字就显豆腐块 */
   pmOpen({char:fs[0]||r[1],rom:"IPA "+r[3]+" · "+r[4],words:r[5],vars:fs.length?fs:[r[1]],
     origin:(r[0]==="A"?"基础元音":"复合 / 特殊元音")+" · 写法围绕占位辅音 อ，短长成对记。"+
-      (fs.length>1?"（下面对照把 "+fs.join(" 和 ")+" 两种写法都排出来了）":""),
+      (fs.length>1?" 写法 "+fs.join(" / "):""),
     say:()=>speak(r[2])});
 }
 
@@ -5386,12 +5283,12 @@ const FF_CSS={book:VAR_ALL[0].css,phone:(VAR_FONTS.find(f=>f.k==="phone")||{css:
 function ffOn(){const f=fcSt().font;return FF_OPTS.some(x=>x[0]===f)?f:"book";}
 function fcPickFont(s){fcSt().font=s;save();if(s!=="book")loadVarFonts();fcRenderStart();}
 const FC_GRADES=[
-  {min:95,g:"S",v:"字母关基本过了",t:"一眼就能叫出名字，可以安心往拼读规则和课文推进了。"},
-  {min:85,g:"A",v:"很熟，只剩几个死角",t:"把下面错题各点开看一遍，明天再抽一轮就能稳到 S。"},
-  {min:70,g:"B",v:"主体认识，还需巩固",t:"错的集中在少数几组——按下面的诊断专攻那一组，比整表重刷有效。"},
-  {min:50,g:"C",v:"半生不熟",t:"这个阶段最典型的表现是「眼熟但叫不出名」。连着三天每天一轮、只抽薄弱，提升最快。"},
-  {min:25,g:"D",v:"刚起步，别急",t:"泰文字母本来就靠多轮重复。选「薄弱」范围连着抽几轮，同一批字母复现率高，比整表重刷记得牢。"},
-  {min:0, g:"E",v:"先回字母表混眼熟",t:"别硬测。先跟着中辅音口诀把那 9 个念几遍、点几张卡听听音，再来抽。"}
+  {min:95,g:"S"},
+  {min:85,g:"A"},
+  {min:70,g:"B"},
+  {min:50,g:"C"},
+  {min:25,g:"D"},
+  {min:0, g:"E"}
 ];
 /* 错题诊断：错最集中的那一类辅音，给对应记法（与 CLASS_META 的口诀呼应） */
 const FC_FIX={
@@ -5497,14 +5394,11 @@ function fcRenderStart(){
     <div><div class="wfc-label">出题字体</div><div class="wfc-segments">${FF_OPTS.map(x=>
       `<button aria-pressed="${ffOn()===x[0]}" class="${ffOn()===x[0]?"on":""}" onclick="fcPickFont('${x[0]}')"
         title="${x[1]}">${x[1].split(" · ")[0]}</button>`).join("")}</div></div></div>
-    <div class="wfc-note">看字形回忆读音。选「不认识」可查看笔顺和字体，关闭详情后继续。</div>
     <button class="wfc-primary" onclick="fcStart()">${wfcIcon("play")}开始抽认 · ${n} 题</button>
     <div class="wfc-history">${last
       ? `上一轮：${FC_SCOPE[last.s]||last.s} · 认识率 <b>${last.r}%</b>（${last.ok}/${last.n}）· 评分 <b>${last.g}</b> · ${last.d.slice(5).replace("-","/")}`
         + (f.rounds>1?`<br>累计 <b>${f.rounds}</b> 轮 · 最好成绩 <b>${f.best}%</b>`:"")
-      : "包含 44 个辅音和 25 个元音"}</div>
-    ${dn?`<div class="fc-last">今天有 <b>${dn}</b> 个字母到期，答对后间隔 3、7、21 天复习。</div>`:""}
-    ${wn?`<div class="fc-last">还有 <b>${wn}</b> 个薄弱字母，可选「薄弱」集中练习。</div>`:""}`;
+      : "包含 44 个辅音和 25 个元音"}</div>`;
 }
 function fcPickScope(s){fcScope=s;fcSt().scope=s;save();fcRenderStart();}
 
@@ -5537,9 +5431,7 @@ function fcRenderCard(){
     <div class="fc-btns">
       <button class="fc-no" id="fcNo" onclick="fcAnswer(false)">${wfcIcon("x")}不认识</button>
       <button class="fc-yes" id="fcYes" onclick="fcAnswer(true)">${wfcIcon("check")}认识</button>
-    </div>
-    <div class="fc-hint">选「不认识」查看详情，关闭后继续下一题。</div>
-    <div class="wfc-keys">← 不认识　→ 认识　Backspace 撤销　Esc 退出</div>`;
+    </div>`;
 }
 function fcAnswer(yes){
   if(!fcQ||fcQ.lock||fcQ.done)return;
@@ -5627,12 +5519,10 @@ function fcRenderResult(g,rate,ok,n){
     <div class="fc-rate">${rate}<small>%</small></div>
     <div class="fc-tip" style="margin:2px 0 0">认识 ${ok} / ${n} 题 · ${FC_SCOPE[fcQ.scope]||fcQ.scope} · ${todayStr().slice(5).replace("-","/")}${(()=>{const dt=Object.values(srsSt()).filter(e=>e.due===srsAddDays(1)).length;return dt?` · 明天 <b>${dt}</b> 个到期复习`:"";})()}</div>
     <div><span class="fc-grade ${g.g}">熟悉度 ${g.g}</span></div>
-    <div class="fc-verdict">${g.v}</div>
-    <div class="fc-advice">${g.t}</div>
     ${split.length?`<div class="fc-split">${split.map(s=>`<span class="fc-pill">${s}</span>`).join("")}</div>`:""}
     ${top&&byCls[top]>=3&&FC_FIX[top]?`<div class="fc-advice" style="margin-top:13px;padding-top:11px;border-top:1px dashed var(--line)">
       <b style="color:var(--gold-soft)">错题集中在「${top}」· ${byCls[top]} 个</b><br>${FC_FIX[top]}</div>`:""}
-    <div class="fc-wrong"><h5>${w.length?`本轮不认识 · ${w.length} 个（点开看详情）`:"本轮全对 🎉"}</h5>
+    <div class="fc-wrong"><h5>${w.length?`本轮不认识 · ${w.length} 个`:"本轮全对"}</h5>
       ${w.length?`<div class="fc-wlist">${w.map(o=>{const fa=fcFace(o);
         return `<button class="fc-wi" style="font-size:${wfs(fa.ch)}px" title="${fa.cls}"
           onclick="fcDetail('${o.t}',${o.i})">${fa.ch}</button>`;}).join("")}</div>`:""}</div>
@@ -5652,10 +5542,10 @@ function fcAgainWrong(){if(fcQ&&fcQ.wrong.length)fcStart(fcQ.wrong);}
 /* 单词抽认。每个泰文在词库内唯一，按词存最近学习日和每个方向的复习状态。 */
 const WFC_N=10,WFC_NOPTS=[[10,"10 题"],[20,"20 题"],[0,"全部"]];
 const WFC_MODES=[
-  ["listen","听音回忆","speaker","听发音，想中文意思"],
-  ["read","看词回忆","book","看泰文，想中文意思"],
-  ["meaning","反向回忆","sentence","看中文，想泰语单词"],
-  ["mix","混合出题","shuffle","听音、认读和表达交替练习"]
+  ["listen","听音回忆","speaker","听音 → 中文"],
+  ["read","看词回忆","book","泰文 → 中文"],
+  ["meaning","反向回忆","sentence","中文 → 泰语"],
+  ["mix","混合出题","shuffle","听音、认读、反向"]
 ];
 const WFC_TYPES=["listen","read","meaning"];
 const WFC_SCOPES={today:"今日学习",due:"到期复习",known:"已掌握",all:"全库"};
@@ -5857,15 +5747,14 @@ function wfcRenderStart(focus){
   const selected=on=>`aria-pressed="${on}"`;
   const desc=WFC_MODES.find(x=>x[0]===mode)[3];
   const text={
-    today:total?"今天看过的新词、点读和练习过的词，重复只算一次。":"今天还没有记录。学一张新词卡或点读词库后再来。",
-    due:total?"只复习当前题型中已到期的词。":"当前题型还没有到期词，可以切换到「混合出题」。",
-    known:total?"只抽已掌握的词。提示后答对或答错会移出已掌握。":"还没有已掌握的词，可以先从今日学习或全库开始。",
-    all:"优先复习到期词和薄弱词，也会抽查已掌握的词。"
+    today:total?"":"今日暂无学习记录",
+    due:total?"":"当前题型暂无到期词",
+    known:total?"提示后答对或答错，都会移出已掌握。":"暂无已掌握的词",
+    all:""
   };
   const previous=last?`上轮 · ${last.mode==="newset"?"新词验收":last.mode==="retry"?"薄弱词":WFC_SCOPES[last.mode]||"抽认"} · ${last.hint==null?"答对":"独立想起"} ${+last.ok}/${+last.n}（${+last.r}%）`:"";
   wfcView(`
     <div class="wfc-top"><h3 class="wfc-title">${wfcIcon("cards")}单词抽认</h3>
-      <button class="wfc-tool" onclick="openInfo('wfc')" title="玩法说明" aria-label="玩法说明">${wfcIcon("help")}</button>
       ${wfcCloseButton()}</div>
     <div class="wfc-set">
       <div>
@@ -5884,7 +5773,7 @@ function wfcRenderStart(focus){
           `<button class="${wfcN()===v?"on":""}" ${selected(wfcN()===v)} onclick="wfcPickN(${v})">${v===0?`全部 <small>${total}</small>`:lb}</button>`).join("")}</div>
       </div>
     </div>
-    <div class="wfc-note">${text[wfcScope]}</div>
+    ${text[wfcScope]?`<div class="wfc-note">${text[wfcScope]}</div>`:""}
     <button class="wfc-primary" onclick="wfcStart()" ${n?"":"disabled"}>${wfcIcon("play")}${n?`开始抽认 · ${n} 题`:"暂无可抽认的词"}</button>
     ${!n&&wfcScope==="today"?`<div class="wfc-secondary"><button onclick="wfcClose();nwOpen()">${wfcIcon("book")}去学新词</button></div>`:""}
     ${last?`<div class="wfc-history">${previous}</div>`:""}`,focus);
@@ -5939,13 +5828,12 @@ function wfcRenderCard(step="ask"){
   if(check){
     stage=`<div class="recall-key" aria-live="polite">${play}<strong lang="th" class="thai">${r[1]}</strong>
       <small>${r[2]}</small><b>${r[3]}</b></div>`;
-    actions=`<div class="recall-verify"><p>刚才想的答案对吗？</p>
+    actions=`<div class="recall-verify">
       <div class="recall-actions"><button class="recall-miss" onclick="wfcJudge(false)">${wfcIcon("x")}想错了</button>
       <button class="recall-yes" onclick="wfcJudge(true)">${wfcIcon("check")}想对了</button></div></div>`;
   }else{
     const prompt=listen?play:`<div class="wfc-prompt" ${reverse?"":'lang="th"'}>${reverse?r[3]:r[1]}</div>`;
-    const ask=reverse?"想一想，用泰语怎么说？":listen?"听到的词是什么意思？":"这个词是什么意思？";
-    stage=prompt+`<div>${hint?(reverse?"选出对应的泰语单词":"选出对应的中文释义"):ask}</div>`;
+    stage=prompt;
     actions=hint?`<div class="wfc-opts">${q.opts.map((o,k)=>
       `<button class="wfc-opt ${reverse?"th":""}" ${reverse?'lang="th"':""} id="wo${k}" onclick="wfcAnswer(${k})">${reverse?o.r[1]:o.r[3]}</button>`).join("")}</div>`:
       `<div class="recall-actions"><button class="recall-yes" onclick="wfcReveal('check')">${wfcIcon("check")}想起来了</button>
@@ -5964,10 +5852,9 @@ function wfcRenderCard(step="ask"){
       <div class="wfc-stage">${stage}</div>${actions}
     </div>
     <div class="wfc-feedback${check?" recall-checked":""}">
-      ${check?"":`<button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()">${wfcIcon("book")}不认识，查看详情${wfcIcon("chevron")}</button>`}
+      ${check?"":`<button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()">${wfcIcon("book")}不认识${wfcIcon("chevron")}</button>`}
       <div id="wfcHint" role="status"></div>
-    </div>
-    <div class="wfc-keys">${check?"← 想错了　→ 想对了":(hint?"1–4 选择":"空格 核对　H 提示")+"　0 不认识"}　Backspace 撤销</div>`);
+    </div>`);
   clearTimeout(round._readT);
   if((step==="ask"&&listen)||(check&&reverse))round._readT=setTimeout(()=>{
     if(wfcQ===round&&!round.lock&&!round.done&&round.q[round.idx]===q)wfcReplay();
@@ -6097,7 +5984,7 @@ function wfcRenderResult(rate,ok,n){
         <p>共 ${n} 词 · 只计第一次作答</p></div>
     </div>
     <div class="recall-stats">${marks.map(([name,count,ink])=>`<div><b class="${ink}">${count} <small>词</small></b>${name}<small>${Math.round(100*count/n)}%</small></div>`).join("")}</div>
-    ${weak.length?`<div class="wfc-summary">薄弱词 · ${weak.length}<span>点开查看单词详情</span></div>
+    ${weak.length?`<div class="wfc-summary">薄弱词 · ${weak.length}</div>
       <div class="wfc-review">${weak.map(({ans:o,result})=>`<button onclick="openWordIdx(${o.i})">
         <span lang="th" class="thai">${o.r[1]}</span><span class="wfc-zh">${o.r[3]}</span>
         <small class="${result==="hint"?"recall-amber":"wfc-err"}">${result==="hint"?"模糊":"未想起"}</small>${wfcIcon("chevron")}
@@ -6620,7 +6507,7 @@ const BTON=[ /* id|名称|符号 */
 const BTMAP={};BTON.forEach(t=>BTMAP[t[0]]=t);
 /* 关卡：[音节,声母,元音id,声调id,尾辅音,音标,中文,实际声调(答对后讲解)] */
 const BLEV=[
- {id:"L1",name:"关1 · 中辅音起步",desc:"中辅音 × 长元音，不带声调符号时全部读<b>中平调</b>——先把「部件位置」的手感练出来。",syl:[
+ {id:"L1",name:"关1 · 中辅音起步",desc:"中辅音 × 长元音，不带声调符号时全部读<b>中平调</b>。",syl:[
   ["กา","ก","aa","m","","kaa","乌鸦","中平调（中辅音+活音节）"],
   ["ตา","ต","aa","m","","dtaa","眼睛；外公","中平调（中辅音+活音节）"],
   ["ปี","ป","ii","m","","bpii","年","中平调（中辅音+活音节）"],
@@ -6632,7 +6519,7 @@ const BLEV=[
   ["อา","อ","aa","m","","aa","伯父；舅父","中平调（中辅音+活音节）"],
   ["ตำ","ต","am","m","","dtam","捣；刺","中平调（中辅音+活音节）"]
  ]},
- {id:"L2",name:"关2 · 短元音与尾音",desc:"加入<b>短元音</b>、<b>尾辅音</b>和高/低辅音——同样的音节，辅音类别不同声调就不同（答对后看讲解）。",syl:[
+ {id:"L2",name:"关2 · 短元音与尾音",desc:"加入<b>短元音</b>、<b>尾辅音</b>和高/低辅音——同样的音节，辅音类别不同声调就不同。",syl:[
   ["กิน","ก","i","m","น","kin","吃","中平调（中辅音+活音节：尾音 น 是活音节）"],
   ["สุด","ส","u","m","ด","sùt","最；尽头","低调（高辅音+死音节：短元音+塞音尾）"],
   ["นะ","น","a","m","","ná","语气词（软化）","高调（低辅音+短元音死音节）"],
@@ -6656,7 +6543,7 @@ const BLEV=[
   ["ห้า","ห","aa","2","","hâa","五","降调（高辅音+้）"],
   ["ตั๋ว","ต","uax","4","","dtǔa","票","升调（中辅音+๋）"]
  ]},
- {id:"L4",name:"关4 · 五调对战",desc:"同一个「声母+元音」，只换声调符，五调连打——这就是 B0 验收的「听辨五调」。",syl:[
+ {id:"L4",name:"关4 · 五调对战",desc:"同一个「声母+元音」，只换声调符，可读出五个声调。",syl:[
   ["อา","อ","aa","m","","aa","（练读音节）","中平调 · 无符号"],
   ["อ่า","อ","aa","1","","àa","（练读音节）","低调 · ่"],
   ["อ้า","อ","aa","2","","âa","（练读音节）","降调 · ้"],
@@ -6759,12 +6646,12 @@ function bdRenderStage(){
       const nxt=BLEV[BLEV.indexOf(L)+1];
       if(done>=L.syl.length){
         el.innerHTML=`<div class="bd-clear"><h3>${wfcIcon("check")} 「${L.name}」全部通关</h3>
-          <p>${L.syl.length} 个音节全部亲手拼对过。${nxt?"继续挑战下一关。":"四关都清了——去「随机演练」接受 B0 验收式抽查：机器随机报「中辅音+元音+声调」配方，你能不能一遍拼对？"}</p>
+        <p>已掌握 ${L.syl.length} 个音节</p>
           <button class="goldbtn" onclick="bdStart('${nxt?nxt.id:"RND"}')">${nxt?"下一关："+nxt.name:"随机演练"} ${wfcIcon("arrow")}</button>
           <button class="mini" onclick="bdStart('${L.id}')">${wfcIcon("shuffle")} 打乱重练本关</button></div>`;
       }else{
         el.innerHTML=`<div class="bd-clear"><h3>${L.name}</h3>
-          <p>${L.desc}<br>共 ${L.syl.length} 个音节 · 已通关 ${done} 个 · 每轮最多 8 题，答对过的不再出</p>
+          <p>${L.desc}<br>共 ${L.syl.length} 个音节 · 已通关 ${done} 个</p>
           <button class="goldbtn" onclick="bdStart('${L.id}')">${wfcIcon("play")} ${done?"继续练习":"开始练习"}</button></div>`;
       }
       return;
@@ -6792,11 +6679,11 @@ function bdRenderStage(){
   <div class="bd-prompt">
     <button class="bd-play" id="bdPlay" onclick="speak(bdQueue[bdIdx].syl,'bdPlay')" aria-label="播放目标音节" title="播放目标音节">${wfcIcon("speaker")}</button>
     <div class="bd-meta">
-      <div class="cn">${learn?"跟着金框拼 · 拼对自动过":(q.rnd?"随机音节 · 照配方拼":(q.cn||"练读音节"))}</div>
+      <div class="cn">${q.rnd?"随机音节":(q.cn||"练读音节")}</div>
       ${q.rnd
         ?`<div class="spec">${q.spec}</div>`
         :(learn
-        ?`<div class="spec">${bdSpecHtml(q)}</div><div class="bd-learn-tip">带拼 2 遍后，这个音节就会正式考核（无提示）。点错没关系，跟着金框虚线走。</div>`
+        ?`<div class="spec">${bdSpecHtml(q)}</div>`
         :`<div class="rom">${q.rom}<button class="mini" id="bdHintBtn" onclick="bdToneHint()">${wfcIcon("wave")} 看实际声调</button><span id="bdReal" style="display:none;color:var(--gold-soft);font-weight:600">${wfcIcon("wave")} ${q.real}</span></div>`)}
     </div>
   </div>
@@ -6864,9 +6751,8 @@ function bdLearnDone(){
   const dr=bdDeckRow(q.syl);
   if(ans){
     ans.className="bd-ans on ok";
-    ans.innerHTML=`${wfcIcon("check")} 跟着拼对了：<b>${q.syl}</b>${q.rom?" · "+q.rom:""}${q.cn&&q.cn!=="练读音节"?" · "+q.cn:""}`+
-      (dr?`<br>${wfcIcon("book")} 这就是你词库里的词：<b>${dr[1]}</b> ${dr[3]}${dr[0]?"（"+dr[0]+"）":""}`:"")+
-      `<br>带拼 2 遍后会无提示正式考核`;
+    ans.innerHTML=`${wfcIcon("check")} <b>${q.syl}</b>${q.rom?" · "+q.rom:""}${q.cn&&q.cn!=="练读音节"?" · "+q.cn:""}`+
+      (dr?`<br>${wfcIcon("book")} 词库 · <b>${dr[1]}</b> ${dr[3]}${dr[0]?"（"+dr[0]+"）":""}`:"");
   }
   bdLockSelection();
   speak(q.syl,"bdPlay");
@@ -6927,7 +6813,7 @@ function bdCheck(){
     ans.className="bd-ans on ok";
     const dr=bdDeckRow(q.syl); // 命中词库词就点破关联：拼的音节就是在背的词
     ans.innerHTML=`${wfcIcon("check")} 拼对了！<b>${q.syl}</b> = ${q.c}（声母）+ ${BVMAP[q.v][1]}（元音 ${BVMAP[q.v][2]}）+ ${q.t==="m"?"不加声调符号":"อ"+BTMAP[q.t][2]+"（"+BTMAP[q.t][1]+"）"}${q.f?" + "+q.f+"（尾音）":""}<br>${wfcIcon("wave")} 实际读 <b>${q.real}</b>${q.rom?" · "+q.rom:""}${q.cn&&q.cn!=="练读音节"?" · "+q.cn:""}`+
-      (dr?`<br>${wfcIcon("book")} 这就是你词库里的词：<b>${dr[1]}</b> ${dr[3]}${dr[0]?"（"+dr[0]+"）":""}`:"");
+      (dr?`<br>${wfcIcon("book")} 词库 · <b>${dr[1]}</b> ${dr[3]}${dr[0]?"（"+dr[0]+"）":""}`:"");
     bdLockSelection();
     speak(q.syl,"bdPlay");
     bdAutoT=setTimeout(bdNext,2600);
@@ -6937,7 +6823,7 @@ function bdCheck(){
     st.wrong[q.syl]=(st.wrong[q.syl]||0)+1;save();
     const bad=bdSlotMark();
     ans.className="bd-ans on bad";
-    ans.innerHTML=`${wfcIcon("x")} <b>${built}</b> 不对，<b>${bad.join("、")}</b>选错了。保留绿框的部件，再听一遍，换掉红框的部件。卡住时可点「看答案」。`;
+    ans.innerHTML=`${wfcIcon("x")} <b>${built}</b> 不对，<b>${bad.join("、")}</b>选错了。`;
   }
   bdChipsUpdate();
 }
@@ -7258,9 +7144,7 @@ function tyRenderSetup(){
       <div class="ty-cfgrow"><span class="ty-cfglbl">抽词范围</span><div class="ty-scope" role="group" aria-label="抽词范围">
         <button class="chip ${tyWordScope()==="known"?"on":""}" aria-pressed="${tyWordScope()==='known'}" onclick="tyPickWordScope('known')">优先已掌握 ${kn}</button>
         <button class="chip ${tyWordScope()==="all"?"on":""}" aria-pressed="${tyWordScope()==='all'}" onclick="tyPickWordScope('all')">全部单词 ${DECK.length}</button></div></div>
-      <div class="ty-cfgnote">${tyWordScope()==="known"&&kn<4
-        ?`已掌握不足 4 个，本轮从<b>全库</b>抽。先在「词库」把学过的词点「标记掌握」，这里就能专挑认识的词练打字。`
-        :`每轮随机抽 <b>${n}</b> 个词。先听发音，再照着打，打完自动换词。点击播放键可随时重听。`}</div>
+      ${tyWordScope()==="known"&&kn<4?`<div class="ty-cfgnote">已掌握不足 4 词，本轮从全库抽取。</div>`:""}
       <button class="ty-start" onclick="tyStartWord()">${wfcIcon("play")} 开始打字 · ${n} 词</button>`;
   }else{
     const lv=tyArtLv(),ai=tyArtIdx();
@@ -7271,7 +7155,6 @@ function tyRenderSetup(){
       <div class="ty-arts">${list.map(o=>`
         <button class="ty-artcard ${ai===o.i?"on":""}" aria-pressed="${ai===o.i}" onclick="tyPickArt(${o.i})">
           <span class="t">${o.a.t}</span><span class="m">${o.a.zt||""} · ${tySegs(o.i).length} 段</span></button>`).join("")}</div>
-      <div class="ty-cfgnote">逐段跟打，上方显示全文进度。<b>每打完一段，自动播放该段音频。</b>点击播放键可重听当前段。</div>
       <button class="ty-start" onclick="tyStartArticle()">${wfcIcon("play")} 开始跟打 · 《${ARTICLES[ai].t}》 · ${tySegs(ai).length} 段</button>`;
   }
 }
@@ -7319,7 +7202,7 @@ function tyRenderWordBar(){
     el.innerHTML=`<div class="ty-wbmain">
         <button class="ty-replay" id="tyReplayBtn" aria-label="重播发音" onclick="tyReplay()" title="再放一遍当前段的音频">${wfcIcon("speaker")}</button>
         <div class="ty-wbtext"><div class="ty-wbmean">第 <b>${tyQ.idx+1}</b> / ${tyQ.items.length} 段</div>
-          <div class="ty-wbipa">打完一段会自动播放该段音频</div></div>
+      </div>
       </div>`;
   }
 }
@@ -7480,7 +7363,7 @@ function renderType(){
   const items=(w.items||0)+(a.items||0),err=(w.err||0)+(a.err||0),rounds=(w.rounds||0)+(a.rounds||0);
   document.getElementById("tySub").textContent= items
     ?`累计打过 ${items} 词/段 · 错键 ${err} 次 · ${rounds} 轮`
-    :"打真实的单词和文章 · 边听边打 · 每个键帽都认得社媒无圈和课本带圈两种字形";
+    :"";
   tyUpdateTools();
   const setup=document.getElementById("tySetup"),run=document.getElementById("tyRun"),done=document.getElementById("tyDone");
   if(!tyQ){setup.style.display="";run.style.display="none";done.style.display="none";tyRenderSetup();tyRenderKb();}
@@ -7607,7 +7490,7 @@ function renderTone(){
         <button class="goldbtn" style="margin-top:14px;min-width:160px" onclick="toneRetry()">${wfcIcon("refresh")} 重试加载</button></div>`;
       return;
     }
-    el.innerHTML=`<div class="tone-intro"><span class="tq-loading">${wfcIcon("wave")}</span><b role="status">正在加载声调音源…</b><br><span style="font-size:12px">首次进入下载约 220KB 的 Google 泰语音源（五调清晰可分）</span></div>`;
+    el.innerHTML=`<div class="tone-intro"><span class="tq-loading">${wfcIcon("wave")}</span><b role="status">正在加载声调音源…</b></div>`;
     ensureToneAudio().then(ok=>{
       if(!ok)_toneLoadFailed=true;
       if(document.getElementById("sec-tone").classList.contains("on"))renderTone();
@@ -7628,11 +7511,11 @@ function tqRenderStart(el){
   const five=["mid","low","falling","high","rising"].map(t=>
     `<div class="tf"><div class="n">${TONE_LABEL[t][0]}</div><div class="d">${TONE_DESC[t]}</div>${toneMiniSVG(t)}</div>`).join("");
   el.innerHTML=`
-    <div class="tone-intro">同一音节，<b>声调不同，词义也不同</b>。例如 <span class="thai">มา</span> 来 / <span class="thai">ม้า</span> 马。<br>听音选声调，答完看<b>真实音高轮廓</b>，再用<b>五调连播</b>对比。</div>
+    <div class="tone-intro">同一音节，<b>声调不同，词义也不同</b>。例如 <span class="thai">มา</span> 来 / <span class="thai">ม้า</span> 马。</div>
     <div class="tone-five">${five}</div>
     <div class="tone-scope" role="group" aria-label="练习范围">${TQ_SCOPES.map(([id,lb])=>`<button class="chip ${tqScope===id?"on":""}" aria-pressed="${tqScope===id}" onclick="tqPickScope('${id}')">${lb}</button>`).join("")}</div>
     <button class="goldbtn tq-start" onclick="tqStart()">${wfcIcon("play")} 开始听辨 · ${tqPool(tqScope).length} 题</button>
-    <div class="tq-last">${last?`上一轮：正确率 <b>${last.r}%</b>（${last.ok}/${last.n}）· ${last.d.slice(5).replace("-","/")}${f.rounds>1?`<br>累计 <b>${f.rounds}</b> 轮 · 最好 <b>${f.best}%</b>`:""}`:"完成一轮后，这里会显示你的听辨记录。"}</div>`;
+    ${last?`<div class="tq-last">上一轮：正确率 <b>${last.r}%</b>（${last.ok}/${last.n}）· ${last.d.slice(5).replace("-","/")}${f.rounds>1?`<br>累计 <b>${f.rounds}</b> 轮 · 最好 <b>${f.best}%</b>`:""}</div>`:""}`;
 }
 function tqPickScope(s){tqScope=s;if(tqQ)tqQ=null;renderTone();}
 function tqStart(){
@@ -7756,8 +7639,7 @@ function tqRenderDone(el){
     <div class="big">${r}%</div>
     <div class="grade">${grade} · 答对 ${tqQ.ok}/${n}</div>
     <div class="tone-percell">${cells}</div>
-    ${weak.length?`<div class="tq-tip tq-err">最没把握：<b>${weak.map(t=>TONE_LABEL[t][0]).join("、")}</b> 调。多用「五调连播」对比着听${(weak.includes("mid")&&weak.includes("high"))?"，尤其中平 vs 高":""}</div>`
-      :`<div class="tq-tip tq-ok">五调都稳！去组字练习关4「五调对战」练拼写产出。</div>`}
+    ${weak.length?`<div class="tq-tip tq-err">薄弱声调　<b>${weak.map(t=>TONE_LABEL[t][0]).join("、")}</b></div>`:""}
     <div class="tone-btns">
       <button class="goldbtn" onclick="tqAgain()">${wfcIcon("repeat")} 再来一轮</button>
       <button class="mini" onclick="tqQuit()">${wfcIcon("back")} 返回选择</button>
@@ -7841,7 +7723,7 @@ function nwRenderStart(){
   const box=document.getElementById("nwBox");
   if(!g){
     box.innerHTML=top+`<div class="drill-empty">${wfcIcon("check")}<h4>词库里的词都已掌握</h4>
-      <p>用单词抽认检查一下记得有多牢。</p></div>
+      </div>
       <button class="wfc-primary" onclick="nwClose();wfcOpen()">${wfcIcon("cards")}去抽认</button>`;
     return;
   }
@@ -7851,7 +7733,6 @@ function nwRenderStart(){
       <div>${wfcIcon("pen")}摹写认读</div>
       <div>${wfcIcon("cards")}本组抽认</div>
     </div>
-    <p class="wfc-note">优先学习还没掌握的高频词。<br>点「记住了」记录本轮自评，学完可在「今日学习」中再练。</p>
     <button class="wfc-primary" onclick="nwStart()">${wfcIcon("play")}开始学习 · ${g} 词</button>
     <div class="wfc-history">已掌握 ${state.known.length} / ${DECK.length} 词</div>`;
 }
@@ -7940,7 +7821,7 @@ function nwDone(){
         ${taskChecked?"<p>已完成午段新词任务</p>":""}</div>
     </div>
     <div class="nw-timer" id="nwTimer">${wfcIcon("clock")}<span><b id="nwCd">3</b> 秒后自动开始本组抽认</span></div>
-    <p class="wfc-note">本组已收录到「今日学习」。先回忆再核对，提示答对记为模糊。</p>
+    <p class="wfc-note">已计入今日学习</p>
     <button class="wfc-primary" onclick="nwGoQuiz()">${wfcIcon("cards")}立即抽认 · ${tot} 题</button>
     <div class="wfc-secondary">
       <button id="nwSkipQuiz" onclick="nwCancelQuiz()">${wfcIcon("skip")}跳过验收</button>
@@ -7959,7 +7840,7 @@ function nwArmQuiz(){
 function nwClearQuizTimers(){if(nwQuizT){clearTimeout(nwQuizT);nwQuizT=0;}if(nwQuizIv){clearInterval(nwQuizIv);nwQuizIv=0;}}
 function nwCancelQuiz(){
   nwClearQuizTimers();
-  document.getElementById("nwTimer").textContent="已取消自动抽认，仍可手动开始";
+  document.getElementById("nwTimer").textContent="已取消自动抽认";
   const skip=document.getElementById("nwSkipQuiz");
   skip.innerHTML=wfcIcon("x")+"关闭";skip.onclick=nwClose;
 }
@@ -7993,7 +7874,7 @@ function recSupported(){return typeof MediaRecorder!=="undefined"&&navigator.med
 function recText(){const el=document.getElementById("recTextInput");return el?el.value.trim():"";}
 function recPlayRef(){
   const t=recText();
-  if(!t){showToast("先输入要读的泰语；留空自由说则没有原声参照，只能录完回听自己");return;}
+  if(!t){showToast("没有可播放的原文");return;}
   speak(t,null);
 }
 function recToggle(){
@@ -8077,8 +7958,7 @@ function recMarkQuick(){
 function recFill(i){const el=document.getElementById("recTextInput");if(el)el.value=REC_QUICK[i];recMarkQuick();}
 function renderRec(){
   const q=document.getElementById("recQuick");
-  if(q)q.innerHTML=REC_QUICK.map((s,i)=>`<button class="study-action" lang="th" onclick="recFill(${i})">${s}</button>`).join("")
-    +`<span class="rec-qhint">或留空自由说一段</span>`;
+  if(q)q.innerHTML=REC_QUICK.map((s,i)=>`<button class="study-action" lang="th" onclick="recFill(${i})">${s}</button>`).join("");
   recMarkQuick();
   const ctl=document.querySelector("#sec-rec .rec-controls");
   if(ctl){
@@ -8088,7 +7968,7 @@ function renderRec(){
   recRenderCtl();
   const h=document.getElementById("recHistory");if(!h)return;
   const arr=recSt();
-  if(!arr.length){h.innerHTML=`<div class="rec-empty">${wfcIcon("chart")}<span>还没有跟读存档。录一段 → 自评 → 保存，这里会累积你的口语进步曲线。</span></div>`;return;}
+  if(!arr.length){h.innerHTML=`<div class="rec-empty">${wfcIcon("chart")}<span>暂无跟读记录</span></div>`;return;}
   const avg=(arr.reduce((a,b)=>a+b.rating,0)/arr.length).toFixed(1);
   h.innerHTML=`<div class="rec-histhead">${wfcIcon("chart")}共 ${arr.length} 次 · 平均自评 <b>${avg}</b> 星</div>${drawRecTrend(arr.slice().reverse())}`+
     arr.slice(0,15).map((r,i)=>`<div class="rec-item">
@@ -8165,7 +8045,7 @@ function senRenderStart(){
   const box=document.getElementById("senBox"),top=drillTop("sen","组句练习");
   if(!cnt){
     box.innerHTML=top+`<div class="drill-empty">${wfcIcon("sentence")}<h4>暂无适合组句的例句</h4>
-      <p>先回词库听听单词和例句。</p></div>
+      </div>
       <button class="wfc-primary" onclick="senClose()">回到词库</button>`;
     return;
   }
@@ -8175,7 +8055,6 @@ function senRenderStart(){
       <figcaption>语序示例<b>我喜欢咖啡</b></figcaption>
       <div lang="th"><span class="thai">ฉัน</span><span class="thai">ชอบ</span><span class="thai">กาแฟ</span></div>
     </figure>
-    <p class="wfc-note">看中文，依次点选泰语词块组成句子。<br>点错可以退回，拿不准时可以听整句。</p>
     <button class="wfc-primary" onclick="senStart()">${wfcIcon("play")}开始组句 · ${cnt} 句</button>
     ${last?`<div class="wfc-history">上轮答对 ${last.ok} / ${last.n} 句 · 正确率 ${last.r}%${f.rounds>1?` · 最好 ${f.best}%`:""}</div>`:""}`;
 }
@@ -8202,8 +8081,8 @@ function senRenderCard(){
 function senRenderTiles(){
   const q=senQ.items[senQ.idx],pool=q.order.filter(i=>!q.picked.includes(i));
   document.getElementById("senBoard").innerHTML=`
-    <div class="wfc-label">我的句子<span>${q.picked.length?"点词块退回":"按顺序点选词块"} · ${q.picked.length} / ${q.segs.length}</span></div>
-    <div class="sen-ans">${q.picked.length?q.picked.map((si,pi)=>`<button lang="th" class="sen-chip placed" onclick="senUnpick(${pi})" title="退回词块">${q.segs[si]}</button>`).join(""):'<span class="sen-ph">从下方选出第一个词</span>'}</div>
+    <div class="wfc-label">我的句子<span>${q.picked.length} / ${q.segs.length}</span></div>
+    <div class="sen-ans">${q.picked.length?q.picked.map((si,pi)=>`<button lang="th" class="sen-chip placed" onclick="senUnpick(${pi})" title="退回词块">${q.segs[si]}</button>`).join(""):''}</div>
     ${pool.length?`<div class="sen-pool">${pool.map(si=>`<button lang="th" class="sen-chip" onclick="senPick(${si})">${q.segs[si]}</button>`).join("")}</div>`:""}`;
   const action=document.querySelector("#senBox .sen-btns button:last-child");
   if(!pool.length&&action.classList.contains("drill-hint")){
@@ -8268,7 +8147,7 @@ function senRenderDone(){
       <div><h4>${senQ.ok===n?"本轮全对":`答对 ${senQ.ok} / ${n} 句`}</h4>
         <p>${grade}</p><p>累计 ${senSt().rounds} 轮 · 最好 ${senSt().best}%</p></div>
     </div>
-    ${senQ.ok<n?`<div class="wfc-summary">复习句子 · ${n-senQ.ok}<span>点句子听发音</span></div>
+    ${senQ.ok<n?`<div class="wfc-summary">复习句子 · ${n-senQ.ok}</div>
       <div class="wfc-review sen-review">${senQ.items.map((q,i)=>q.right?"":`
         <button class="drill-audio" id="senReview${i}" onclick="senReview(${i})">
           <span class="sen-line"><span lang="th" class="thai">${q.th}</span><small>${q.zh}</small></span>${wfcIcon("speaker")}
@@ -8664,19 +8543,11 @@ async function syncStudy(reason){
     document.getElementById("recoverThai").disabled=false;
   }
 }
-/* ================= 每格变体用的网络字体 =================
-   格子里的三色小字和弹窗放大对照依赖这几款 Google 字体（Sarabun / Prompt 页头已加载、Mali 已内嵌）。
-   离线时回退系统字体（绿=Cordia New 带圈、蓝=Leelawadee UI 无圈），对比仍然成立；
-   失败提示写进 _varNetMsg，打开字母表 ❗ 弹窗时补显到 varNet */
+/* 字形对照。网络字体不可用时沿用 CSS 中的系统字体。 */
 function loadVarFonts(){
   if(_varFontsLoaded)return;_varFontsLoaded=true;
   const l=document.createElement("link");l.rel="stylesheet";
   l.href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;700&family=Noto+Sans+Thai:wght@400;700&family=Chonburi&family=Mitr:wght@400;600&family=Itim&display=swap";
-  l.onload=()=>{_varNetMsg="";const v=document.getElementById("varNet");if(v)v.textContent="";};
-  l.onerror=()=>{
-    _varNetMsg=" ⚠ 当前离线：格子里的小字回退成系统字体（绿=Cordia New 带圈、蓝=Leelawadee UI 无圈、橙可能和蓝一样），带圈 vs 无圈的对比仍然成立，联网后刷新即恢复";
-    const v=document.getElementById("varNet");if(v)v.textContent=_varNetMsg;
-  };
   document.head.appendChild(l);
 }
 
