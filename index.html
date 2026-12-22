@@ -1586,9 +1586,14 @@ html[data-site-theme="light"] body{
 #wfcBox .recall-verify .recall-yes{background:var(--ok-bg);color:var(--ok)}
 #wfcBox .recall-verify .recall-miss{background:var(--err-bg);color:var(--err)}
 #wfcBox .recall-actions .wfc-icon{font-size:18px}
-#wfcBox .recall-checked{min-height:29px}
+/* 两步共用题面和底栏的高度，核对后手指可以留在原位。 */
+#wfcBox .wfc-stage{height:180px;padding:8px 0;overflow:auto}
+#wfcBox .wfc-stage>*{flex:none;margin-block:auto;max-width:100%}
+#wfcBox .wfc-feedback .wfc-listen{width:100%;height:48px;font-size:14px;gap:8px;border-radius:14px;background:var(--wash);color:var(--ink2);box-shadow:none}
+#wfcBox .wfc-feedback .wfc-listen .wfc-icon{font-size:18px}
+#wfcBox .wfc-feedback .wfc-listen.playing{color:var(--accent)}
+@media(max-height:650px){#wfcBox .wfc-stage{height:158px}}
 #wfcBox .recall-key{max-width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;overflow-wrap:anywhere}
-#wfcBox .recall-key .wfc-listen{width:48px;height:48px;font-size:22px;margin:3px 0 9px;box-shadow:none}
 #wfcBox .recall-key strong{font-size:clamp(25px,7vw,32px);line-height:1.4;color:var(--cream)}
 #wfcBox .recall-key b{margin-top:3px;font-size:19px;line-height:1.4;color:var(--cream)}
 #wfcBox .recall-key small{font-size:15px}
@@ -1612,7 +1617,7 @@ html[data-site-theme="light"] body{
 }
 @media(min-width:560px) and (max-height:480px){
   #wfcBox .wfc-set{align-items:end}
-  #wfcBox .wfc-stage{padding:6px}
+  #wfcBox .wfc-stage{height:clamp(128px,39vh,158px);padding:6px}
   #wfcBox .recall-key strong{font-size:22px}
   #wfcBox .recall-key b{font-size:15px}
   #wfcBox .recall-stats{padding:5px 0;margin:0 0 6px}
@@ -4946,7 +4951,7 @@ function pmOpen(info){
 }
 function pmClose(){setWordLoop(false);document.getElementById("pmMask").classList.remove("on");pmCur=null;fcAfterDetail();wfcAfterDetail();}
 /* 键盘：Esc 只关最上面那一层（详情 → 说明 → 单词抽认 → 字母抽认），不再一次全关；
-   字母抽认答题时 ← = 不认识、→ = 认识；单词抽认答题时 1–4 = 选选项 */
+   字母抽认答题时 ← = 不认识、→ = 认识；单词抽认 ← 选项 / 错误、→ 核对 / 正确、1–4 选择提示项 */
 document.addEventListener("keydown",e=>{
   const on=id=>{const m=document.getElementById(id);return m&&m.classList.contains("on");};
   const dialog=currentDialog();
@@ -4962,7 +4967,12 @@ document.addEventListener("keydown",e=>{
     else if(e.repeat||wfcQ.done||wfcQ.lock)return;
     else if(e.key===" "&&wfcQ.step==="ask"&&e.target.id==="wfcBox"){e.preventDefault();wfcReveal("check");}
     else if(e.key.toLowerCase()==="h")wfcReveal("hint");
-    else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();wfcJudge(e.key==="ArrowRight");}
+    else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+      e.preventDefault();
+      const right=e.key==="ArrowRight";
+      if(wfcQ.step==="ask")wfcReveal(right?"check":"hint");
+      else if(wfcQ.step==="check")wfcJudge(right);
+    }
     else if(/^[1-4]$/.test(e.key))wfcAnswer(+e.key-1);
     else if(e.key==="0")wfcDontKnow();
     return;
@@ -5752,7 +5762,7 @@ function wfcRenderStart(focus){
     known:total?"提示后答对或答错，都会移出已掌握。":"暂无已掌握的词",
     all:""
   };
-  const previous=last?`上轮 · ${last.mode==="newset"?"新词验收":last.mode==="retry"?"薄弱词":WFC_SCOPES[last.mode]||"抽认"} · ${last.hint==null?"答对":"独立想起"} ${+last.ok}/${+last.n}（${+last.r}%）`:"";
+  const previous=last?`上轮 · ${last.mode==="newset"?"新词验收":last.mode==="retry"?"薄弱词":WFC_SCOPES[last.mode]||"抽认"} · ${last.hint==null?"答对":"独立答对"} ${+last.ok}/${+last.n}（${+last.r}%）`:"";
   wfcView(`
     <div class="wfc-top"><h3 class="wfc-title">${wfcIcon("cards")}单词抽认</h3>
       ${wfcCloseButton()}</div>
@@ -5823,27 +5833,27 @@ function wfcRenderCard(step="ask"){
   round.step=step;
   const primary=round.ok+round.weak.length;
   const heading=q.retry?"错词再练":`第 ${primary+1} <small>/ ${round.total} 题</small>`;
-  const play=`<button class="wfc-listen" id="wfcListen" onclick="wfcReplay()" aria-label="重播发音" title="再放一遍">${wfcIcon("speaker")}</button>`;
+  const play=`<button class="wfc-listen" id="wfcListen" onclick="wfcReplay()" aria-label="播放发音">${wfcIcon("speaker")}${check?"播放发音":""}</button>`;
   let stage,actions;
   if(check){
-    stage=`<div class="recall-key" aria-live="polite">${play}<strong lang="th" class="thai">${r[1]}</strong>
+    stage=`<div class="recall-key" aria-live="polite"><strong lang="th" class="thai">${r[1]}</strong>
       <small>${r[2]}</small><b>${r[3]}</b></div>`;
     actions=`<div class="recall-verify">
-      <div class="recall-actions"><button class="recall-miss" onclick="wfcJudge(false)">${wfcIcon("x")}想错了</button>
-      <button class="recall-yes" onclick="wfcJudge(true)">${wfcIcon("check")}想对了</button></div></div>`;
+      <div class="recall-actions"><button class="recall-miss" aria-keyshortcuts="ArrowLeft" onclick="wfcJudge(false)">${wfcIcon("x")}回答错误</button>
+      <button class="recall-yes" aria-keyshortcuts="ArrowRight" onclick="wfcJudge(true)">${wfcIcon("check")}回答正确</button></div></div>`;
   }else{
     const prompt=listen?play:`<div class="wfc-prompt" ${reverse?"":'lang="th"'}>${reverse?r[3]:r[1]}</div>`;
     stage=prompt;
     actions=hint?`<div class="wfc-opts">${q.opts.map((o,k)=>
       `<button class="wfc-opt ${reverse?"th":""}" ${reverse?'lang="th"':""} id="wo${k}" onclick="wfcAnswer(${k})">${reverse?o.r[1]:o.r[3]}</button>`).join("")}</div>`:
-      `<div class="recall-actions"><button class="recall-yes" onclick="wfcReveal('check')">${wfcIcon("check")}想起来了</button>
-       <button onclick="wfcReveal('hint')">${wfcIcon("help")}给点提示</button></div>`;
+      `<div class="recall-actions"><button aria-keyshortcuts="ArrowLeft H" onclick="wfcReveal('hint')">${wfcIcon("help")}查看选项</button>
+       <button class="recall-yes" aria-keyshortcuts="ArrowRight Space" onclick="wfcReveal('check')">${wfcIcon("eye")}核对答案</button></div>`;
   }
   wfcView(`<div class="wfc-top">
       <div class="wfc-progress"><strong>${heading}</strong>
-        <span class="wfc-count wfc-ok" title="独立想起">${wfcIcon("check")}${round.ok}</span>
+        <span class="wfc-count wfc-ok" title="独立答对">${wfcIcon("check")}${round.ok}</span>
         <span class="wfc-count recall-amber" title="提示后答对">${wfcIcon("help")}${round.hint}</span>
-        <span class="wfc-count wfc-err" title="未想起">${wfcIcon("x")}${round.weak.length-round.hint}</span>
+        <span class="wfc-count wfc-err" title="未答对">${wfcIcon("x")}${round.weak.length-round.hint}</span>
       </div>
       <button class="wfc-tool" id="wfcUndo" onclick="wfcUndo()" aria-label="撤销上一题" title="撤销上一题（Backspace）" ${wfcUndoStack.length?"":"disabled"}>${wfcIcon("undo")}</button>
       ${wfcCloseButton("退出本轮，不结算")}</div>
@@ -5851,8 +5861,8 @@ function wfcRenderCard(step="ask"){
     <div class="wfc-playfield">
       <div class="wfc-stage">${stage}</div>${actions}
     </div>
-    <div class="wfc-feedback${check?" recall-checked":""}">
-      ${check?"":`<button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()">${wfcIcon("book")}不认识${wfcIcon("chevron")}</button>`}
+    <div class="wfc-feedback">
+      ${check?play:`<button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()">${wfcIcon("book")}不认识${wfcIcon("chevron")}</button>`}
       <div id="wfcHint" role="status"></div>
     </div>`);
   clearTimeout(round._readT);
@@ -5884,7 +5894,7 @@ function wfcGrade(result,chosen=null,detail=false){
   let message;
   if(q.retry){
     // 隔三题的短时再练只作巩固，不重复计分、不增加跨天记录。
-    message=result==="ok"?"这次想起来了 · 保留本轮初答":"继续复习 · 保留本轮初答";
+    message=result==="ok"?"本次答对 · 保留首次成绩":"继续复习 · 保留首次成绩";
   }else{
     if(result==="ok")round.ok++;
     else{
@@ -5898,7 +5908,7 @@ function wfcGrade(result,chosen=null,detail=false){
     const {level,wait,changed}=wfcRecord(word,q.type,result);
     if(changed){renderDeck();refreshStats();renderRadar();}
     const typeName={listen:"听音",read:"认读",meaning:"表达"}[q.type];
-    const status=result==="hint"?"提示答对 · 模糊":result==="miss"?"未想起":typeName+" · "+WFC_LEVELS[level];
+    const status=result==="hint"?"提示后答对 · 模糊":result==="miss"?"未答对":typeName+" · "+WFC_LEVELS[level];
     message=status+" · "+(undo.insert?"隔 3 题再练":wait?wait+" 天后复习":"10 分钟后复习");
   }
   save();
@@ -5906,7 +5916,7 @@ function wfcGrade(result,chosen=null,detail=false){
   document.querySelector("#wfcBox .wfc-track i").style.width=(round.ok+round.weak.length)*100/round.total+"%";
   const counts=document.querySelectorAll("#wfcBox .wfc-progress .wfc-count");
   [round.ok,round.hint,round.weak.length-round.hint].forEach((num,i)=>counts[i].lastChild.textContent=num);
-  document.getElementById("wfcDunno")?.remove();
+  document.querySelector("#wfcBox .wfc-feedback button")?.remove();
   document.querySelectorAll("#wfcBox .recall-actions button,#wfcBox .wfc-opt").forEach(b=>b.disabled=true);
   if(round.step==="hint"){
     document.getElementById("wo"+q.ci).classList.add("right");
@@ -5975,7 +5985,7 @@ function wfcRenderResult(rate,ok,n){
   const scope=round.label||WFC_SCOPES[round.scope]||"薄弱词重练";
   const type=WFC_MODES.find(x=>x[0]===round.mode)[1];
   const action=weak.length?`重练薄弱词 · ${weak.length} 词`:round.scope==="due"?"选择下一组":"再来一轮";
-  const marks=[["独立想起",ok,"wfc-ok"],["提示答对",hint,"recall-amber"],["未想起",miss,"wfc-err"]];
+  const marks=[["独立答对",ok,"wfc-ok"],["提示后答对",hint,"recall-amber"],["未答对",miss,"wfc-err"]];
   wfcView(`
     <div class="wfc-top"><h3 class="wfc-title">${wfcIcon("cards")}抽认完成</h3>${wfcCloseButton()}</div>
     <div class="wfc-score">
@@ -5987,7 +5997,7 @@ function wfcRenderResult(rate,ok,n){
     ${weak.length?`<div class="wfc-summary">薄弱词 · ${weak.length}</div>
       <div class="wfc-review">${weak.map(({ans:o,result})=>`<button onclick="openWordIdx(${o.i})">
         <span lang="th" class="thai">${o.r[1]}</span><span class="wfc-zh">${o.r[3]}</span>
-        <small class="${result==="hint"?"recall-amber":"wfc-err"}">${result==="hint"?"模糊":"未想起"}</small>${wfcIcon("chevron")}
+        <small class="${result==="hint"?"recall-amber":"wfc-err"}">${result==="hint"?"模糊":"未答对"}</small>${wfcIcon("chevron")}
       </button>`).join("")}</div>`:""}
     <button class="wfc-primary" onclick="wfcAgain()">${wfcIcon("reset")}${action}</button>
     <div class="wfc-secondary">
