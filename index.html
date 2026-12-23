@@ -1472,6 +1472,18 @@ html[data-site-theme="light"] body{
 :is(#wfcBox,#nwBox,#senBox,#fcBox) .wfc-tool:disabled{opacity:.36}
 :is(#wfcBox,#nwBox,#senBox,#fcBox) .wfc-close{font-size:19px;color:var(--cream)}
 .wfc-close::before{position:absolute;inset:5px;border-radius:50%;background:var(--wash);content:""}
+#wfcBox .wfc-start-top{flex-wrap:wrap}
+#wfcBox .wfc-resume{display:flex;align-items:center;gap:8px;justify-content:space-between;
+  flex:0 0 calc(100% - 5px);order:2;margin-top:3px;padding:9px 10px 9px 14px;border-radius:17px;background:var(--wash)}
+#wfcBox .wfc-resume strong,#wfcBox .wfc-resume small{display:block}
+#wfcBox .wfc-resume small{font-size:12px;color:var(--ink2);overflow-wrap:anywhere}
+#wfcBox .wfc-resume button{flex:none;padding:8px 14px;gap:5px;background:var(--raised);color:var(--accent);font-size:14px;font-weight:650}
+#wfcBox .wfc-resume .wfc-icon{font-size:16px}
+@media(max-height:650px){#wfcBox .wfc-resume{padding:3px 6px 3px 12px;margin:0;font-size:14px}
+  #wfcBox .wfc-start-top{padding-bottom:0}}
+@media(min-width:560px) and (max-height:480px){
+  #wfcBox .wfc-resume{flex:1;order:0;margin:0 6px 0 12px}
+  #wfcBox .wfc-resume strong,#wfcBox .wfc-resume small{display:inline;margin-right:8px}}
 .wfc-set{display:grid;gap:20px;margin:7px 0 14px}
 .wfc-label,.wfc-summary{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:650;margin-bottom:8px}
 .wfc-label span,.wfc-summary span{color:var(--ink2);font-size:12px;font-weight:400}
@@ -1574,6 +1586,13 @@ html[data-site-theme="light"] body{
 .pm-freq .recall-memory b{color:var(--accent)}
 #wfcBox .wfc-set>[hidden]{display:none}
 #wfcBox .wfc-scopes{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+#wfcBox .wfc-scope-head{align-items:center}
+#wfcBox .wfc-scope-tabs{padding:3px;border-radius:14px}
+#wfcBox .wfc-scope-tabs button{min-height:40px;font-size:13px;padding:5px 11px}
+#wfcBox .wfc-scopes.wfc-errors{grid-template-columns:repeat(3,minmax(0,1fr))}
+#wfcBox .wfc-scopes.wfc-errors button{flex-direction:column;justify-content:center;gap:2px;padding:6px 1px;font-size:13px}
+#wfcBox .wfc-scopes.wfc-errors small{font-size:14px}
+@media(max-width:350px){#wfcBox .wfc-scopes.wfc-errors button{font-size:12px}}
 #wfcBox .wfc-scopes button{justify-content:space-between;padding-inline:clamp(8px,3vw,15px)}
 #wfcBox .wfc-scopes small{font-variant-numeric:tabular-nums;font-weight:600}
 #wfcBox .wfc-primary:disabled{background:var(--track);color:var(--ink2)}
@@ -1777,6 +1796,17 @@ section .chip:not(.on):hover{border-color:var(--gold-dim)}
 #hideKnown:checked{background:#198456}
 #hideKnown:checked::before{transform:translateX(14px)}
 #sortBtn{font-size:13px;min-height:40px}
+.deck-search{display:flex;align-items:center;gap:8px;padding-left:13px;margin-bottom:12px;
+  background:var(--wash);border-radius:14px;color:var(--ink2)}
+.deck-search:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
+.deck-search .wfc-icon{font-size:19px;flex:none}
+#deckSearch{flex:1;min-width:0;height:44px;padding:0 4px;margin:0;border:none;outline:none;
+  font:inherit;font-size:16px;color:var(--cream);background:transparent;appearance:none;-webkit-appearance:none}
+#deckSearch::placeholder{color:var(--ink2);font-size:14px;opacity:1}
+#deckSearch::-webkit-search-cancel-button{-webkit-appearance:none}
+#deckClear{width:44px;height:44px;flex:none;border:0;color:inherit;background:none;cursor:pointer;border-radius:14px}
+#deckClear:not([hidden]){display:grid;place-items:center}
+#deckClear[hidden]{display:none}
 .category-panel{padding:14px 14px 6px;background:var(--panel);border-radius:var(--r);border:1px solid var(--hair);margin:0 0 14px;scroll-margin-top:70px}
 #chips{margin:0;gap:7px;position:relative}
 #chips .chip{white-space:nowrap;flex:none}
@@ -2225,7 +2255,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 <!-- ================= 词库 ================= -->
 <section id="sec-deck" role="tabpanel" aria-labelledby="tb-deck">
   <div class="dk-head">
-    <div><h2>单词库</h2><div class="sub" id="dkSub"></div></div>
+    <div><h2>单词库</h2><div class="sub" id="dkSub" role="status" aria-atomic="true"></div></div>
     <div class="dk-tools">
       <button class="varbtn wfc-entry" onclick="nwOpen()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-book"/></svg>今日新词</button>
       <button class="varbtn wfc-entry" onclick="wfcOpen()"><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-cards"/></svg>单词抽认</button>
@@ -2235,6 +2265,12 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
     </div>
   </div>
   <div class="category-panel">
+    <div class="deck-search" role="search">
+      <svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="deckSearch" aria-label="搜索泰文、中文或罗马音" aria-controls="cards"
+        placeholder="泰文、中文或罗马音" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <button type="button" id="deckClear" aria-label="清空搜索" hidden><svg class="wfc-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wf-x"/></svg></button>
+    </div>
     <div class="chips" id="chips" role="group" aria-label="单词分类"></div>
     <button type="button" id="chipToggle" aria-expanded="false" aria-controls="chips" hidden></button>
   </div>
@@ -2485,7 +2521,7 @@ body :is(.pm-box,.info-box,.share-box){background:var(--paper);border:1px solid 
 
 <script>
 /* 主音频包已拆到 core-audio.js（原内嵌占本文件 97% 体积，首屏必须整包下载完才能渲染）。
-   这里只留空对象占位；ensureCoreAudio() 启动即预载，speak() 调用前会再确保一次。
+   这里只留空对象占位；主包按使用场景加载，词库优先使用专用发音和分块音频。
    注意：标记已移到 core-audio.js，不要再用旧版 build_audio.js 往这里回填 8MB。 */
 const AUDIO_B64={};
 /* ================= 数据 ================= */
@@ -4117,29 +4153,41 @@ function save(){
 
 /* ================= 通用 ================= */
 function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+// 切页后才构建对应内容。静态字母表只需绘制一次，整份存档更新时再刷新其余分页。
+const studyPanels={
+  road:renderRoad,
+  log(){renderLog();renderRadar();},
+  deck:renderDeck,
+  alpha(){if(!document.getElementById("alphaChips").childElementCount)renderAlpha();},
+  build:renderBuild,read:renderRead,type:renderType,rec:renderRec,tone:renderTone
+};
+const drawnPanels=new Set();
 function tab(t){
+  if(!Object.prototype.hasOwnProperty.call(studyPanels,t))t="road";
   state.activeTab=t;
   try{localStorage.setItem(KEY+"|tab",t);}catch(e){}
-  ["road","log","deck","alpha","build","tone","read","type","rec"].forEach(x=>{
+  Object.keys(studyPanels).forEach(x=>{
     document.getElementById("sec-"+x).classList.toggle("on",x===t);
     const button=document.getElementById("tb-"+x);
     button.classList.toggle("on",x===t);
     button.setAttribute("aria-selected",String(x===t));
     button.tabIndex=x===t?0:-1;
   });
+  if(!drawnPanels.has(t)||t==="road"||t==="log"||t==="deck"||t==="tone"){
+    studyPanels[t]();
+    drawnPanels.add(t);
+  }
   revealStudyTab();
   if(t==="deck")layoutCategories();
   applyVars(); // 进字母表页才按需拉网络字体，其他页不浪费请求
   if(t==="type")loadVarFonts(); // 双字形键帽要 Noto Sans Thai（社媒无圈）/ Looped（课本带圈）两款网络字体
-  if(t==="read"||t==="build"||t==="type")ensureWordAudio(); // 文章学习词/组字音节/单词听打的补音包，进页预拉
+  if(t==="alpha"||t==="build")ensureCoreAudio();
+  if(t==="deck"||t==="read"||t==="build"||t==="type")ensureWordAudio(); // 文章学习词/组字音节/单词听打的补音包，进页预拉
   if(t==="deck"||t==="type")ensureDeckAudio(); // 词库 Google 音源包，进词库/打字页预拉（首次约 4MB）
   if(t==="build")ensureBuildAudio(); // 组字音节 Google 音源包，进组字页预拉
   if(t==="read")ensureArtDict(); // 文章逐词分词词典，进文章页预拉
-  if(t==="tone"){ensureToneAudio();renderTone();} // 进页重渲染：启动时的「加载中」占位在异步回调里
-  // 因「当时不在本页」被跳过重绘，不在此补一次就会永远卡在加载文案（用户实报的卡加载根因）
-  if(t==="tone")ensureToneAudio(); // 声调听辨的 Google 音源包，进页预拉
 }
-function refreshStats(){
+function refreshStats(redrawToday=true){
   const map=buildDayMap();
   document.getElementById("stMin").textContent=Object.values(map).reduce((a,b)=>a+b,0);
   document.getElementById("stKnown").textContent=state.known.length;
@@ -4149,7 +4197,7 @@ function refreshStats(){
   const streak=curStreak(map);
   document.getElementById("stStreak").textContent=streak;
   updateTodayStat(map);
-  renderToday();
+  if(redrawToday)renderToday();
   checkBadges();
 }
 /* ---------- 统计口径：手动补记 logs + 自动计时 auto 合并 ---------- */
@@ -4278,6 +4326,7 @@ function migrateMs(){
 }
 function renderRoad(){
   ensureSchema();
+  if(state.activeTab!=="road")return;
   /* hero（2026-10 改版）：早中晚三时段卡——当前时段展开带行动按钮，其余一行带状态；
      过时未完成 → 顶部红色警示条；欠账数在进度行显示 */
   const mins=todayMinNow();
@@ -4441,6 +4490,7 @@ function radarVals(){
           {n:"声调",v:tn},{n:"词汇",v:vb}];
 }
 function renderRadar(){
+  if(state.activeTab!=="log")return;
   const box=document.getElementById("radarBox");if(!box)return;
   const V=radarVals(),cx=130,cy=118,R=76;
   const pt=(v,i)=>{const a=-Math.PI/2+i*Math.PI/2;return [cx+R*v*Math.cos(a),cy+R*v*Math.sin(a)];};
@@ -4539,14 +4589,14 @@ async function importData(inp){
   const f=inp.files[0];if(!f)return;
   try{const s=await AdminUploads.readJson(f,2097152);
     if(!s||typeof s!=='object'||!Array.isArray(s.ms)||s.ms.length<6||s.ms.length>64||s.ms.some(v=>!Number.isFinite(v)||v<0||v>100)||!Array.isArray(s.logs)||!s.logs.every(l=>l&&/^\d{4}-\d{2}-\d{2}$/.test(l.date)&&Number.isFinite(l.min)&&l.min>=0&&l.min<=1440&&(!l.note||typeof l.note==='string')))throw new Error('备份格式不正确。');
-    state=s;ensureSchema();save();renderAll();alert("导入成功 ✓");
+    state=s;ensureSchema();save();wfcClearResume();renderAll();alert("导入成功 ✓");
   }catch(error){alert(error.message||'导入失败。');}finally{inp.value='';}
 }
 function resetAll(){
   if(studySync.busy){showToast("同步结束后再清空");return;}
   if(!confirm("确定清空本机的学习记录？未同步的进度将丢失。"))return;
   clearSyncTimer();
-  localStorage.removeItem(KEY);localStorage.removeItem(KEY+"|tab");
+  wfcClearResume();localStorage.removeItem(KEY);localStorage.removeItem(KEY+"|tab");
   studySync.dirty=0;studySync.baseAt=0;studySync.baseRows=null;studySync.remoteSig=null;
   state=load();ensureSchema();debtCatchUp();
   renderAll();
@@ -4556,6 +4606,34 @@ function resetAll(){
 
 /* ================= 词库 ================= */
 let curCat="全部";
+const deckSearch=document.getElementById("deckSearch"),deckClear=document.getElementById("deckClear");
+let deckTerms,deckQuery="";
+// 去掉罗马音调号与音节分隔符，保留泰文元音及声调，避免混淆不同词。
+function foldDeckText(text){
+  return text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f\s\u200b\u2010-\u2015-]/g,"");
+}
+function deckTerm(r){
+  const rom=foldDeckText(r[2]);
+  const plain=rom.replace(/ʉ/g,"u").replace(/[ɛə]/g,"e").replace(/ɔ/g,"o");
+  return [foldDeckText(r[1]),foldDeckText(r[3]),rom,plain].join("\n");
+}
+function filterDeck(){
+  deckClear.hidden=!deckSearch.value;
+  if(deckQuery!==foldDeckText(deckSearch.value))renderDeck(1);
+}
+function clearDeckSearch(){
+  deckSearch.value="";
+  filterDeck();
+  deckSearch.focus({preventScroll:true});
+}
+deckSearch.addEventListener("input",e=>{if(!e.isComposing)filterDeck();});
+deckSearch.addEventListener("compositionend",filterDeck);
+deckSearch.addEventListener("keydown",e=>{
+  if(e.isComposing||e.keyCode===229)return;
+  if(e.key==="Escape"&&deckSearch.value){e.preventDefault();clearDeckSearch();}
+  if(e.key==="Enter")deckSearch.blur();
+});
+deckClear.addEventListener("click",clearDeckSearch);
 function renderChips(){
   if(!categoryList.children.length){
     const counts={};DECK.forEach(r=>counts[r[0]]=(counts[r[0]]||0)+1);
@@ -4596,44 +4674,84 @@ window.addEventListener("scroll",()=>{
     paintDeck();
   }
 },{passive:true});
-function deckCardHTML(o,bi){const{r,i}=o,kn=state.known.includes(r[1]);
+let deckKnown=new Set();
+const knownBadge='<span class="ktag">✓ 已掌握</span>';
+function knownLabel(kn){return wfcIcon(kn?"check":"plus")+(kn?"已掌握":"标记掌握");}
+function deckCardHTML(o,bi){const{r,i}=o,kn=deckKnown.has(r[1]);
   const q=DECK_FREQ[r[1]];
   const fqTip=q&&q[0]>0?` · 口语字幕 ${q[0]} 次（常用度 #${q[1]}）`:"";
   return `
-    <div class="wcard ${kn?"known":""}" style="animation-delay:${Math.min(bi%20*22,300)}ms;cursor:pointer"
+    <div data-deck-index="${i}" class="wcard ${kn?"known":""}" style="animation-delay:${Math.min(bi%20*22,300)}ms;cursor:pointer"
       tabindex="0" onkeydown="if(event.target===this&&event.key===\'Enter\')openWordIdx(${i})" onclick="openWordIdx(${i})">
       <div class="top"><div class="thai">${r[1]}</div>
         <button class="playbtn" aria-label="播放 ${r[1]} 发音" id="pb${i}" onclick="event.stopPropagation();wfcStudy(DECK[${i}][1]);speak('${r[1]}','pb${i}')">${wfcIcon("speaker")}</button></div>
-      <div class="ipa">${r[2]}<span class="tier t${r[7]||2}" title="词频：${TIERS[r[7]||2]}${fqTip}">${TIERS[r[7]||2]}</span>${kn?'<span class="ktag">✓ 已掌握</span>':""}</div>
+      <div class="ipa">${r[2]}<span class="tier t${r[7]||2}" title="词频：${TIERS[r[7]||2]}${fqTip}">${TIERS[r[7]||2]}</span>${kn?knownBadge:""}</div>
       <div class="zh">${r[3]}<small>${r[4]}</small></div>
       ${r[5]!=="—"?`<div class="ex"><button class="playbtn exsay" id="exs${i}" title="播放例句" onclick="event.stopPropagation();wfcStudy(DECK[${i}][1]);speak('${r[5]}','exs${i}')">${wfcIcon("speaker")}</button><span class="thai">${r[5]}</span>${r[6]?`<small class="exzh">${r[6]}</small>`:""}</div>`:""}
-      <button class="kn ${kn?"on":""}" aria-pressed="${kn}" onclick="event.stopPropagation();toggleKnown('${r[1]}')">${wfcIcon(kn?"check":"plus")}${kn?"已掌握":"标记掌握"}</button>
+      <button class="kn ${kn?"on":""}" aria-pressed="${kn}" onclick="event.stopPropagation();toggleKnown('${r[1]}')">${knownLabel(kn)}</button>
     </div>`;}
-function paintDeck(){
+// 保留原有卡片和发音、焦点。隐藏已掌握时删掉已学行，末尾只补足缺额。
+function refreshDeckMarks(box,n){
+  const keep=new Set(_deckRows.slice(0,n).map(o=>o.i));
+  let pos=0;
+  for(const card of box.querySelectorAll(".wcard")){
+    const i=Number(card.dataset.deckIndex);
+    if(!keep.has(i)){card.remove();continue;}
+    // 比如另一页切换了排序或取消掌握，需要重新插入中间行。
+    if(_deckRows[pos++].i!==i){box.textContent="";return;}
+    const kn=deckKnown.has(DECK[i][1]);
+    if(kn===card.classList.contains("known"))continue;
+    card.classList.toggle("known",kn);
+    const button=card.querySelector(".kn");
+    button.setAttribute("aria-pressed",String(kn));
+    button.innerHTML=knownLabel(kn);
+    if(kn)card.querySelector(".ipa").insertAdjacentHTML("beforeend",knownBadge);
+    else card.querySelector(".ktag")?.remove();
+  }
+}
+function paintDeck(refresh=false){
   const box=document.getElementById("cards");
   if(_deckIO){_deckIO.disconnect();_deckIO=null;}
+  if(box.lastElementChild?.matches("#deckSentinel,.deck-empty"))box.lastElementChild.remove();
   const n=Math.min(_deckShown,_deckRows.length);
-  box.innerHTML=_deckRows.slice(0,n).map(deckCardHTML).join("")
-    +(!n?'<div class="deck-empty">当前分类没有待学单词</div>':"")
-    +(n<_deckRows.length?'<div id="deckSentinel" style="grid-column:1/-1"></div>':"");
+  if(!n){
+    box.innerHTML=`<div class="deck-empty">${deckQuery?"当前筛选下没有匹配的单词":"当前分类没有待学单词"}</div>`;
+    return;
+  }
+  if(refresh)refreshDeckMarks(box,n);
+  const start=box.childElementCount;
+  if(start<n)box.insertAdjacentHTML("beforeend",_deckRows.slice(start,n).map((o,j)=>deckCardHTML(o,start+j)).join(""));
   if(n>=_deckRows.length)return;
+  const more=()=>{
+    _deckShown=Math.min(_deckShown+DECK_BATCH,_deckRows.length);
+    paintDeck();
+  };
   if("IntersectionObserver" in window){
-    _deckIO=new IntersectionObserver(es=>{
-      if(!es.some(e=>e.isIntersecting))return;
-      _deckShown=Math.min(_deckShown+DECK_BATCH,_deckRows.length);
-      paintDeck();
+    const tail=document.createElement("div");
+    tail.id="deckSentinel";tail.style.gridColumn="1/-1";
+    box.appendChild(tail);
+    _deckIO=new IntersectionObserver(entries=>{
+      if(tail.isConnected&&entries.some(e=>e.isIntersecting))more();
     },{rootMargin:"800px"});
-    _deckIO.observe(document.getElementById("deckSentinel"));
-  }else{ // 极老内核无 IO：手动加载按钮兜底
-    box.insertAdjacentHTML("beforeend",
-      `<button class="ghostbtn" style="grid-column:1/-1" onclick="_deckShown=Math.min(_deckShown+DECK_BATCH,_deckRows.length);paintDeck()">加载更多（还有 ${_deckRows.length-n} 词）…</button>`);
+    _deckIO.observe(tail);
+  }else{
+    const button=document.createElement("button");
+    button.id="deckSentinel";button.className="ghostbtn";button.style.gridColumn="1/-1";
+    button.textContent=`加载更多（还有 ${_deckRows.length-n} 词）…`;
+    button.onclick=more;box.appendChild(button);
   }
 }
 function renderDeck(reset){
+  if(state.activeTab!=="deck")return;
   renderChips();
   const hide=document.getElementById("hideKnown").checked;
-  const rows=DECK.map((r,i)=>({r,i})).filter(({r})=>
-    (curCat==="全部"||r[0]===curCat)&&(!hide||!state.known.includes(r[1])));
+  deckKnown=new Set(state.known);
+  deckQuery=foldDeckText(deckSearch.value);
+  deckClear.hidden=!deckSearch.value;
+  if(deckQuery&&!deckTerms)deckTerms=DECK.map(deckTerm);
+  const rows=DECK.map((r,i)=>({r,i})).filter(({r,i})=>
+    (curCat==="全部"||r[0]===curCat)&&(!hide||!deckKnown.has(r[1]))&&
+    (!deckQuery||deckTerms[i].includes(deckQuery)));
   /* 频率排序：先按口语语料出现次数降序（有频次的在前），同频次按词频档、分类原序 */
   if(state.deckSort==="freq")rows.sort((a,b)=>{
     const fa=(DECK_FREQ[a.r[1]]||[0])[0],fb=(DECK_FREQ[b.r[1]]||[0])[0];
@@ -4647,7 +4765,8 @@ function renderDeck(reset){
     `显示 ${rows.length} / ${DECK.length} 词 · 已掌握 ${state.known.length}`;
   _deckRows=rows;
   _deckShown=reset?DECK_BATCH:Math.max(_deckShown,DECK_BATCH);
-  paintDeck();
+  if(reset)document.getElementById("cards").textContent="";
+  paintDeck(!reset);
 }
 function toggleKnown(w){
   wfcStudy(w);
@@ -4935,6 +5054,15 @@ const LOOP_MAX=10;
    若已有更新的 speak 接管，本次必须放弃——否则旧链晚到照样 new Audio 播放，和新音重叠
    （文章页点词「偶发叠音」的根因之一）。 */
 let _speakGen=0;
+// 专用包中的词无需等待 8 MB 主包。取消、切词后不再继续为前一词发起请求。
+async function prepareSpeech(text,gen){
+  if(DECK_WORDS.has(text)){
+    await ensureDeckAudio();
+    if(gen!==_speakGen||AUDIO_B64[text])return;
+    await ensureWordAudio(text);
+  }
+  if(gen===_speakGen&&!AUDIO_B64[text])await ensureCoreAudio();
+}
 function speak(text,btnId,onEnd){
   const my=++_speakGen;
   const btn=btnId?document.getElementById(btnId):null;
@@ -4959,32 +5087,22 @@ function speak(text,btnId,onEnd){
     };
     tryUrl(0);
   };
-  // 1) 主包已拆到 core-audio.js，先确保就绪（已加载时是立即 resolve 的缓存 promise，零延迟）
-  ensureCoreAudio().then(()=>{
+  prepareSpeech(text,my).then(()=>{
     if(my!==_speakGen)return;
-    const go=()=>{
+    if(typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text]){playEmbedded(text,stop,net);return;}
+    // 单词 → 词库分块包；例句（含空格/斜杠/标点）跳过词包，直接查例句分块，
+    //    避免播一句例句先白拉 24.5MB 的新词整包（iOS 一次吞两份大包会卡死）
+    const isSentence=/\s|\/|[,.!?，。！？、]/.test(text);
+    return (isSentence||DECK_WORDS.has(text)?Promise.resolve(false):ensureWordAudio(text)).then(ok=>{
       if(my!==_speakGen)return;
-      // 2) 离线内嵌音频（优先，无需联网；词库词此时已是 Google 覆盖版）
-      if(typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text]){playEmbedded(text,stop,net);return;}
-      // 3) 单词 → 词库分块包；例句（含空格/斜杠/标点）跳过词包，直接查例句分块，
-      //    避免播一句例句先白拉 24.5MB 的新词整包（iOS 一次吞两份大包会卡死）
-      const isSentence=/\s|\/|[,.!?，。！？、]/.test(text);
-      return (isSentence?Promise.resolve(false):ensureWordAudio(text)).then(ok=>{
+      if(ok&&typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text]){playEmbedded(text,stop,net);return;}
+      // 还没有 → 例句分块（网络 TTS 国内不可达，不能只靠 net 回退）
+      return ensureExAudio(text).then(ok2=>{
         if(my!==_speakGen)return;
-        if(ok&&typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text]){playEmbedded(text,stop,net);return;}
-        // 4) 还没有 → 例句分块（网络 TTS 国内不可达，不能只靠 net 回退）
-        return ensureExAudio(text).then(ok2=>{
-          if(my!==_speakGen)return;
-          if(ok2&&typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text])playEmbedded(text,stop,net);
-          else net();
-        });
+        if(ok2&&typeof AUDIO_B64!=="undefined"&&AUDIO_B64[text])playEmbedded(text,stop,net);
+        else net();
       });
-    };
-    /* 0) 词库词优先走 Google 音源包：首次点播会拉约 4MB（之后 SW 运行缓存零流量）；
-       包加载失败则自然落回 go() 里的 Premwadee 原链路，不会哑 */
-    if(DECK_WORDS.has(text)&&typeof DECK_AUDIO_B64==="undefined"){
-      ensureDeckAudio().then(()=>{if(my!==_speakGen)return;go();});
-    }else go();
+    });
   });
 }
 function localSpeak(text){
@@ -5685,7 +5803,10 @@ const WFC_MODES=[
   ["mix","混合出题","shuffle","听音、认读、反向"]
 ];
 const WFC_TYPES=["listen","read","meaning"];
-const WFC_SCOPES={today:"今日学习",due:"到期复习",known:"已掌握",all:"全库"};
+const WFC_GENERAL={today:"今日学习",due:"到期复习",known:"已掌握",all:"全库"};
+const WFC_MISTAKES={missToday:"今日错词",missRecent:"近 7 天错词",missRepeat:"反复答错"};
+const WFC_SCOPES={...WFC_GENERAL,...WFC_MISTAKES};
+let wfcGeneralScope="all",wfcMistakeScope="missToday";
 const WFC_LEVELS=["陌生","模糊","初记","熟悉","已掌握"];
 const WFC_WORDS=DECK.map((r,i)=>({r,i}));
 let wfcScope="all",wfcQ=null,wfcTaskSeq=0;
@@ -5735,8 +5856,34 @@ function wfcDueTypes(card,mode,now){
   if(!card)return [];
   return (mode==="mix"?WFC_TYPES:[mode]).filter(t=>card[t]?.due<=now);
 }
+// 错词只统计首答失误（含“不认识”）。旧版只有最后一次作答仍为错误时才可确定错题日期。
+function wfcLastMiss(rec){
+  if(!(rec?.miss>0))return "";
+  return rec.lastMissDay||(rec.level===0?rec.day:"")||"";
+}
+function wfcMissFilter(scope,mode,today){
+  const types=mode==="mix"?WFC_TYPES:[mode];
+  const since=new Date(today+"T12:00:00");
+  since.setDate(since.getDate()-6);
+  const start=scope==="missRecent"?dateKey(since):today;
+  return card=>{
+    if(!card)return [];
+    if(scope==="missRepeat"){
+      const wrong=types.filter(t=>card[t]?.miss>0);
+      return wrong.reduce((n,t)=>n+Number(card[t].miss),0)>=2?wrong:[];
+    }
+    return types.filter(t=>{
+      const day=wfcLastMiss(card[t]);
+      return day>=start&&day<=today;
+    });
+  };
+}
 function wfcPool(scope){
   const f=wfcSt(),today=todayStr(),now=Date.now();
+  if(WFC_MISTAKES[scope]){
+    const directions=wfcMissFilter(scope,f.mode,today);
+    return WFC_WORDS.filter(o=>directions(f.cards[o.r[1]]).length);
+  }
   if(scope==="today")return WFC_WORDS.filter(o=>f.cards[o.r[1]]?.seen===today);
   if(scope==="due")return WFC_WORDS.filter(o=>wfcDueTypes(f.cards[o.r[1]],f.mode,now).length);
   if(scope==="known"){
@@ -5755,8 +5902,15 @@ function wfcType(card,mode,now){
   return fcShuffle(missing.length?missing:WFC_TYPES.slice())[0];
 }
 // 普通轮按到期、模糊、错词、已掌握分配 4:3:2:1，余量优先用范围内尚未测过的词补足。
-function wfcDraw(pool,size,mode){
+function wfcDraw(pool,size,mode,scope=wfcScope){
   const cards=wfcSt().cards,known=new Set(state.known),now=Date.now();
+  if(WFC_MISTAKES[scope]){
+    // 混合模式下同词只出一次，且只从符合条件的出错方向中抽取。
+    const directions=wfcMissFilter(scope,mode,todayStr());
+    return fcShuffle(pool).slice(0,size).map(ans=>({
+      ans,type:fcShuffle(directions(cards[ans.r[1]]))[0]
+    }));
+  }
   const groups=[[],[],[],[],[]],out=[];
   for(const ans of fcShuffle(pool)){
     const word=ans.r[1],card=cards[word],type=wfcType(card,mode,now),rec=card?.[type];
@@ -5780,6 +5934,8 @@ function wfcRecord(word,type,result){
   const due=independent&&prev?.day===day&&prior&&prev.due?prev.due:(wait?next.getTime():at+600000);
   const rec={at,day,days,level,due,ok:prev?.ok||0,hint:prev?.hint||0,miss:prev?.miss||0};
   rec[result]++;
+  const lastMissDay=result==="miss"?day:wfcLastMiss(prev);
+  if(lastMissDay)rec.lastMissDay=lastMissDay;
   const updated=cards[word]={...card,firstSeen:wfcFirstSeen(card)||day,seen:day,[type]:rec};
   const index=state.known.indexOf(word);
   // 保留旧档或手工标记。出现薄弱项时降级，自动授予掌握要求已测方向均通过。
@@ -5797,7 +5953,11 @@ function wfcMergeCards(local={},remote={}){
         firstSeen:[wfcFirstSeen(a),wfcFirstSeen(b)].filter(Boolean).sort()[0]};
     for(const t of WFC_TYPES){
       const newer=(a[t]?.at||0)>(b[t]?.at||0)?a[t]:b[t];
-      if(newer)merged[t]=newer;
+      if(!newer)continue;
+      // 较新设备可能仍在用旧版。错题总数相同才沿用能确认的历史日期。
+      const older=newer===a[t]?b[t]:a[t];
+      const priorMiss=older?.miss===newer.miss?wfcLastMiss(older):"";
+      merged[t]=priorMiss&&!wfcLastMiss(newer)?{...newer,lastMissDay:priorMiss}:newer;
     }
     out[word]=merged;
   }
@@ -5831,6 +5991,85 @@ function wfcTab(e){
     buttons[e.shiftKey?buttons.length-1:0].focus();
   }
 }
+// 未完成的抽认只保存在本机当前账号下。只存题目键和首答，不把词库、音频或撤销栈写入学习记录。
+function wfcResumeKey(){return KEY+"|wfcResume";}
+function wfcClearResume(){
+  try{localStorage.removeItem(wfcResumeKey());}catch(e){}
+}
+function wfcSaveResume(round,idx=round.idx,step="ask"){
+  if(round.resumeOff)return;
+  try{
+    if(idx>=round.q.length){
+      localStorage.removeItem(wfcResumeKey());round.saved=null;return;
+    }
+    const raw=JSON.stringify({v:1,scope:round.scope,mode:round.mode,started:round.started,idx,step,
+      opts:step==="hint"?round.q[idx].opts.map(o=>o.r[1]):undefined,
+      q:round.q.map((q,i)=>[q.ans.r[1],q.type,q.retry?"retry":i<idx?q.answer:null])});
+    localStorage.setItem(wfcResumeKey(),raw);
+    round.saved=raw;
+  }catch(e){
+    round.resumeOff=true;wfcClearResume();
+    showToast("本机存储不可用，本轮暂时无法续练");
+  }
+}
+function wfcReadResume(){
+  try{
+    const saved=localStorage.getItem(wfcResumeKey());
+    if(!saved)return null;
+    const {v,scope,mode,started,idx,step,opts,q:rows}=JSON.parse(saved);
+    if(v!==1||![...Object.keys(WFC_SCOPES),"newset","retry"].includes(scope)||
+        !WFC_MODES.some(([key])=>mode===key)||typeof started!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(started)||
+        !Array.isArray(rows)||rows.length>WFC_WORDS.length*2||!Number.isInteger(idx)||idx<0||idx>=rows.length||
+        !["ask","check","hint"].includes(step))return null;
+    // 按词面重新关联当前词库，避免词条排序、释义调整后读错词。
+    const byWord=new Map(WFC_WORDS.map(o=>[o.r[1],o]));
+    const q=[],weak=[];
+    let ok=0,hint=0,total=0;
+    for(const row of rows){
+      if(!Array.isArray(row)||row.length!==3)return null;
+      const [word,type,answer]=row,ans=byWord.get(word);
+      if(!ans||!WFC_TYPES.includes(type))return null;
+      if(answer==="retry"){q.push({ans,type,retry:true});continue;}
+      if(q.length<idx){
+        if(answer==="ok")ok++;
+        else if(answer==="hint"||answer==="miss"){
+          weak.push({ans,type,result:answer});
+          if(answer==="hint")hint++;
+        }else return null;
+      }else if(answer!==null)return null;
+      q.push({ans,type,answer});total++;
+    }
+    if(!total||total>WFC_WORDS.length)return null;
+    if(step==="hint"){
+      if(!Array.isArray(opts)||opts.length!==4||new Set(opts).size!==4)return null;
+      const cur=q[idx];
+      cur.opts=opts.map(word=>byWord.get(word));cur.ci=cur.opts.indexOf(cur.ans);
+      if(cur.ci<0||cur.opts.some(o=>!o))return null;
+    }
+    return {scope,mode,started,idx,step,q,total,ok,hint,weak,lock:false,done:false,saved,
+      label:scope==="newset"?"本组新词验收":undefined};
+  }catch(e){return null;}
+}
+function wfcResume(){
+  if(wfcQ)return;
+  readStudyPeer();
+  const round=wfcReadResume();
+  if(!round){wfcRenderStart();return;}
+  clearTimeout(wfcRefreshAt);
+  wfcQ=round;wfcUndoStack.length=0;
+  if(Object.prototype.hasOwnProperty.call(WFC_SCOPES,round.scope))wfcScope=round.scope;
+  wfcRenderCard(round.step);
+}
+// 同账号的另一标签页已作答、重开或清空时，不用旧题覆盖新进度。
+function wfcCurrentRound(){
+  if(!wfcQ||wfcQ.resumeOff||wfcQ.saved===undefined)return true;
+  try{if(localStorage.getItem(wfcResumeKey())===wfcQ.saved)return true;}catch(e){return true;}
+  wfcBack();showToast("抽认进度已在其他页面更新");return false;
+}
+window.addEventListener("storage",e=>{
+  if(e.key===wfcResumeKey()&&!wfcQ&&document.getElementById("wfcMask").classList.contains("on"))wfcRenderStart();
+});
+
 function wfcOpen(){
   if(["listen","mix"].includes(wfcMode())){ensureWordAudio();ensureDeckAudio();}
   wfcScope=wfcSt().scope;wfcQ=null;wfcUndoStack.length=0;
@@ -5894,12 +6133,20 @@ function wfcScheduleRefresh(){
 }
 function wfcRenderStart(focus){
   wfcScheduleRefresh();
+  const resume=wfcReadResume();
   const f=wfcSt(),last=f.hist[0],mode=wfcMode(),sets={};
-  for(const key of Object.keys(WFC_SCOPES))sets[key]=wfcPool(key).length;
+  const mistakes=!!WFC_MISTAKES[wfcScope],choices=mistakes?WFC_MISTAKES:WFC_GENERAL;
+  if(mistakes)wfcMistakeScope=wfcScope;else wfcGeneralScope=wfcScope;
+  for(const key of Object.keys(choices))sets[key]=wfcPool(key).length;
   const total=sets[wfcScope],n=Math.min(wfcN()||total,total);
+  const amounts=mistakes?WFC_NOPTS.filter(([v])=>v===0||v<total):WFC_NOPTS;
+  const amount=mistakes&&n===total?0:wfcN();
   const selected=on=>`aria-pressed="${on}"`;
   const desc=WFC_MODES.find(x=>x[0]===mode)[3];
   const text={
+    missToday:"今天答错或选「不认识」的词",
+    missRecent:"含今天在内的 7 天，提示后答对不计错",
+    missRepeat:(mode==="mix"?"各题型合计":"本题型累计")+"答错至少 2 次",
     today:total?"":"今日暂无学习记录",
     due:total?"":"当前题型暂无到期词",
     known:total?"提示后答对或答错，都会移出已掌握。":"暂无已掌握的词",
@@ -5907,7 +6154,11 @@ function wfcRenderStart(focus){
   };
   const previous=last?`上轮 · ${last.mode==="newset"?"新词验收":last.mode==="retry"?"薄弱词":WFC_SCOPES[last.mode]||"抽认"} · ${last.hint==null?"答对":"独立答对"} ${+last.ok}/${+last.n}（${+last.r}%）`:"";
   wfcView(`
-    <div class="wfc-top"><h3 class="wfc-title">${wfcIcon("cards")}单词抽认</h3>
+    <div class="wfc-top wfc-start-top"><h3 class="wfc-title">${wfcIcon("cards")}单词抽认</h3>
+    ${resume?`<div class="wfc-resume"><div>
+      <strong>${resume.label||WFC_SCOPES[resume.scope]||"薄弱词重练"} · ${WFC_MODES.find(([key])=>key===resume.mode)[1]}</strong>
+      <small>${resume.ok+resume.weak.length===resume.total?`错词再练 · 剩余 ${resume.q.length-resume.idx} 题`:`已答 ${resume.ok+resume.weak.length} / ${resume.total} 题`}</small>
+      </div><button onclick="wfcResume()">${wfcIcon("play")}继续练习</button></div>`:""}
       ${wfcCloseButton()}</div>
     <div class="wfc-set">
       <div>
@@ -5916,22 +6167,31 @@ function wfcRenderStart(focus){
           `<button class="wfc-mode ${mode===v?"on":""}" ${selected(mode===v)} onclick="wfcPickMode('${v}')">${wfcIcon(ic)}${t}</button>`).join("")}</div>
       </div>
       <div>
-        <div class="wfc-label">抽认范围<span>${total} 个词</span></div>
-        <div class="wfc-segments wfc-scopes" role="group" aria-label="抽认范围">${Object.entries(WFC_SCOPES).map(([key,t])=>
+        <div class="wfc-label wfc-scope-head">
+          <div class="wfc-segments wfc-scope-tabs" role="group" aria-label="抽认范围">
+            <button class="${!mistakes?"on":""}" ${selected(!mistakes)} onclick="wfcPickScope(wfcGeneralScope,true)">常规抽认</button>
+            <button class="${mistakes?"on":""}" ${selected(mistakes)} onclick="wfcPickScope(wfcMistakeScope,true)">错词专项</button>
+          </div>
+          <span>${total} 个词</span>
+        </div>
+        <div class="wfc-segments wfc-scopes${mistakes?" wfc-errors":""}" role="group" aria-label="${mistakes?"错词范围":"常规范围"}">${Object.entries(choices).map(([key,t])=>
           `<button class="${wfcScope===key?"on":""}" ${selected(wfcScope===key)} onclick="wfcPickScope('${key}')">${t} <small>${sets[key]}</small></button>`).join("")}</div>
       </div>
-      <div ${total?"":"hidden"}>
+      <div ${total&&amounts.length>1?"":"hidden"}>
         <div class="wfc-label">每轮题量</div>
-        <div class="wfc-segments wfc-amounts" role="group" aria-label="每轮题量">${WFC_NOPTS.map(([v,lb])=>
-          `<button class="${wfcN()===v?"on":""}" ${selected(wfcN()===v)} onclick="wfcPickN(${v})">${v===0?`全部 <small>${total}</small>`:lb}</button>`).join("")}</div>
+        <div class="wfc-segments wfc-amounts" role="group" aria-label="每轮题量">${amounts.map(([v,lb])=>
+          `<button class="${amount===v?"on":""}" ${selected(amount===v)} onclick="wfcPickN(${v})">${v===0?`全部 <small>${total}</small>`:lb}</button>`).join("")}</div>
       </div>
     </div>
     ${text[wfcScope]?`<div class="wfc-note">${text[wfcScope]}</div>`:""}
-    <button class="wfc-primary" onclick="wfcStart()" ${n?"":"disabled"}>${wfcIcon("play")}${n?`开始抽认 · ${n} 题`:"暂无可抽认的词"}</button>
+    <button class="wfc-primary" onclick="wfcStart()" ${n?"":"disabled"}>${wfcIcon("play")}${n?`${resume?"开始新一轮":"开始抽认"} · ${n} 题`:"暂无可抽认的词"}</button>
     ${!n&&wfcScope==="today"?`<div class="wfc-secondary"><button onclick="wfcClose();nwOpen()">${wfcIcon("book")}去学新词</button></div>`:""}
     ${last?`<div class="wfc-history">${previous}</div>`:""}`,focus);
 }
-function wfcPickScope(s){wfcScope=s;wfcSt().scope=s;save();wfcRenderStart(".wfc-scopes .on");}
+function wfcPickScope(s,group=false){
+  wfcScope=s;wfcSt().scope=s;save();
+  wfcRenderStart(group?".wfc-scope-tabs .on":".wfc-scopes .on");
+}
 function wfcStart(list,label){
   readStudyPeer();
   const mode=wfcMode(),cards=wfcSt().cards,now=Date.now();
@@ -5940,10 +6200,11 @@ function wfcStart(list,label){
   clearTimeout(wfcRefreshAt);
   const q=Array.isArray(list)
     ?pool.map(o=>({ans:o.ans||o,type:o.type||wfcType(cards[o.r[1]],mode,now)}))
-    :wfcDraw(pool,Math.min(wfcN()||pool.length,pool.length),mode);
+    :wfcDraw(pool,Math.min(wfcN()||pool.length,pool.length),mode,wfcScope);
   wfcCancelPending();
   wfcQ={started:todayStr(),scope:label?"newset":list?"retry":wfcScope,label,mode,q,total:q.length,idx:0,ok:0,hint:0,weak:[],lock:false,done:false};
   wfcUndoStack.length=0;
+  wfcSaveResume(wfcQ);
   wfcRenderCard();
 }
 function wfcSpeak(text,btnId,onEnd){
@@ -5988,7 +6249,9 @@ function wfcOptions(q){
 function wfcReveal(step){
   const round=wfcQ;
   if(!round||round.done||round.lock||round.step!=="ask")return;
+  if(!wfcCurrentRound())return;
   if(step==="hint")wfcOptions(round.q[round.idx]);
+  wfcSaveResume(round,round.idx,step);
   wfcRenderCard(step);
 }
 function wfcRenderCard(step="ask"){
@@ -6020,7 +6283,7 @@ function wfcRenderCard(step="ask"){
         <span class="wfc-count wfc-err" title="未答对">${wfcIcon("x")}${round.weak.length-round.hint}</span>
       </div>
       <button class="wfc-tool" id="wfcUndo" onclick="wfcUndo()" aria-label="撤销上一题" title="撤销上一题（Backspace）" ${wfcUndoStack.length?"":"disabled"}>${wfcIcon("undo")}</button>
-      ${wfcCloseButton("退出本轮，不结算")}</div>
+      ${wfcCloseButton("退出抽认，保留进度")}</div>
     <div class="wfc-track" aria-hidden="true"><i style="width:${primary/round.total*100}%"></i></div>
     <div class="wfc-playfield">
       <div class="wfc-stage">${stage}</div>${actions}
@@ -6049,7 +6312,7 @@ function wfcDontKnow(){
 function wfcGrade(result,chosen=null,detail=false){
   readStudyPeer();
   const round=wfcQ;
-  if(!round||round.lock||round.done)return;
+  if(!round||round.lock||round.done||!wfcCurrentRound())return;
   round.lock=true;
   clearTimeout(round._readT);
   const q=round.q[round.idx],r=q.ans.r,word=r[1],f=wfcSt();
@@ -6076,7 +6339,11 @@ function wfcGrade(result,chosen=null,detail=false){
     const status=result==="hint"?"提示后答对 · 模糊":result==="miss"?"未答对":typeName+" · "+WFC_LEVELS[level];
     message=status+" · "+(undo.insert?"隔 3 题再练":wait?wait+" 天后复习":"10 分钟后复习");
   }
+  q.answer=result;
+  // 判分即提交。即使在读音结束前退出，也不会重复答题或遗漏最后一题的成绩。
+  if(round.idx+1===round.q.length)wfcSettle();
   save();
+  wfcSaveResume(round,round.idx+1);
   document.getElementById("wfcUndo").disabled=false;
   document.querySelector("#wfcBox .wfc-track i").style.width=(round.ok+round.weak.length)*100/round.total+"%";
   const counts=document.querySelectorAll("#wfcBox .wfc-progress .wfc-count");
@@ -6110,6 +6377,7 @@ function wfcGrade(result,chosen=null,detail=false){
 }
 function wfcAfterDetail(){if(wfcQ?.detail&&!wfcQ.done){wfcQ.detail=false;wfcNext();}}
 function wfcUndo(){
+  if(!wfcCurrentRound())return;
   const round=wfcQ,s=wfcUndoStack.pop();
   if(!round||!s){showToast("没有可撤销的作答");return;}
   const f=wfcSt();
@@ -6142,18 +6410,17 @@ function wfcUndo(){
   }
   Object.assign(round,{idx:s.idx,ok:s.ok,hint:s.hint,done:false,lock:false,detail:false});
   round.weak.length=s.weak;
-  save();wfcRenderCard();
+  save();wfcSaveResume(round);wfcRenderCard();
 }
 function wfcNext(){
   if(!wfcQ||wfcQ.done||!wfcQ.lock||wfcQ.detail||wfcQ._advT||wfcQ._voice)return;
   wfcQ.idx++;wfcQ.lock=false;
   if(wfcQ.idx>=wfcQ.q.length)wfcFinish();else wfcRenderCard();
 }
-function wfcFinish(){
+function wfcSettle(){
   readStudyPeer();
   const f=wfcSt(),round=wfcQ,n=round.total,ok=round.ok,hint=round.hint,rate=Math.round(ok/n*100);
   wfcUndoStack[wfcUndoStack.length-1].finish={hist:f.hist,rounds:f.rounds||0,best:f.best||0};
-  round.done=true;
   ensureSchema();
   const day=state.today,entry={d:day.d,mode:round.scope,type:round.mode,ok,hint,n,r:rate};
   if(round.started&&round.started!==day.d)entry.crossDay=true;
@@ -6174,7 +6441,16 @@ function wfcFinish(){
   f.hist=[entry,...f.hist].slice(0,12);
   f.rounds=(f.rounds||0)+1;
   f.best=Math.max(f.best||0,rate);
-  save();wfcRenderResult(rate,ok,n);checkBadges();
+}
+function wfcFinish(){
+  const round=wfcQ;
+  if(!round||round.done)return;
+  round.done=true;
+  if(!wfcUndoStack[wfcUndoStack.length-1].finish){
+    wfcSettle();save();wfcSaveResume(round,round.q.length);
+  }
+  wfcRenderResult(Math.round(round.ok/round.total*100),round.ok,round.total);
+  checkBadges();
 }
 function wfcAgain(){
   const round=wfcQ;
@@ -6453,7 +6729,6 @@ function ensureCoreAudio(){
   });
   return ensureCoreAudio._p;
 }
-ensureCoreAudio(); // 启动即预载：HTML 只剩 235KB，解析完立刻开始拉音频
 /* 补音包（文章学习词 + 组字音节 + 词库扩展新词）已拆成 word1..6-audio.js 分块：
    原先 24.5MB 整包在 iOS 上首次点词要一次下载并解析完，极易卡死/被杀渲染进程。
    现在点哪个词只下它所在的一块（约 4.5MB）。无参调用只预拉 26KB 的键→分块映射，
@@ -7220,6 +7495,7 @@ function checkBadges(){
   showToast("解锁成就 · "+(b?b.i+" "+b.n:"新徽章")+(fresh.length>1?" 等 "+fresh.length+" 个":""));
 }
 function renderBadges(){
+  if(state.activeTab!=="log")return;
   const g=document.getElementById("bdgGrid");if(!g)return;
   const got=Array.isArray(state.badges)?state.badges:[];
   g.innerHTML=BADGES.map(b=>{
@@ -8493,7 +8769,11 @@ function setThaiThemeIcon(){
 window.addEventListener("site-theme-change",setThaiThemeIcon);
 document.addEventListener("DOMContentLoaded",setThaiThemeIcon,{once:true});
 setThaiThemeIcon();
-function renderAll(){renderRoad();renderLog();renderDeck();renderAlpha();renderBuild();renderRead();refreshStats();renderRadar();renderType();renderTone();renderRec();tab(state.activeTab||"road");}
+function renderAll(){
+  drawnPanels.clear();
+  refreshStats(false);
+  tab(state.activeTab||"road");
+}
 /* 鼠标跟随四件套（聚光灯/视差/倾斜/磁性）已抽到全站共享 ../../fx.js（2026-10-28），本页只保留视差消费规则 */
 document.getElementById("inDate").value=todayStr();
 const _bd=document.getElementById("blindDate");if(_bd)_bd.value=todayStr(); // 盲听记录默认今天
@@ -8573,7 +8853,7 @@ function cardSignature(s){
     const c=cards[w]||{};
     return [w,wfcFirstSeen(c),c.seen,...WFC_TYPES.map(t=>{
       const r=c[t];
-      return r?[r.at,r.day,r.days,r.level,r.due,r.ok,r.hint,r.miss]:null;
+      return r?[r.at,r.day,r.days,r.level,r.due,r.ok,r.hint,r.miss,r.lastMissDay]:null;
     })];
   }));
 }

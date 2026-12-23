@@ -1,6 +1,6 @@
 /* 泰语学习面板 Service Worker
    策略（PWA 桌面图标 + 离线可用）：
-   - 页面导航（index.html）：网络优先，4 秒超时或断网回退缓存 → 在线永远是最新版，离线也能打开
+   - 页面导航（index.html）：网络优先，4 秒超时或断网回退缓存 → 慢响应后台更新离线副本
    - 同源静态资源（core-audio.js / word-audio.js / art-audio.js / 图标 / manifest）：
      缓存优先；音频包每天至多检查一次更新，其他静态资源仍后台静默刷新
    - 跨域请求（Google 字体 / TTS）：不代理，直接放行
@@ -76,6 +76,7 @@ self.addEventListener("activate", e => {
   );
 });
 
+let navigationId = 0, lastPageWrite = 0, pageWrite = Promise.resolve();
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -100,33 +101,46 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  if (req.mode === "navigate") {
-    // 主入口在托管额度不足、限流或服务故障时复用已安装的静态页面。
-    // 其他路径、登录限制及服务端权限错误仍按原响应处理。
-    e.respondWith((async () => {
-      const entry = url.pathname === new URL("./", location.href).pathname ||
-        url.pathname === new URL("./index.html", location.href).pathname;
-      if (!entry) return fetch(req);
-      const cachedPage = async () => {
-        const c = await caches.open(CACHE);
-        return await c.match("./index.html") || await c.match("./");
-      };
+if (req.mode === "navigate") {
+    const isEntry = url.pathname === new URL("./", location.href).pathname ||
+      url.pathname === new URL("./index.html", location.href).pathname;
+    if (!isEntry) return;
+    const seq = ++navigationId;
+    async function cached() {
       try {
-        const net = await Promise.race([
-          fetch(req),
-          new Promise((_, rej) => setTimeout(() => rej(new Error("sw-nav-timeout")), 4000))
-        ]);
-        if (net && net.ok) {
-          await caches.open(CACHE).then(c => c.put("./index.html", net.clone())).catch(() => {});
-        } else if (net.status === 402 || net.status === 429 || net.status >= 500) {
-          return await cachedPage().catch(() => null) || net;
+        const cache = await caches.open(CACHE);
+        return await cache.match("./index.html") || await cache.match("./");
+      } catch (_) { return undefined; }
+    }
+    // 先交付响应。网络慢时让已安装的页面先打开，联网结果即使迟到仍更新离线副本。
+    const network = fetch(req);
+    e.waitUntil(network.then(response => {
+      if (response.status !== 200 || response.redirected || response.type !== "basic") return;
+      const copy = response.clone();
+      // 同时打开两页时，串行写入，防止早发晚到的旧响应覆盖新页。
+      pageWrite = pageWrite.then(async () => {
+        if (seq < lastPageWrite) return;
+        const cache = await caches.open(CACHE);
+        await cache.put("./index.html", copy);
+        lastPageWrite = seq;
+      }).catch(() => {});
+      return pageWrite;
+    }).catch(() => {}));
+    e.respondWith((async () => {
+      let timer;
+      const timeout = new Promise(resolve => { timer = setTimeout(resolve, 4000); });
+      try {
+        const response = await Promise.race([network, timeout]);
+        if (!response) return await cached() || await network;
+        if (response.status === 402 || response.status === 429 || response.status >= 500) {
+          return await cached() || response;
         }
-        return net;
-      } catch (err) {
-        const hit = await cachedPage().catch(() => null);
-        if (hit) return hit;
-        return new Response("离线且无缓存，请联网后重试", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-      }
+        return response;
+      } catch (_) {
+        return await cached() || new Response("离线且无缓存，请联网后重试", {
+          status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      } finally { clearTimeout(timer); }
     })());
     return;
   }
