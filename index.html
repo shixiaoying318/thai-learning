@@ -225,7 +225,8 @@ header::after{content:"สวัสดี";position:absolute;right:18px;top:-14p
 .slot-task .saut{font-size:10.5px;color:var(--mute);white-space:nowrap}
 .slot-task.on{color:var(--ink)}
 .slot-task.on .stx{text-decoration:line-through;text-decoration-color:rgba(127,127,127,.55)}
-.slot-task.auto .saut{color:var(--jade)}
+.slot-task.auto{cursor:default}
+.slot-task.auto.on .saut{color:var(--jade)}
 .slot-task.auto input:disabled{opacity:.65;cursor:default}
 /* 页签红点：有欠账/过时未完成时提醒 */
 nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0574e;margin-left:5px;vertical-align:middle}
@@ -3799,15 +3800,16 @@ let KEY=STANDALONE?LEGACY_KEY:LEGACY_KEY+"|guest";
    auto 项由面板计数自动打勾（rd/cards/bd）；面板外的动作（影子跟读/泛听/精听/口语…）手动勾，
    勾选存 state.today.checks[slotId][idx]，跨天随 today 重置并参与欠账结算。
    时段完成 = 子任务全部勾完——比原来「一个代理计数」严格，但和真实计划一致。 */
+const NW_GOAL=12;
 var DAY_SLOTS=[
   {id:"morning",ico:"🌅",name:"早段",win:"8:30–13:30",start:8.5,end:13.5,key:"rd",go:"read",goLabel:"去跟读文章",tasks:[
     {n:"影子跟读（滞后 1–2 秒跟着说）",m:15},
     {n:"泛听（歌/播客，洗漱通勤可做）",m:15},
     {n:"面板跟读播放 1 篇",m:0,autoKey:"rd",autoGoal:1}]},
   {id:"midday", ico:"☀️",name:"午段",win:"13:30–21:30",start:13.5,end:21.5,key:"cards",go:"deck",goLabel:"去翻词卡",tasks:[
-    {n:"学 12 个新词（听音+摹写+默读例句）",m:20},
+    {n:"今日新词 · 记住 12 个不同的新词",m:20,autoKey:"nwMarked",autoGoal:NW_GOAL},
     {n:"翻词卡 5 张",m:0,autoKey:"cards",autoGoal:5},
-    {n:"单词抽认 1 轮（正确率 ≥80%）",m:8}]},
+    {n:"单词抽认 1 轮（独立回忆率 ≥80%）",m:8,autoKey:"wfcPasses",autoGoal:1}]},
   {id:"night",  ico:"🌙",name:"晚段",win:"21:30 后",start:21.5,end:24,key:"bd",go:"build",goLabel:"去组字练习",tasks:[
     {n:"精听泰剧 3 分钟片段（每词都听出）",m:30},
     {n:"口语输出（例句朗读+造句+自言自语）",m:30},
@@ -3819,10 +3821,39 @@ var DAY_SLOTS=[
 ];
 var DAY_TOTAL={id:"total",ico:"⏱",name:"学满 15 分钟 · 全天保底",goal:15};
 function nowHours(){const d=new Date();return d.getHours()+d.getMinutes()/60;}
+// 只合并同一天的进度。相同词取并集，同一轮已撤销的成绩不能被旧存档恢复。
+function mergeTaskProgress(a,b){
+  const words=x=>Array.isArray(x?.nwMarked)?x.nwMarked:[];
+  const nwMarked=[...new Set([...words(a),...words(b)])].filter(w=>DECK_WORDS.has(w)).sort();
+  const wfcPasses={...a?.wfcPasses};
+  for(const [id,v] of Object.entries(b?.wfcPasses||{})){
+    wfcPasses[id]=v===1&&wfcPasses[id]!==0?1:0;
+  }
+  return {nwMarked,wfcPasses};
+}
+function qualifiesRecall(h){
+  // 只计完整轮次的首答。带提示和隔题重练不加分，不能按四舍五入后的百分比判断。
+  return h.mode!=="retry"&&!h.crossDay&&Number.isInteger(h.hint)&&
+    Number.isInteger(h.n)&&h.n>0&&Number.isInteger(h.ok)&&h.ok<=h.n&&h.ok*5>=h.n*4;
+}
+function taskCount(t,snap){
+  if(t.autoKey==="nwMarked")return new Set(Array.isArray(snap?.nwMarked)?snap.nwMarked:[]).size;
+  if(t.autoKey==="wfcPasses")return Object.values(snap?.wfcPasses||{}).includes(1)?1:0;
+  return Number(snap?.[t.autoKey])||0;
+}
+function settleMidday(){
+  debtRevalidate();
+  debtTryPay("midday");
+  renderToday();
+}
 /* 子任务完成判定：auto 项看面板计数，手动项看 today.checks 勾选 */
 function taskDoneSnap(s,ti,snap){ // snap 版：结算历史欠账时用那天的 today 快照，不依赖全局 state
   const t=s.tasks[ti];
-  if(t.autoKey)return ((snap&&snap[t.autoKey])||0)>=t.autoGoal;
+  if(t.autoKey){
+    if(taskCount(t,snap)>=t.autoGoal)return true;
+    // 旧版本允许手动完成新词和抽认任务，已勾选的旧记录仍有效。
+    if(t.autoKey!=="nwMarked"&&t.autoKey!=="wfcPasses")return false;
+  }
   return !!(snap&&snap.checks&&snap.checks[s.id]&&snap.checks[s.id][ti]);
 }
 function taskDone(s,ti){return taskDoneSnap(s,ti,state.today);}
@@ -3833,7 +3864,8 @@ function slotVal(s){return slotTasksDone(s);} // 进度分子 = 已勾子任务�
 function toggleTask(sid,ti){
   const s=DAY_SLOTS.find(x=>x.id===sid);if(!s)return;
   const t=s.tasks[ti];
-  if(t.autoKey&&taskDone(s,ti))return; // 自动项已达标就不可反勾（计数收不回）
+  if(!t||t.autoKey)return;
+  if(state.today?.d!==todayStr()){renderToday();return;}
   if(!state.today.checks)state.today.checks={};
   if(!state.today.checks[sid])state.today.checks[sid]={};
   state.today.checks[sid][ti]=!state.today.checks[sid][ti];
@@ -3945,9 +3977,89 @@ const studySync={uid:null,ready:false,closed:false,timer:0,busy:false,dirty:0,re
   localSig:"",remoteSig:null,baseAt:0,baseRows:null,writeFailed:false};
 // 每格变体网络字体的加载标记必须前置，renderAll→tab→applyVars 启动时会读它。
 let _varFontsLoaded=false;
+// 同一账号的多个标签页共享学习进度。只在别页改过存档时，用上次读到的版本区分新增与删除。
+let lastStudyRaw;
+function startStudy(data){
+  try{
+    const t=localStorage.getItem(KEY+"|tab");
+    if(t&&document.getElementById("tb-"+t))data.activeTab=t;
+  }catch(e){}
+  return data;
+}
+function combineStudy(base,local,other,key=""){
+  const same=(x,y)=>x===y||JSON.stringify(x)===JSON.stringify(y);
+  if(same(local,base))return other;
+  if(same(other,base)||same(local,other))return local;
+  if(key==="today"&&local?.d!==other?.d)return (local?.d||"")>(other?.d||"")?local:other;
+  // 对方清空了整组记录，本页若在此期间新增了内容，只保留本页的增量。
+  if(other===undefined&&base&&local&&typeof base==="object"&&typeof local==="object")
+    other=Array.isArray(local)?[]:{};
+  if(Array.isArray(local)&&Array.isArray(other)){
+    if(key==="ms")return local.map((x,i)=>base?.[i]===x?other[i]??x:x);
+    if(!["known","logs","badges","blind","makeup","rec","hist","debt","debtDone","nwMarked"].includes(key))return local;
+    const ids=a=>new Set((Array.isArray(a)?a:[]).map(x=>JSON.stringify(x)));
+    const old=ids(base),here=ids(local),there=ids(other);
+    // 删除只作用于本页看过的条目，不复活另一页已删的记录。
+    const merged=local.filter(x=>!old.has(JSON.stringify(x))||there.has(JSON.stringify(x)));
+    for(const x of other){
+      const id=JSON.stringify(x);
+      if(!old.has(id)&&!here.has(id))merged.push(x);
+    }
+    return merged;
+  }
+  if(local&&other&&typeof local==="object"&&typeof other==="object"){
+    if(local.at&&other.at)return local.at>=other.at?local:other;
+    const out={};
+    for(const k of new Set([...Object.keys(local),...Object.keys(other)])){
+      if(["__proto__","prototype","constructor"].includes(k))continue;
+      const v=combineStudy(base?.[k],local[k],other[k],k);
+      if(v!==undefined)out[k]=v;
+    }
+    if(key==="today")Object.assign(out,mergeTaskProgress(local,other));
+    if(key==="wfc"&&out.hist)out.hist=out.hist.slice(0,12);
+    return out;
+  }
+  return local;
+}
+function readStudyPeer(){
+  let raw;
+  try{raw=localStorage.getItem(KEY);}catch(e){return false;}
+  if(raw===lastStudyRaw||lastStudyRaw===undefined)return false;
+  const prior=JSON.parse(lastStudyRaw||"{}"),next=JSON.parse(raw||"{}");
+  const active=state.activeTab;
+  // 整份存档被清空时，也清掉本页的基线，避免定时保存把旧进度写回。
+  const merged={...combineStudy(prior,state,raw===null?load():next)};
+  for(const k of ["_pendingSync","_baseAt","_baseRows"])delete merged[k];
+  state=merged;
+  state.activeTab=active;
+  lastStudyRaw=raw;
+  ensureSchema();
+  if(typeof onStudyPeer==="function")onStudyPeer(next);
+  return true;
+}
+function writeStudyLocal(snapshot){
+  const text=JSON.stringify(snapshot);
+  localStorage.setItem(KEY,text);
+  lastStudyRaw=text;
+}
+window.addEventListener("storage",e=>{
+  if(e.key!==KEY||!state||e.storageArea!==localStorage)return;
+  const known=JSON.stringify(state.known);
+  try{if(!readStudyPeer())return;}catch(err){return;}
+  if(known!==JSON.stringify(state.known)){renderDeck();renderRadar();}
+  if(state.activeTab==="log")renderLog();
+  if(!wfcQ&&document.getElementById("wfcMask").classList.contains("on"))wfcRenderStart();
+  refreshStats();
+});
+
 function load(){
-  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object"&&!Array.isArray(s))return s;}catch(e){}
-  return {ms:[0,0,0,0,0,0],logs:[],known:[],activeTab:"road",auto:{},cnt:{},blind:[],freeze:0,makeup:[]};
+  lastStudyRaw=undefined;
+  try{
+    lastStudyRaw=localStorage.getItem(KEY);
+    const s=JSON.parse(lastStudyRaw);
+    if(s&&typeof s==="object"&&!Array.isArray(s))return startStudy(s);
+  }catch(e){}
+  return startStudy({ms:[0,0,0,0,0,0],logs:[],known:[],activeTab:"road",auto:{},cnt:{},blind:[],freeze:0,makeup:[]});
 }
 /* 老数据迁移：补齐自动计时(auto)/计数(cnt)/今日任务(today)字段；today 跨天自动重置。
    badges 故意不在这里初始化——留 undefined 给 checkBadges 首次「静默结算」，避免启动时弹一堆解锁提示 */
@@ -3971,15 +4083,21 @@ function ensureSchema(){
     state.today={d:todayStr(),cards:0,bd:0,rd:0,checks:{}};
   }
   if(!state.today.checks||typeof state.today.checks!=="object")state.today.checks={};
+  // 老版带首答分类的历史可以补记，不从不分提示的旧选择题推断成绩。
+  const day=state.today;
+  if(!day.wfcPasses?.legacy&&Array.isArray(state.wfc?.hist)&&state.wfc.hist.some(
+    h=>h?.d===day.d&&!h.taskId&&qualifiesRecall(h)
+  ))day.wfcPasses={...day.wfcPasses,legacy:1};
 }
 function saveLocal(){
   if(!studySync.ready||studySync.closed)return;
-  state.updatedAt=Date.now();
   // 待传标记与数据原子落盘，不包含在导出文件或上传载荷中。
   try{
+    readStudyPeer();
+    state.updatedAt=Date.now();
     const stored=studySync.uid?{...state,_pendingSync:studySync.dirty?true:undefined,
       _baseAt:studySync.baseAt||undefined,_baseRows:studySync.dirty?studySync.baseRows:undefined}:state;
-    localStorage.setItem(KEY,JSON.stringify(stored));
+    writeStudyLocal(stored);
     studySync.writeFailed=false;
   }catch(e){
     studySync.writeFailed=true;
@@ -4000,7 +4118,8 @@ function save(){
 /* ================= 通用 ================= */
 function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function tab(t){
-  state.activeTab=t;saveLocal();
+  state.activeTab=t;
+  try{localStorage.setItem(KEY+"|tab",t);}catch(e){}
   ["road","log","deck","alpha","build","tone","read","type","rec"].forEach(x=>{
     document.getElementById("sec-"+x).classList.toggle("on",x===t);
     const button=document.getElementById("tb-"+x);
@@ -4193,11 +4312,11 @@ function renderRoad(){
     const list=`<div class="slot-list">`+s.tasks.map((t,i)=>{
       const ok=taskDone(s,i);
       const isAuto=!!t.autoKey;
-      const cnt=isAuto?Math.min((state.today&&state.today[t.autoKey])||0,t.autoGoal):null;
-      return `<label class="slot-task ${ok?"on":""} ${isAuto&&ok?"auto":""}">
-        <input type="checkbox" ${ok?"checked":""} ${isAuto&&ok?"disabled":""} onchange="toggleTask('${s.id}',${i})">
+      const cnt=isAuto?Math.min(taskCount(t,state.today),t.autoGoal):null;
+      return `<label class="slot-task ${ok?"on":""} ${isAuto?"auto":""}">
+        <input type="checkbox" ${ok?"checked":""} ${isAuto?"disabled":`onchange="toggleTask('${s.id}',${i})"`}>
         <span class="stx">${t.n}${t.m?`<i>${t.m}'</i>`:""}</span>
-        ${isAuto?`<span class="saut">${ok?"自动 ✓":cnt+" / "+t.autoGoal}</span>`:""}
+        ${isAuto?`<span class="saut">${ok?"已完成":cnt+" / "+t.autoGoal}</span>`:""}
       </label>`;
     }).join("")+`</div>`;
     const detail=list+((isCur||stt==="missed")?
@@ -4427,7 +4546,7 @@ function resetAll(){
   if(studySync.busy){showToast("同步结束后再清空");return;}
   if(!confirm("确定清空本机的学习记录？未同步的进度将丢失。"))return;
   clearSyncTimer();
-  localStorage.removeItem(KEY);
+  localStorage.removeItem(KEY);localStorage.removeItem(KEY+"|tab");
   studySync.dirty=0;studySync.baseAt=0;studySync.baseRows=null;studySync.remoteSig=null;
   state=load();ensureSchema();debtCatchUp();
   renderAll();
@@ -4777,6 +4896,8 @@ function playViaWebAudio(text,stop,onFail){
       if(gen!==_speakGen)return;
       const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);
       src.playbackRate.value=rateOf(); // WebAudio 兜底路径同样吃倍速
+      const voice=wfcQ?._voice;
+      if(voice?.gen===gen){voice.source=src;voice.arm();}
       src.onended=stop;src.start(0);
     }).catch(()=>{showToast("音频解码失败，尝试网络回退");onFail();});
   }catch(e){showToast("播放出错："+e.message);onFail();}
@@ -4784,6 +4905,8 @@ function playViaWebAudio(text,stop,onFail){
 function playEmbedded(text,stop,onFail){
   try{
     const a=new Audio(embeddedUrl(text));curAudio=a;
+    const voice=wfcQ?._voice;
+    if(voice?.gen===_speakGen)a.addEventListener("playing",voice.arm,{once:true});
     a.playbackRate=rateOf();
     a.onended=()=>{clearTimeout(a._wd);stop();};
     const fallback=()=>{
@@ -4869,6 +4992,10 @@ function localSpeak(text){
   const u=new SpeechSynthesisUtterance(text);u.lang="th-TH";u.rate=rateOf();
   const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("th"));
   if(v)u.voice=v;
+  const voice=wfcQ?._voice;
+  if(voice?.gen===_speakGen){
+    voice.tts=u;u.onstart=voice.arm;u.onend=u.onerror=voice.finish;
+  }
   speechSynthesis.cancel();speechSynthesis.speak(u);
 }
 
@@ -5561,7 +5688,7 @@ const WFC_TYPES=["listen","read","meaning"];
 const WFC_SCOPES={today:"今日学习",due:"到期复习",known:"已掌握",all:"全库"};
 const WFC_LEVELS=["陌生","模糊","初记","熟悉","已掌握"];
 const WFC_WORDS=DECK.map((r,i)=>({r,i}));
-let wfcScope="all",wfcQ=null;
+let wfcScope="all",wfcQ=null,wfcTaskSeq=0;
 const wfcUndoStack=[];
 function wfcSt(){
   const f=state.wfc&&typeof state.wfc==="object"&&!Array.isArray(state.wfc)?state.wfc:(state.wfc={});
@@ -5580,12 +5707,17 @@ function wfcPickMode(m){
   wfcRenderStart(".wfc-modes .on");
 }
 // 只挂接真实的学习动作。预取的词表、干扰项、后台发音不改变今日范围。
+function wfcFirstSeen(card){
+  if(!card)return "";
+  return [card.firstSeen,card.seen,...WFC_TYPES.map(t=>card[t]?.day)].filter(Boolean).sort()[0]||"";
+}
 function wfcStudy(word){
+  readStudyPeer();
   if(!DECK_WORDS.has(word))return;
   const cards=wfcSt().cards,day=todayStr(),old=cards[word];
   if(old?.seen===day)return;
-  cards[word]={...old,seen:day};
-  if(typeof saveLocal==="function")saveLocal();else save();
+  cards[word]={...old,firstSeen:wfcFirstSeen(old)||day,seen:day};
+  save();
 }
 function wfcMemoryLine(word){
   const c=wfcSt().cards[word];
@@ -5648,7 +5780,7 @@ function wfcRecord(word,type,result){
   const due=independent&&prev?.day===day&&prior&&prev.due?prev.due:(wait?next.getTime():at+600000);
   const rec={at,day,days,level,due,ok:prev?.ok||0,hint:prev?.hint||0,miss:prev?.miss||0};
   rec[result]++;
-  const updated=cards[word]={...card,seen:day,[type]:rec};
+  const updated=cards[word]={...card,firstSeen:wfcFirstSeen(card)||day,seen:day,[type]:rec};
   const index=state.known.indexOf(word);
   // 保留旧档或手工标记。出现薄弱项时降级，自动授予掌握要求已测方向均通过。
   if(!independent&&index>=0)state.known.splice(index,1);
@@ -5661,7 +5793,8 @@ function wfcMergeCards(local={},remote={}){
   for(const word of new Set([...Object.keys(local||{}),...Object.keys(remote||{})])){
     if(!DECK_WORDS.has(word))continue;
     const a=local?.[word]||{},b=remote?.[word]||{};
-    const merged={seen:(a.seen||"")>(b.seen||"")?a.seen:b.seen};
+    const merged={seen:(a.seen||"")>(b.seen||"")?a.seen:b.seen,
+        firstSeen:[wfcFirstSeen(a),wfcFirstSeen(b)].filter(Boolean).sort()[0]};
     for(const t of WFC_TYPES){
       const newer=(a[t]?.at||0)>(b[t]?.at||0)?a[t]:b[t];
       if(newer)merged[t]=newer;
@@ -5703,14 +5836,24 @@ function wfcOpen(){
   wfcScope=wfcSt().scope;wfcQ=null;wfcUndoStack.length=0;
   wfcShow();wfcRenderStart();
 }
+function wfcStopVoice(round){
+  const voice=round._voice;
+  if(!voice)return;
+  round._voice=null;
+  clearTimeout(voice.timer);
+  voice.button?.classList.remove("playing");
+  if(voice.source){voice.source.onended=null;try{voice.source.stop();}catch(e){}}
+  // 只停止本题拥有的播放；已切到详情页时不要打断详情读音。
+  if(voice.gen!==_speakGen)return;
+  ++_speakGen;
+  if(curAudio){curAudio.pause();curAudio=null;}
+  if(voice.tts){voice.tts.onend=voice.tts.onerror=null;speechSynthesis.cancel();}
+}
 function wfcCancelPending(){
   if(!wfcQ)return;
   clearTimeout(wfcQ._readT);clearTimeout(wfcQ._advT);
-  // 仅停止本轮自己的读音，避免打断上层单词详情。
-  if(wfcQ._voice===_speakGen){
-    ++_speakGen;
-    if(curAudio){curAudio.pause();curAudio=null;}
-  }
+  wfcQ._advT=null;wfcQ._spoken=null;
+  wfcStopVoice(wfcQ);
 }
 function wfcClose(){
   wfcCancelPending();
@@ -5790,6 +5933,7 @@ function wfcRenderStart(focus){
 }
 function wfcPickScope(s){wfcScope=s;wfcSt().scope=s;save();wfcRenderStart(".wfc-scopes .on");}
 function wfcStart(list,label){
+  readStudyPeer();
   const mode=wfcMode(),cards=wfcSt().cards,now=Date.now();
   const pool=Array.isArray(list)?list:wfcPool(wfcScope);
   if(!pool.length){wfcRenderStart();return;}
@@ -5797,13 +5941,33 @@ function wfcStart(list,label){
   const q=Array.isArray(list)
     ?pool.map(o=>({ans:o.ans||o,type:o.type||wfcType(cards[o.r[1]],mode,now)}))
     :wfcDraw(pool,Math.min(wfcN()||pool.length,pool.length),mode);
-  wfcQ={scope:label?"newset":list?"retry":wfcScope,label,mode,q,total:q.length,idx:0,ok:0,hint:0,weak:[],lock:false,done:false};
+  wfcCancelPending();
+  wfcQ={started:todayStr(),scope:label?"newset":list?"retry":wfcScope,label,mode,q,total:q.length,idx:0,ok:0,hint:0,weak:[],lock:false,done:false};
   wfcUndoStack.length=0;
   wfcRenderCard();
 }
 function wfcSpeak(text,btnId,onEnd){
-  speak(text,btnId,onEnd);
-  wfcQ._voice=_speakGen;
+  const round=wfcQ,q=round.q[round.idx];
+  wfcStopVoice(round);
+  round._spoken=q;
+  const voice=round._voice={gen:_speakGen+1,button:btnId?document.getElementById(btnId):null};
+  voice.finish=()=>{
+    if(round._voice!==voice)return;
+    wfcStopVoice(round);
+    if(wfcQ!==round||round.done||round.detail||round.q[round.idx]!==q)return;
+    if(onEnd)onEnd(); // 反向题先读选项，再读正确答案
+    wfcNext();
+  };
+  // 仅在加载卡住或浏览器没有发出结束事件时兜底；慢网络下从开始播放重新计时。
+  voice.arm=()=>{
+    if(round._voice!==voice)return;
+    clearTimeout(voice.timer);
+    voice.timer=setTimeout(voice.finish,8000);
+  };
+  voice.arm();
+  // 系统语音回退使用 utterance 的真实结束事件，忽略通用播放的定时回调。
+  try{speak(text,btnId,()=>{if(!voice.tts)voice.finish();});}
+  catch(e){voice.finish();}
 }
 function wfcReplay(){
   if(!wfcQ||wfcQ.done||wfcQ.detail)return;
@@ -5883,6 +6047,7 @@ function wfcDontKnow(){
   if(wfcQ?.step!=="check")wfcGrade("miss",null,true);
 }
 function wfcGrade(result,chosen=null,detail=false){
+  readStudyPeer();
   const round=wfcQ;
   if(!round||round.lock||round.done)return;
   round.lock=true;
@@ -5925,19 +6090,23 @@ function wfcGrade(result,chosen=null,detail=false){
   const ink=result==="ok"?"wfc-ok":result==="hint"?"recall-amber":"wfc-err";
   document.getElementById("wfcHint").innerHTML=`<b class="${ink}">${message}</b>${round.step==="check"?"":`<br><span class="thai" lang="th">${word}</span> ${r[2]} · ${r[3]}`}`;
   if(detail){
+    wfcCancelPending();
     round.detail=true;
     openWordIdx(q.ans.i);
     return;
   }
+  // 最短阅读时间与发音并行，二者都结束后才进入下一题。
+  round._advT=setTimeout(()=>{
+    if(wfcQ!==round||round.q[round.idx]!==q)return;
+    round._advT=null;wfcNext();
+  },result==="ok"?1000:1900);
   if(round.step==="hint"&&q.type==="meaning"){
     const sel=q.opts[chosen].r[1];
-    wfcSpeak(sel,null,sel===word?null:()=>{
-      if(wfcQ===round&&round.lock&&round.q[round.idx]===q)wfcSpeak(word,null);
-    });
-  }else if(q.type==="read")wfcSpeak(word,null);
-  round._advT=setTimeout(()=>{
-    if(wfcQ===round&&!round.done&&round.q[round.idx]===q)wfcNext();
-  },result==="ok"?1000:1900);
+    wfcSpeak(sel,null,sel===word?null:()=>wfcSpeak(word,null));
+  }else if(round._spoken!==q){
+    // 认读或在自动播放前已提交。听音与手动重播仍在进行时，沿用当前读音。
+    wfcSpeak(word,null);
+  }
 }
 function wfcAfterDetail(){if(wfcQ?.detail&&!wfcQ.done){wfcQ.detail=false;wfcNext();}}
 function wfcUndo(){
@@ -5946,6 +6115,24 @@ function wfcUndo(){
   const f=wfcSt();
   wfcCancelPending();
   if(s.finish)Object.assign(f,s.finish);
+  if(s.pass){
+    ensureSchema();
+    const {id,d,cleared,reward}=s.pass,day=state.today;
+    if(day.d===d){
+      day.wfcPasses={...day.wfcPasses,[id]:0};
+      if(!taskDone(DAY_SLOTS.find(x=>x.id==="midday"),2)){
+        for(const item of cleared||[]){
+          debtAdd(item.d,item.s);
+          if(item.d<d&&state.debtPaid?.d===d)delete state.debtPaid.m.midday;
+        }
+        if(reward&&state.freezeEarned===d){
+          state.freeze=reward.freeze;
+          state.freezeEarned=reward.earned;
+        }
+      }
+      renderToday();
+    }
+  }
   if(s.insert)round.q.splice(s.insert,1);
   if(s.card)f.cards[s.word]=s.card;else delete f.cards[s.word];
   const now=state.known.indexOf(s.word);
@@ -5958,16 +6145,33 @@ function wfcUndo(){
   save();wfcRenderCard();
 }
 function wfcNext(){
-  if(!wfcQ||wfcQ.done||!wfcQ.lock||wfcQ.detail)return;
-  clearTimeout(wfcQ._advT);
+  if(!wfcQ||wfcQ.done||!wfcQ.lock||wfcQ.detail||wfcQ._advT||wfcQ._voice)return;
   wfcQ.idx++;wfcQ.lock=false;
   if(wfcQ.idx>=wfcQ.q.length)wfcFinish();else wfcRenderCard();
 }
 function wfcFinish(){
+  readStudyPeer();
   const f=wfcSt(),round=wfcQ,n=round.total,ok=round.ok,hint=round.hint,rate=Math.round(ok/n*100);
   wfcUndoStack[wfcUndoStack.length-1].finish={hist:f.hist,rounds:f.rounds||0,best:f.best||0};
   round.done=true;
-  f.hist=[{d:todayStr(),mode:round.scope,type:round.mode,ok,hint,n,r:rate},...f.hist].slice(0,12);
+  ensureSchema();
+  const day=state.today,entry={d:day.d,mode:round.scope,type:round.mode,ok,hint,n,r:rate};
+  if(round.started&&round.started!==day.d)entry.crossDay=true;
+  if(qualifiesRecall(entry)){
+    entry.taskId=`${TRK_TAB}-${++wfcTaskSeq}`;
+    const mid=DAY_SLOTS.find(s=>s.id==="midday");
+    const wasDone=taskDone(mid,2);
+    day.wfcPasses={...day.wfcPasses,[entry.taskId]:1};
+    const pass=wfcUndoStack[wfcUndoStack.length-1].pass={id:entry.taskId,d:day.d};
+    if(!wasDone){
+      const debts=state.debt.filter(x=>x.s==="midday");
+      const freeze=state.freeze,earned=state.freezeEarned;
+      settleMidday();
+      pass.cleared=debts.filter(x=>!state.debt.includes(x));
+      if(earned!==day.d&&state.freezeEarned===day.d)pass.reward={freeze,earned};
+    }
+  }
+  f.hist=[entry,...f.hist].slice(0,12);
   f.rounds=(f.rounds||0)+1;
   f.best=Math.max(f.best||0,rate);
   save();wfcRenderResult(rate,ok,n);checkBadges();
@@ -7678,7 +7882,6 @@ function tqQuit(){tqQ=null;renderTone();}
 /* 今日新词。实际展示时计入今天，记住按钮只作本组自评，抽认独立记录。 */
 let nwQ=null;
 let nwLastSet=null,nwQuizT=0,nwQuizIv=0; // 本组词表 + 衔接验收的倒计时定时器
-const NW_GOAL=12;
 function nwPick(n){
   const cards=wfcSt().cards,known=new Set(state.known);
   const un=WFC_WORDS.filter(o=>!known.has(o.r[1]));
@@ -7743,6 +7946,7 @@ function nwClose(){
   nwClearQuizTimers();drillStopAudio(nwQ);
   document.getElementById("nwMask").classList.remove("on");
   nwQ=null;nwLastSet=null;
+  renderToday();
 }
 function nwRenderStart(){
   const g=nwQ.total;
@@ -7826,7 +8030,18 @@ function nwNext(known){
   const w=nwQ.items[nwQ.idx],r=w.r;
   drillStopAudio(nwQ);
   wfcStudy(r[1]);
-  if(known)nwQ.marked++;
+  ensureSchema();
+  if(known){
+    nwQ.marked++;
+    const day=state.today,word=r[1];
+    if(wfcFirstSeen(wfcSt().cards[word])===day.d&&!state.known.includes(word)){
+      const learned=Array.isArray(day.nwMarked)?day.nwMarked:(day.nwMarked=[]);
+      if(!learned.includes(word)){
+        learned.push(word);
+        if(learned.length===NW_GOAL)settleMidday();
+      }
+    }
+  }
   nwQ.idx++;
   if(nwQ.idx>=nwQ.total){nwDone();return;}
   save();renderDeck();
@@ -7837,18 +8052,16 @@ function nwDone(){
   nwLastSet=nwQ.items.slice(); // 固定本组词表，衔接抽认验收用
   save();renderDeck();refreshStats();
   const mid=DAY_SLOTS.find(s=>s.id==="midday");
-  let taskChecked=false;
-  if(mid&&!taskDone(mid,0)){toggleTask("midday",0);taskChecked=true;}
+  const taskChecked=taskDone(mid,0),todayCount=Math.min(NW_GOAL,taskCount(mid.tasks[0],state.today));
   document.getElementById("nwBox").innerHTML=`
-    ${drillTop("nw","新词学习完成")}
+    ${drillTop("nw","本组结果")}
     <div class="wfc-score nw-res">
       ${drillScore(kn,tot,false,`自标记住 ${kn} / ${tot} 词`)}
       <div><h4>记住了 ${kn} 个词</h4>
         <p>本组 ${tot} 词 · 跳过 ${tot-kn} 词</p>
-        ${taskChecked?"<p>已完成午段新词任务</p>":""}</div>
+        <p>${taskChecked?"已完成午段新词任务":`今日新词 ${todayCount} / ${NW_GOAL}`}</p></div>
     </div>
     <div class="nw-timer" id="nwTimer">${wfcIcon("clock")}<span><b id="nwCd">3</b> 秒后自动开始本组抽认</span></div>
-    <p class="wfc-note">已计入今日学习</p>
     <button class="wfc-primary" onclick="nwGoQuiz()">${wfcIcon("cards")}立即抽认 · ${tot} 题</button>
     <div class="wfc-secondary">
       <button id="nwSkipQuiz" onclick="nwCancelQuiz()">${wfcIcon("skip")}跳过验收</button>
@@ -8353,13 +8566,43 @@ function studyJson(value){
   return JSON.stringify(value,(_,v)=>v&&typeof v==="object"&&!Array.isArray(v)
     ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 }
+// 词卡只比较学习字段，排序后跨数据库和本地 JSON 一致。浏览和计时不触发上传。
+function cardSignature(s){
+  const cards=s.wfc?.cards||{};
+  return JSON.stringify(Object.keys(cards).sort().map(w=>{
+    const c=cards[w]||{};
+    return [w,wfcFirstSeen(c),c.seen,...WFC_TYPES.map(t=>{
+      const r=c[t];
+      return r?[r.at,r.day,r.days,r.level,r.due,r.ok,r.hint,r.miss]:null;
+    })];
+  }));
+}
+function onStudyPeer(next){
+  const sync=studySync;
+  if(!sync.uid||!sync.ready||sync.closed)return;
+  const sig=studySignature(state);
+  // 另一页有尚未提交的学习变化时，不能用本页的旧同步状态清掉待传标记。
+  if(next._pendingSync||sig!==studySignature(next)){
+    if(!sync.dirty||sync.localSig!==sig)sync.dirty=++sync.revision;
+  }else if(!sync.busy){
+    sync.dirty=0;
+    clearSyncTimer();
+  }
+  sync.localSig=sig;
+  if(next._baseAt!==sync.baseAt){
+    sync.baseAt=next._baseAt||0;
+    sync.baseRows=next._baseRows||null;
+    sync.remoteSig=null;
+  }
+  showSyncState();
+}
 function studySignature(s){
   // 计时、浏览、偏好和由时间自动产生的徽章/欠账只随学习变化一同上传。
   const score=x=>[x?.rounds||0,x?.best||0,x?.hist||[]],b=s.build||{};
   return studyJson([s.ms||[0,0,0,0,0,0],s.msOver||{},s.logs||[],s.known||[],s.cnt||{},
-    s.today?.checks||{},b.solved||{},b.wrong||{},b.seen||{},b.rnd?.n||0,b.rnd?.ok||0,
+    s.today?.checks||{},s.today?.nwMarked?.slice().sort()||[],s.today?.wfcPasses||{},b.solved||{},b.wrong||{},b.seen||{},b.rnd?.n||0,b.rnd?.ok||0,
     s.fc?.weak||{},score(s.fc),score(s.wfc),score(s.tq),s.tq?.perTone||{},score(s.sen),
-    s.blind||[],s.rec||[],s.makeup||[]]);
+    s.blind||[],s.rec||[],s.makeup||[]])+cardSignature(s);
 }
 /* 云同步载荷：全部学习状态一个对象（build 组字进度此前从未上云，2026-09 起纳入） */
 function cloudPayload(){
@@ -8427,7 +8670,7 @@ function mergeCloudData(d,base=null){
       cards:Math.max(state.today.cards||0,d.today.cards||0),
       bd:Math.max(state.today.bd||0,d.today.bd||0),
       rd:Math.max(state.today.rd||0,d.today.rd||0),
-      checks:checks};
+      checks,...mergeTaskProgress(state.today,d.today)};
   }
   // 里程碑手动覆盖表：按 key 合并；迁移标记任一台做过就算做过
   state.msOver=maxMap(state.msOver,d.msOver);
@@ -8539,7 +8782,13 @@ async function syncStudy(reason){
     // 打开页面可以复用缓存。每批写入前重新读取，合并其他设备对同一份云档的修改。
     const doc=await Site.loadCloudState("thai",{uid,strict:true,fresh:!boot});
     if(sync.closed||(!manual&&!autoSyncOn()))return;
+    readStudyPeer();
     mergeStudyDoc(doc);
+    // 老版本只保存到本机的词卡，在用户手动同步时也能补传。
+    if(manual&&!sync.dirty&&cardSignature(state)!==cardSignature(doc?.data||{})){
+      sync.dirty=++sync.revision;
+      saveLocal();
+    }
     if(sync.dirty&&!boot){
       if(!manual&&!canAutoSync()){showSyncState();return;}
       const revision=sync.dirty;
