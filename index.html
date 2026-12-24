@@ -1600,18 +1600,28 @@ html[data-site-theme="light"] body{
 #wfcBox .wfc-progress strong{line-height:1.25}
 #wfcBox .wfc-progress small{white-space:nowrap}
 #wfcBox .recall-amber{color:var(--accent)}
-#wfcBox .recall-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#wfcBox .recall-actions button{padding:12px 4px;min-height:52px;background:var(--wash);font-size:15px;font-weight:650;border-radius:17px}
-#wfcBox .recall-actions .recall-yes{background:var(--cta);color:#331d07}
-#wfcBox .recall-verify .recall-yes{background:var(--ok-bg);color:var(--ok)}
-#wfcBox .recall-verify .recall-miss{background:var(--err-bg);color:var(--err)}
+#wfcBox .wfc-auto-setting{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:650}
+#wfcBox .wfc-timing{flex:1;min-width:0}
+#wfcBox .recall-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#wfcBox .recall-actions button{padding:12px 4px;min-height:52px;background:var(--wash);font-size:15px;font-weight:650;border-radius:16px}
+#wfcBox .recall-actions .recall-yes{background:var(--ok-bg);color:var(--ok)}
+#wfcBox .recall-actions .recall-miss{background:var(--err-bg);color:var(--err)}
 #wfcBox .recall-actions .wfc-icon{font-size:18px}
-/* 两步共用题面和底栏的高度，核对后手指可以留在原位。 */
+/* 作答与确认共用三个位置，正确始终在右侧。 */
 #wfcBox .wfc-stage{height:180px;padding:8px 0;overflow:auto}
 #wfcBox .wfc-stage>*{flex:none;margin-block:auto;max-width:100%}
-#wfcBox .wfc-feedback .wfc-listen{width:100%;height:48px;font-size:14px;gap:8px;border-radius:14px;background:var(--wash);color:var(--ink2);box-shadow:none}
-#wfcBox .wfc-feedback .wfc-listen .wfc-icon{font-size:18px}
-#wfcBox .wfc-feedback .wfc-listen.playing{color:var(--accent)}
+#wfcBox .recall-actions .wfc-listen{width:100%;height:auto;color:var(--ink2);box-shadow:none}
+#wfcBox .recall-actions .wfc-listen.playing{color:var(--accent)}
+#wfcBox .wfc-feedback{margin-top:6px;min-height:44px}
+#wfcBox #wfcCountdown{gap:7px;padding:6px 14px;color:var(--ink2);font-size:14px;font-weight:500}
+#wfcBox #wfcCountdown span{pointer-events:none}
+#wfcBox #wfcCountdown .wfc-icon{color:var(--accent);font-size:16px}
+@media(max-width:365px),(max-height:480px){
+  #wfcBox .recall-actions{gap:6px}
+  #wfcBox .recall-actions button{font-size:14px;gap:4px}
+  #wfcBox .recall-actions .wfc-icon{font-size:16px}
+  #wfcBox .wfc-auto-setting{font-size:13px;gap:7px}
+}
 @media(max-height:650px){#wfcBox .wfc-stage{height:158px}}
 #wfcBox .recall-key{max-width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;overflow-wrap:anywhere}
 #wfcBox .recall-key strong{font-size:clamp(25px,7vw,32px);line-height:1.4;color:var(--cream)}
@@ -1635,8 +1645,31 @@ html[data-site-theme="light"] body{
   #wfcBox .wfc-set{gap:12px}
   #wfcBox .wfc-secondary button{font-size:12px}
 }
+@media(max-height:710px){
+  #wfcBox .wfc-quantity{display:flex;align-items:center;gap:7px}
+  #wfcBox .wfc-quantity .wfc-label{font-size:13px;margin:0}
+  #wfcBox .wfc-amounts{display:flex;flex:1}
+  #wfcBox .wfc-amounts button{flex:1 0 auto}
+  #wfcBox .wfc-amounts small{font-size:12px}
+}
+@media(max-height:610px){
+  #wfcBox .wfc-set{gap:7px;margin:0 0 8px}
+  #wfcBox .wfc-label{margin-bottom:4px}
+  #wfcBox .wfc-start-top{padding-block:2px}
+  #wfcBox .wfc-start-top~.wfc-primary{min-height:45px}
+  #wfcBox .wfc-start-top~.wfc-history{margin-top:6px}
+  #wfcBox:has(.wfc-start-top){padding-bottom:10px}
+}
 @media(min-width:560px) and (max-height:480px){
-  #wfcBox .wfc-set{align-items:end}
+  #wfcBox .wfc-set{align-items:end;gap:5px 14px;margin-bottom:4px}
+  #wfcBox .wfc-start-top{padding-block:0}
+  #wfcBox .wfc-resume{margin-block:0;padding-block:1px}
+  #wfcBox .wfc-resume small{white-space:nowrap}
+  #wfcBox .wfc-set>div:first-child{grid-row:1;align-self:start}
+  #wfcBox .wfc-modes{grid-template-columns:1fr 1fr}
+  #wfcBox .wfc-mode{gap:5px;min-height:58px}
+  #wfcBox .wfc-auto-setting{grid-column:1;grid-row:2}
+  #wfcBox .wfc-quantity{grid-column:2;grid-row:2}
   #wfcBox .wfc-stage{height:clamp(128px,39vh,158px);padding:6px}
   #wfcBox .recall-key strong{font-size:22px}
   #wfcBox .recall-key b{font-size:15px}
@@ -5196,7 +5229,7 @@ function pmOpen(info){
 }
 function pmClose(){setWordLoop(false);document.getElementById("pmMask").classList.remove("on");pmCur=null;fcAfterDetail();wfcAfterDetail();}
 /* 键盘：Esc 只关最上面那一层（详情 → 说明 → 单词抽认 → 字母抽认），不再一次全关；
-   字母抽认答题时 ← = 不认识、→ = 认识；单词抽认 ← 选项 / 错误、→ 核对 / 正确、1–4 选择提示项 */
+   字母抽认答题时 ← = 不认识、→ = 认识；单词抽认 ← 模糊 / 记错了、→ 知道 / 记对了、1–4 选择提示项 */
 document.addEventListener("keydown",e=>{
   const on=id=>{const m=document.getElementById(id);return m&&m.classList.contains("on");};
   const dialog=currentDialog();
@@ -5821,6 +5854,15 @@ function wfcSt(){
 }
 function wfcN(){const n=wfcSt().n;return WFC_NOPTS.some(x=>x[0]===n)?n:WFC_N;}
 function wfcPickN(n){wfcSt().n=n;save();wfcRenderStart(".wfc-amounts .on");}
+const WFC_CONFIRM_SECONDS=[0,2,3,5];
+function wfcConfirmSeconds(){
+  const n=wfcSt().confirmSeconds;
+  return WFC_CONFIRM_SECONDS.includes(n)?n:3;
+}
+function wfcPickConfirm(n){
+  if(!WFC_CONFIRM_SECONDS.includes(n))return;
+  wfcSt().confirmSeconds=n;save();wfcRenderStart(".wfc-timing .on");
+}
 function wfcMode(){return wfcSt().mode;}
 function wfcPickMode(m){
   wfcSt().mode=m;save();
@@ -6071,6 +6113,7 @@ window.addEventListener("storage",e=>{
 });
 
 function wfcOpen(){
+  wfcCancelPending();
   if(["listen","mix"].includes(wfcMode())){ensureWordAudio();ensureDeckAudio();}
   wfcScope=wfcSt().scope;wfcQ=null;wfcUndoStack.length=0;
   wfcShow();wfcRenderStart();
@@ -6090,6 +6133,7 @@ function wfcStopVoice(round){
 }
 function wfcCancelPending(){
   if(!wfcQ)return;
+  wfcStopConfirm(wfcQ);
   clearTimeout(wfcQ._readT);clearTimeout(wfcQ._advT);
   wfcQ._advT=null;wfcQ._spoken=null;
   wfcStopVoice(wfcQ);
@@ -6177,10 +6221,15 @@ function wfcRenderStart(focus){
         <div class="wfc-segments wfc-scopes${mistakes?" wfc-errors":""}" role="group" aria-label="${mistakes?"错词范围":"常规范围"}">${Object.entries(choices).map(([key,t])=>
           `<button class="${wfcScope===key?"on":""}" ${selected(wfcScope===key)} onclick="wfcPickScope('${key}')">${t} <small>${sets[key]}</small></button>`).join("")}</div>
       </div>
-      <div ${total&&amounts.length>1?"":"hidden"}>
+      <div class="wfc-quantity" ${total&&amounts.length>1?"":"hidden"}>
         <div class="wfc-label">每轮题量</div>
         <div class="wfc-segments wfc-amounts" role="group" aria-label="每轮题量">${amounts.map(([v,lb])=>
           `<button class="${amount===v?"on":""}" ${selected(amount===v)} onclick="wfcPickN(${v})">${v===0?`全部 <small>${total}</small>`:lb}</button>`).join("")}</div>
+      </div>
+      <div class="wfc-auto-setting">
+        <span>自动记对</span>
+        <div class="wfc-segments wfc-timing" role="group" aria-label="选知道后自动记对的时间">${WFC_CONFIRM_SECONDS.map(v=>
+          `<button class="${wfcConfirmSeconds()===v?"on":""}" ${selected(wfcConfirmSeconds()===v)} onclick="wfcPickConfirm(${v})">${v?v+" 秒":"手动"}</button>`).join("")}</div>
       </div>
     </div>
     ${text[wfcScope]?`<div class="wfc-note">${text[wfcScope]}</div>`:""}
@@ -6246,35 +6295,101 @@ function wfcOptions(q){
   }
   q.opts=fcShuffle(opts);q.ci=q.opts.indexOf(q.ans);
 }
+// 只有主动选「知道」的当前题启动计时。退出后续练保留答案，等待本人确认。
+function wfcStopConfirm(round){
+  const timer=round._confirm;
+  if(!timer)return;
+  round._confirm=null;
+  clearTimeout(timer.id);
+  timer.events.abort();
+  timer.button.remove();
+}
+function wfcStartConfirm(round,seconds){
+  const q=round.q[round.idx],box=document.getElementById("wfcBox");
+  const button=document.getElementById("wfcCountdown");
+  const timer=round._confirm={button,events:new AbortController()};
+  const {signal}=timer.events;
+  const active=()=>round._confirm===timer&&wfcQ===round&&round.q[round.idx]===q&&
+    round.step==="check"&&!round.done&&!round.lock&&button.isConnected;
+  function pause(){
+    clearTimeout(timer.id);
+    timer.paused=true;
+    timer.pointer=null;
+    button.setAttribute("aria-label","重新开始倒计时");
+    button.innerHTML=wfcIcon("play")+"继续倒计时";
+  }
+  function tick(){
+    if(!active()||timer.paused)return;
+    if(document.hidden||currentDialog()?.mask.id!=="wfcMask")return pause();
+    if(!timer.left){wfcJudge(true,true);return;}
+    button.querySelector("span").textContent=timer.left+" 秒后自动记对";
+    timer.id=setTimeout(()=>{timer.left--;tick();},1000);
+  }
+  function restart(){
+    clearTimeout(timer.id);
+    if(timer.paused||!button.firstChild){
+      button.setAttribute("aria-label",seconds+" 秒后自动记对，点击暂停");
+      button.innerHTML=wfcIcon("pause")+'<span></span>';
+    }
+    timer.paused=false;timer.left=seconds;
+    tick();
+  }
+  // 按住或滑动时不计时，防止「记错了」还没抬手就被判对。
+  function release(e){
+    if(timer.pointer!==e.pointerId)return;
+    timer.pointer=null;
+    if(!timer.paused)restart();
+  }
+  function activity(e){
+    if(!timer.paused&&timer.pointer==null&&!button.contains(e.target))restart();
+  }
+  button.addEventListener("click",()=>timer.paused?restart():pause(),{signal});
+  box.addEventListener("pointerdown",e=>{
+    timer.pointer=e.pointerId;clearTimeout(timer.id);
+  },{signal});
+  window.addEventListener("pointerup",release,{signal,capture:true});
+  window.addEventListener("pointercancel",release,{signal,capture:true});
+  box.addEventListener("click",activity,{signal});
+  box.addEventListener("keydown",activity,{signal});
+  box.addEventListener("wheel",activity,{passive:true,signal});
+  box.addEventListener("scroll",activity,{capture:true,passive:true,signal});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();},{signal});
+  window.addEventListener("pagehide",pause,{signal});
+  window.addEventListener("blur",pause,{signal});
+  restart();
+}
 function wfcReveal(step){
   const round=wfcQ;
   if(!round||round.done||round.lock||round.step!=="ask")return;
   if(!wfcCurrentRound())return;
   if(step==="hint")wfcOptions(round.q[round.idx]);
   wfcSaveResume(round,round.idx,step);
-  wfcRenderCard(step);
+  wfcRenderCard(step,step==="check"?wfcConfirmSeconds():0);
 }
-function wfcRenderCard(step="ask"){
+function wfcRenderCard(step="ask",seconds=0){
   const round=wfcQ,q=round.q[round.idx],r=q.ans.r;
   const listen=q.type==="listen",reverse=q.type==="meaning",check=step==="check",hint=step==="hint";
   round.step=step;
   const primary=round.ok+round.weak.length;
   const heading=q.retry?"错词再练":`第 ${primary+1} <small>/ ${round.total} 题</small>`;
-  const play=`<button class="wfc-listen" id="wfcListen" onclick="wfcReplay()" aria-label="播放发音">${wfcIcon("speaker")}${check?"播放发音":""}</button>`;
+  const play=`<button class="wfc-listen" id="wfcListen" onclick="wfcReplay()" aria-label="播放发音">${wfcIcon("speaker")}${check?"重听":""}</button>`;
   let stage,actions;
   if(check){
     stage=`<div class="recall-key" aria-live="polite"><strong lang="th" class="thai">${r[1]}</strong>
       <small>${r[2]}</small><b>${r[3]}</b></div>`;
-    actions=`<div class="recall-verify">
-      <div class="recall-actions"><button class="recall-miss" aria-keyshortcuts="ArrowLeft" onclick="wfcJudge(false)">${wfcIcon("x")}回答错误</button>
-      <button class="recall-yes" aria-keyshortcuts="ArrowRight" onclick="wfcJudge(true)">${wfcIcon("check")}回答正确</button></div></div>`;
+    actions=`<div class="recall-actions recall-verify">
+      <button class="recall-miss" aria-keyshortcuts="ArrowLeft" onclick="wfcJudge(false)">${wfcIcon("x")}记错了</button>
+      ${play}
+      <button class="recall-yes" aria-keyshortcuts="ArrowRight" onclick="wfcJudge(true)">${wfcIcon("check")}记对了</button></div>`;
   }else{
     const prompt=listen?play:`<div class="wfc-prompt" ${reverse?"":'lang="th"'}>${reverse?r[3]:r[1]}</div>`;
     stage=prompt;
     actions=hint?`<div class="wfc-opts">${q.opts.map((o,k)=>
       `<button class="wfc-opt ${reverse?"th":""}" ${reverse?'lang="th"':""} id="wo${k}" onclick="wfcAnswer(${k})">${reverse?o.r[1]:o.r[3]}</button>`).join("")}</div>`:
-      `<div class="recall-actions"><button aria-keyshortcuts="ArrowLeft H" onclick="wfcReveal('hint')">${wfcIcon("help")}查看选项</button>
-       <button class="recall-yes" aria-keyshortcuts="ArrowRight Space" onclick="wfcReveal('check')">${wfcIcon("eye")}核对答案</button></div>`;
+      `<div class="recall-actions">
+       <button class="recall-miss" id="wfcDunno" aria-keyshortcuts="0" onclick="wfcDontKnow()">${wfcIcon("x")}不认识</button>
+       <button class="recall-amber" aria-keyshortcuts="ArrowLeft H" onclick="wfcReveal('hint')">${wfcIcon("help")}模糊</button>
+       <button class="recall-yes" aria-keyshortcuts="ArrowRight Space" onclick="wfcReveal('check')">${wfcIcon("check")}知道</button></div>`;
   }
   wfcView(`<div class="wfc-top">
       <div class="wfc-progress"><strong>${heading}</strong>
@@ -6289,11 +6404,13 @@ function wfcRenderCard(step="ask"){
       <div class="wfc-stage">${stage}</div>${actions}
     </div>
     <div class="wfc-feedback">
-      ${check?play:`<button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()">${wfcIcon("book")}不认识${wfcIcon("chevron")}</button>`}
+      ${seconds?'<button id="wfcCountdown"></button>':""}
+      ${hint?`<button class="wfc-dunno" id="wfcDunno" onclick="wfcDontKnow()">${wfcIcon("book")}不认识${wfcIcon("chevron")}</button>`:""}
       <div id="wfcHint" role="status"></div>
     </div>`);
   clearTimeout(round._readT);
-  if((step==="ask"&&listen)||(check&&reverse))round._readT=setTimeout(()=>{
+  if(seconds)wfcStartConfirm(round,seconds);
+  if((step==="ask"&&listen)||(check&&(!listen||round._spoken!==q)))round._readT=setTimeout(()=>{
     if(wfcQ===round&&!round.lock&&!round.done&&round.q[round.idx]===q)wfcReplay();
   },180);
 }
@@ -6303,17 +6420,18 @@ function wfcAnswer(k){
   if(!Number.isInteger(k)||!q.opts[k])return;
   wfcGrade(k===q.ci?"hint":"miss",k);
 }
-function wfcJudge(right){
-  if(wfcQ?.step==="check")wfcGrade(right?"ok":"miss");
+function wfcJudge(right,automatic=false){
+  if(wfcQ?.step==="check")wfcGrade(right?"ok":"miss",null,false,automatic);
 }
 function wfcDontKnow(){
   if(wfcQ?.step!=="check")wfcGrade("miss",null,true);
 }
-function wfcGrade(result,chosen=null,detail=false){
+function wfcGrade(result,chosen=null,detail=false,automatic=false){
   readStudyPeer();
   const round=wfcQ;
   if(!round||round.lock||round.done||!wfcCurrentRound())return;
   round.lock=true;
+  wfcStopConfirm(round);
   clearTimeout(round._readT);
   const q=round.q[round.idx],r=q.ans.r,word=r[1],f=wfcSt();
   const undo={idx:round.idx,ok:round.ok,hint:round.hint,weak:round.weak.length,
@@ -6366,7 +6484,7 @@ function wfcGrade(result,chosen=null,detail=false){
   round._advT=setTimeout(()=>{
     if(wfcQ!==round||round.q[round.idx]!==q)return;
     round._advT=null;wfcNext();
-  },result==="ok"?1000:1900);
+  },automatic?0:result==="ok"?1000:1900);
   if(round.step==="hint"&&q.type==="meaning"){
     const sel=q.opts[chosen].r[1];
     wfcSpeak(sel,null,sel===word?null:()=>wfcSpeak(word,null));
